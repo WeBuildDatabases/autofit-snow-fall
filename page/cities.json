@@ -224,11 +224,5 @@
    "autofit_pct": 1,
    "date": "2026-12-11"
   }
- ],
- "meta": [
-  {
-   "label": "Station picked",
-   "value": "nearest reporting station within 40 km of the city centre"
-  }
  ]
 }
