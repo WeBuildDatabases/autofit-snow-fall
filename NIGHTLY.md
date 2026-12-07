@@ -18,7 +18,7 @@ cd ~/autofit-snow-fall && git fetch origin && git checkout -B claude/nightly-dat
 python3 -m venv ~/venv && ~/venv/bin/pip install -q -r ~/will_it_snow_for_the_holidays_2026-/requirements.txt
 uv tool install -q --exclude-newer "2 days" git+https://github.com/PriorLabs/autofit
 export TABPFN_TOKEN=$TABPFN_ACCESS_TOKEN ANTHROPIC_API_KEY=$AUTOFIT_ANTHROPIC_KEY
-export AUTOFIT_SESSION_ROOT=~/autofit-snow-fall/autofit_sessions
+export AUTOFIT_SESSION_ROOT=/tmp/autofit_live   # new sessions run here; saved copies live in autofit_sessions/
 (cd ~/will_it_snow_for_the_holidays_2026- && ~/venv/bin/python src/download.py --config config.yaml)
 ~/venv/bin/python scripts/build_table.py --door01 ~/will_it_snow_for_the_holidays_2026-
 ```
@@ -33,7 +33,9 @@ Run `autofit doctor`, then the `autofit start` command in README.md (session roo
 - Write `results/autofit_log.json`: `{"session", "date", "rows": [{"step", "idea", "score", "brier", "kept"}]}`,
   one row per experiment; `idea` in plain words a non-expert understands, `score` = validation log loss,
   `brier` = validation Brier, `kept` = part of the final model.
-- Keep any session file over 50 MB out of git (`.gitignore`) and note it in the log.
+- Save the session for later nights as autofit_sessions/README.md describes: copy it to
+  `autofit_sessions/<id>`, gzip `train.pkl` to `train.pkl.gz`, leave out `work/train.csv`, `host.sock`, `host.lock`.
+  `scripts/nightly.py` unpacks it itself before `autofit predict`.
 If `autofit predict` fails on a stored session on a weekday, run the retrain instead.
 
 ## 3. Forecast, grade, page data

@@ -43,13 +43,18 @@ sroot = Path(a.sessions)
 sessions = sorted([d for d in sroot.iterdir() if d.is_dir()], key=lambda d: d.stat().st_mtime) if sroot.exists() else []
 latest = Path("results/autofit_latest.txt").read_text().strip() if Path("results/autofit_latest.txt").exists() else (sessions[-1].name if sessions else "")
 if latest and not ((done.target_date == target) & (done.model == "autofit")).any():
+    import gzip, shutil, tempfile
+    root = Path(tempfile.mkdtemp(prefix="autofit_sessions_")); sd = root / latest
+    shutil.copytree(sroot / latest, sd)
+    gz = sd / "train.pkl.gz"
+    if gz.exists() and not (sd / "train.pkl").exists():
+        with gzip.open(gz) as fi, open(sd / "train.pkl", "wb") as fo: shutil.copyfileobj(fi, fo)
+    inp = Path("data/questions.features.csv"); q.drop(columns=["ID", "t"]).to_csv(inp, index=False)
     out = Path("data/questions.autofit.csv")
-    subprocess.run(["autofit", "predict", "--session-root", str(sroot), "-s", latest, "-o", str(out), "data/questions.csv"], check=True)
+    subprocess.run(["autofit", "predict", str(inp), "--session-root", str(root), "-s", latest, "-o", str(out)], check=True)
     pr = pd.read_csv(out)
-    col = [c for c in pr.columns if c.lower() in ("p", "proba", "prob_1", "p_1", "1", "prediction_proba", "y_snow_proba", "proba_1")]
-    col = col[0] if col else pr.columns[-1]
-    new.append(pd.DataFrame({"issue_date": issue, "target_date": target, "ID": q.ID, "model": "autofit", "p": pr[col].values, "session": latest}))
-    print(f"challenger done with session {latest} (column {col})")
+    new.append(pd.DataFrame({"issue_date": issue, "target_date": target, "ID": q.ID, "model": "autofit", "p": pr["proba_1"].values, "session": latest}))
+    print(f"challenger done with session {latest}")
 elif not latest:
     print("no Autofit session yet: challenger skipped tonight")
 if new:
