@@ -36,15 +36,42 @@
 .sn-loop span{border:1px dashed var(--color-border-line);border-radius:var(--cds-radius);padding:2px 8px}
 .sn-loop i{font-style:normal;color:var(--color-fg-muted)}
 .sn-champ,.sn-chal{border-left:4px solid var(--cds-chart-muted)}
+@font-face{font-family:"Libre Caslon Text";font-weight:400;font-style:normal;font-display:swap;src:url(/_blob/11d55afadca61814d0067d9d34839df8) format("woff2")}
+@font-face{font-family:"Libre Caslon Text";font-weight:700;font-style:normal;font-display:swap;src:url(/_blob/1b200cff84c1287d12149bdae9a9ff20) format("woff2")}
+@font-face{font-family:"Libre Caslon Text";font-weight:400;font-style:italic;font-display:swap;src:url(/_blob/a2e18308a2a2dd124c0e44908bf7259d) format("woff2")}
+@font-face{font-family:"Pinyon Script";font-weight:400;font-style:normal;font-display:swap;src:url(/_blob/37de528774d8d4910b5bd314d739d01a) format("woff2")}
+#dash-root{--dash-gutter:0}
+.sn-lodge{background:#1e3a2f;padding-bottom:clamp(28px,4vw,56px)}
+.sn-plaid{height:22px;background-color:#9a1a2e;background-image:repeating-linear-gradient(90deg,transparent 0 10px,rgba(20,45,32,.55) 10px 20px,transparent 20px 30px,rgba(240,226,190,.55) 30px 32px,transparent 32px 40px),repeating-linear-gradient(0deg,transparent 0 5px,rgba(20,45,32,.55) 5px 10px,transparent 10px 15px,rgba(240,226,190,.45) 15px 16px,transparent 16px 22px)}
+.sn-lodge .sn-wrap{max-width:1040px;padding:0 clamp(16px,3vw,32px)}
+.sn-hero{padding:clamp(28px,4vw,52px) 0 clamp(20px,3vw,32px);color:#fbf8f1}
+.sn-script{font:400 clamp(38px,5.4vw,60px)/1.05 "Pinyon Script",cursive;color:#f3d9a4;margin:0 0 .12em}
+.sn-hero .sn-title{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;color:#fbf8f1;font-size:clamp(26px,3.4vw,38px)}
+.sn-hero .sn-lede{color:#e8decb;font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(16px,1.6vw,19px);margin:0}
+.sn-hero .sn-lede b{color:#f3d9a4}
+.sn-panel{--color-fg:#11201c;--color-fg-muted:#53645f;--color-bg:#ffffff;--color-panel:#f4f8f6;--color-border-line:#d9e2de;--cds-text-secondary:#53645f;--cds-chart-muted:#c9d2ce;background:#fbfaf6;color:#11201c;border-radius:12px;padding:clamp(18px,3vw,36px);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.sn-panel>.sn-h:first-child{margin-top:0}
+.sn-panel .sn-h{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;font-size:clamp(20px,2.2vw,26px);color:#0f3b32}
+.sn-panel .sn-card,.sn-panel .sn-step{background:#ffffff}
+.sn-panel .sn-num{background:#0f3b32;color:#fbf8f1}
+.sn-panel .sn-flip{color:#9a1a2e}
+.sn-panel .sn-tbl tbody tr:nth-child(even){background:#f4f8f6}
+.sn-panel summary{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;color:#0f3b32;cursor:pointer}
 .sn-desc{display:block;color:var(--color-fg-muted);font-size:14px}
 .sn-arrow-split{letter-spacing:40px;padding-left:40px}
 .sn-cycle{margin:4px 0 0;text-align:center;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
 </style>
+<div class="sn-lodge">
+<div class="sn-plaid" aria-hidden="true"></div>
 <div class="sn-wrap">
-  <h1 class="sn-title" id="title">Will there be snow on the ground? Two AI forecasters race to Christmas</h1>
+  <header class="sn-hero" id="hero">
+  <p class="sn-script">The Race to Christmas</p>
+  <h1 class="sn-title" id="title">Will there be snow on the ground? Two AI forecasters go head to head</h1>
   <p class="sn-lede" id="lede">
     <span data-draw="lede" class="dash-skeleton">—</span>
   </p>
+  </header>
+  <div class="sn-panel">
 
   <h2 class="sn-h" id="question">The question we ask every day</h2>
   <p>Every morning we pick about 3,600 weather stations across the US and Canada and ask one question for each: <b>a week from today, will there be at least an inch of snow on the ground there?</b> The answer is a chance, like "70%". A week later the station reports what actually happened, so every guess gets graded. No hindsight, no excuses.</p>
@@ -113,6 +140,8 @@
     <p>Average miss so far: TabPFN-4 <b data-source="scoreboard" data-field="brier" data-where="model=tabpfn4" data-draw="brier-t">—</b>, same-guess-everywhere <b data-source="scoreboard" data-field="brier" data-where="model=guess" data-draw="brier-g">—</b>, Autofit <b data-source="scoreboard" data-field="brier" data-where="model=autofit" data-draw="brier-a">—</b>.</p>
     <p>Both forecasters only ever see what was known a week before the day they're guessing. Autofit's practice answers come from earlier weeks; the week it is graded on is kept out of its training.</p>
   </details>
+  </div>
+</div>
 </div>
 <script>
 const row = (id, key) => { const d = dash.data(id); return d.status === 'ok' ? d.data.find(r => r.model === key) : null; };
@@ -135,11 +164,11 @@ dash.draw('bars', (el) => {
   const d = dash.data('scoreboard');
   if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'The scoreboard failed to load.' : '—'; return; }
   const rows = d.data; el.replaceChildren();
-  const W = el.clientWidth || 600, bh = 30, gap = 16, labW = Math.min(190, W * 0.38), H = rows.length * (bh + gap);
+  const W = el.clientWidth || 600, bh = 30, gap = 16, labW = Math.min(190, W * 0.46), H = rows.length * (bh + gap);
   const x = d3.scaleLinear().domain([0, 100]).range([0, W - labW - 60]);
   const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', rows.map(r => r.label + ': ' + (r.right_pct == null ? 'not run yet' : r.right_pct + '% right')).join('; '));
   const tip = d3.select(el).append('div').attr('class', 'sn-tip').style('opacity', 0);
-  const colors = { tabpfn4: dash.colors[0], autofit: dash.colors[1], guess: 'var(--cds-chart-muted)' };
+  const colors = { tabpfn4: '#2f6d55', autofit: '#9a1a2e', guess: 'var(--cds-chart-muted)' };
   const g = svg.selectAll('g').data(rows).join('g').attr('transform', (r, i) => `translate(0,${i * (bh + gap)})`);
   g.append('text').attr('class', 'sn-lab').attr('x', 0).attr('y', bh / 2 + 5).text(r => r.label);
   g.append('rect').attr('x', labW).attr('y', 0).attr('height', bh).attr('rx', 3).attr('width', r => r.right_pct == null ? 0 : x(r.right_pct)).style('fill', r => colors[r.model] || dash.colors[2])
@@ -168,8 +197,8 @@ dash.draw('citytable', (tb) => {
     return tr;
   }));
 });
-document.querySelectorAll('.sn-champ').forEach(e => { e.style.borderLeftColor = dash.colors[0]; });
-document.querySelectorAll('.sn-chal').forEach(e => { e.style.borderLeftColor = dash.colors[1]; });
+document.querySelectorAll('.sn-champ').forEach(e => { e.style.borderLeftColor = '#2f6d55'; });
+document.querySelectorAll('.sn-chal').forEach(e => { e.style.borderLeftColor = '#9a1a2e'; });
 dash.draw('period', (el) => { const d = dash.data('scoreboard'); el.textContent = d.status === 'ok' && d.data.length ? d.data[0].period : '—'; });
 dash.draw('brier-t', (el) => { const r = row('scoreboard', 'tabpfn4'); el.textContent = r ? String(r.brier) : '—'; });
 dash.draw('brier-g', (el) => { const r = row('scoreboard', 'guess'); el.textContent = r ? String(r.brier) : '—'; });
