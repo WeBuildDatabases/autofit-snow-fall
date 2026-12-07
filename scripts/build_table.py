@@ -43,9 +43,11 @@ cur["this_winter"] = 1
 hist = dfc.history(cfg); hist["fold"] = -1; hist["this_winter"] = 0
 cols = FEATURES + ["this_winter", "fold", "y_snow"]
 tab = pd.concat([cur[cols], hist[cols]], ignore_index=True)
+keys = cur.loc[cur.fold == 0, ["ID", "t"]].reset_index(drop=True)  # same order as fold-0 rows of tab
 os.chdir(Path(__file__).resolve().parents[1])
 Path(a.out).parent.mkdir(parents=True, exist_ok=True)
 tab.to_csv(a.out, index=False)
+keys.to_csv(Path(a.out).with_name("val_keys.csv"), index=False)
 q["this_winter"] = 1
 q[["ID", "t"] + FEATURES + ["this_winter"]].to_csv(a.questions, index=False)
 print(f"latest target date {D}; val {vstart}..{D}; gap {gap_lo}..{vstart - dt.timedelta(days=1)} dropped")

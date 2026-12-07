@@ -1,0 +1,14 @@
+{
+ "rows_train": 122562,
+ "rows_val": 28542,
+ "credits_quote": 56360.0,
+ "usage_before": "Currently, you have used 52550134 of the allowed limit of 75000000 credits. The limit will reset at 2027-01-01 00:00:00 UTC.",
+ "usage_after": "Currently, you have used 52606494 of the allowed limit of 75000000 credits. The limit will reset at 2027-01-01 00:00:00 UTC.",
+ "tabpfn4": {
+  "brier": 0.03533409720698769,
+  "log_loss": 0.11923139419076777
+ },
+ "base_rate": {
+  "brier": 0.19872341826715598
+ }
+}

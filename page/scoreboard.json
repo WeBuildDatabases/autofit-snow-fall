@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "model": "tabpfn4",
+   "label": "Plain TabPFN-4",
+   "status": "graded",
+   "right_pct": 95.2,
+   "brier": 0.0353
+  },
+  {
+   "model": "autofit",
+   "label": "Autofit",
+   "status": "graded",
+   "right_pct": 95.4,
+   "brier": 0.0343
+  },
+  {
+   "model": "guess",
+   "label": "Same guess everywhere",
+   "status": "graded",
+   "right_pct": 76.8,
+   "brier": 0.1987
+  }
+ ],
+ "meta": [
+  {
+   "label": "Graded week",
+   "value": "Nov 28 - Dec 4, 2026"
+  },
+  {
+   "label": "Stations x days graded",
+   "value": "28542"
+  }
+ ]
+}
