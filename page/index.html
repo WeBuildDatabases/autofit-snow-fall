@@ -22,9 +22,23 @@
 .sn-tbl th{font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
 .sn-tbl td.num,.sn-tbl th.num{text-align:right}
 .sn-flip{color:var(--color-warn);font-weight:var(--cds-font-weight-medium)}
-.sn-meter{display:inline-block;height:8px;border-radius:4px;background:var(--cds-chart-muted);width:60px;vertical-align:middle;margin-left:6px;position:relative;overflow:hidden}
-.sn-meter i{position:absolute;left:0;top:0;bottom:0;background:var(--cds-chart-1, #6aa6e8)}
 .sn-wrap details{margin-top:var(--cds-gap-xl)}
+.sn-flow{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:var(--cds-gap-md) 0}
+.sn-step{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md) var(--cds-pad-lg);display:flex;gap:var(--cds-gap-md);align-items:flex-start}
+.sn-step p{margin:0}
+.sn-step b{display:block}
+.sn-num{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--color-fg);color:var(--color-bg);display:flex;align-items:center;justify-content:center;font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium)}
+.sn-arrow{align-self:center;color:var(--color-fg-muted);font-size:20px;line-height:1;padding:4px 0}
+.sn-fork{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--cds-gap-md)}
+.sn-fork .sn-step{flex-direction:column;gap:var(--cds-gap-xs);height:100%;box-sizing:border-box}
+.sn-tag{display:inline-block;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);border:1px solid var(--color-border-line);border-radius:999px;padding:0 8px;margin-bottom:4px}
+.sn-loop{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:var(--cds-font-size-caption)}
+.sn-loop span{border:1px dashed var(--color-border-line);border-radius:var(--cds-radius);padding:2px 8px}
+.sn-loop i{font-style:normal;color:var(--color-fg-muted)}
+.sn-champ,.sn-chal{border-left:4px solid var(--cds-chart-muted)}
+.sn-desc{display:block;color:var(--color-fg-muted);font-size:14px}
+.sn-arrow-split{letter-spacing:40px;padding-left:40px}
+.sn-cycle{margin:4px 0 0;text-align:center;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
 </style>
 <div class="sn-wrap">
   <h1 class="sn-title" id="title">Will there be snow on the ground? Two AI forecasters race to Christmas</h1>
@@ -34,6 +48,28 @@
 
   <h2 class="sn-h" id="question">The question we ask every day</h2>
   <p>Every morning we pick about 3,600 weather stations across the US and Canada and ask one question for each: <b>a week from today, will there be at least an inch of snow on the ground there?</b> The answer is a chance, like "70%". A week later the station reports what actually happened, so every guess gets graded. No hindsight, no excuses.</p>
+
+  <h2 class="sn-h" id="flow">How it works, start to finish</h2>
+  <div class="sn-flow" role="list" aria-label="How the forecast works, in six steps">
+    <div class="sn-step" role="listitem"><span class="sn-num">1</span><p><b>Weather stations report every day</b><span class="sn-desc">About 3,600 US and Canadian stations measure snow, rain and temperature, collected by NOAA.</span></p></div>
+    <div class="sn-arrow" aria-hidden="true">↓</div>
+    <div class="sn-step" role="listitem"><span class="sn-num">2</span><p><b>We turn the reports into a table of lessons</b><span class="sn-desc">Each row: a station's weather a week before, and whether an inch of snow was on the ground a week later.</span></p></div>
+    <div class="sn-arrow" aria-hidden="true">↓</div>
+    <div class="sn-step sn-forkhead" role="listitem"><span class="sn-num">3</span><p><b>Two forecasters study the same table</b></p></div>
+    <div class="sn-arrow sn-arrow-split" aria-hidden="true">↙ ↘</div>
+    <div class="sn-fork">
+      <div class="sn-step sn-champ"><span class="sn-tag">Champion · no tuning · forecasts nightly</span><b>Plain TabPFN-4</b><p class="sn-desc">Reads the lessons and forecasts straight away.</p></div>
+      <div class="sn-step sn-chal"><span class="sn-tag">Challenger · re-tunes weekly · forecasts nightly</span><b>Autofit</b><p class="sn-desc">First experiments with the recipe:</p>
+        <div class="sn-loop" aria-label="Autofit's experiment loop"><span>try an idea</span><i>→</i><span>test it on the latest graded week</span><i>→</i><span>keep or drop</span><i>↺ repeat</i><i>→</i><span>blend the best</span></div></div>
+    </div>
+    <div class="sn-arrow sn-arrow-split" aria-hidden="true">↘ ↙</div>
+    <div class="sn-step" role="listitem"><span class="sn-num">4</span><p><b>Each gives every station a chance of snow, 7 days out</b><span class="sn-desc">For example, "a 70% chance of an inch or more on the ground next Friday."</span></p></div>
+    <div class="sn-arrow" aria-hidden="true">↓</div>
+    <div class="sn-step" role="listitem"><span class="sn-num">5</span><p><b>A week later, reality grades them</b><span class="sn-desc">Each station reports whether an inch or more was actually there, and every forecast is scored.</span></p></div>
+    <p class="sn-cycle">↺ Repeats every day. Graded days become new lessons in step 2.</p>
+    <div class="sn-arrow" aria-hidden="true">↓</div>
+    <div class="sn-step" role="listitem"><span class="sn-num">6</span><p><b>This page shows who's winning</b><span class="sn-desc">The scoreboard, what Autofit tried, and the cities where the two disagree, counting down to Christmas Day.</span></p></div>
+  </div>
 
   <h2 class="sn-h" id="forecasters">Meet the two forecasters</h2>
   <div class="sn-two">
@@ -80,7 +116,7 @@
 </div>
 <script>
 const row = (id, key) => { const d = dash.data(id); return d.status === 'ok' ? d.data.find(r => r.model === key) : null; };
-dash.calc('flips', { inputs: ['cities'], title: 'Did the forecasters disagree?', description: 'Yes when one forecaster says over 50% and the other 50% or under.',
+dash.calc('flips', { inputs: ['cities'], title: 'Did the forecasters disagree?', description: 'Flip when one forecaster says over 50% and the other 50% or under.',
   fn: (cities) => cities.map(c => ({ city: c.city, flip: (c.autofit_pct == null || c.tabpfn4_pct == null) ? 'waiting' : ((c.tabpfn4_pct > 50) !== (c.autofit_pct > 50) ? 'flip' : 'agree') })) });
 dash.draw('lede', (el) => {
   const t = row('scoreboard', 'tabpfn4'), a = row('scoreboard', 'autofit'), g = row('scoreboard', 'guess');
@@ -132,6 +168,8 @@ dash.draw('citytable', (tb) => {
     return tr;
   }));
 });
+document.querySelectorAll('.sn-champ').forEach(e => { e.style.borderLeftColor = dash.colors[0]; });
+document.querySelectorAll('.sn-chal').forEach(e => { e.style.borderLeftColor = dash.colors[1]; });
 dash.draw('brier-t', (el) => { const r = row('scoreboard', 'tabpfn4'); el.textContent = r ? String(r.brier) : '—'; });
 dash.draw('brier-g', (el) => { const r = row('scoreboard', 'guess'); el.textContent = r ? String(r.brier) : '—'; });
 dash.draw('brier-a', (el) => { const r = row('scoreboard', 'autofit'); el.textContent = r && r.brier != null ? String(r.brier) : 'not run yet'; });
