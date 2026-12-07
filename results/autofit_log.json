@@ -1,0 +1,137 @@
+{
+ "session": "dc28ac",
+ "date": "2026-12-07",
+ "metric": "log loss on the validation week (Nov 28 to Dec 4, 28,542 station-days); lower is better",
+ "kept_means": "part of the final model (a weighted blend of three experiments)",
+ "baseline": {
+  "log_loss": 0.11914,
+  "brier_tabpfn4_door01": 0.0353
+ },
+ "final": {
+  "log_loss": 0.11593,
+  "brier": 0.03428,
+  "blend": "regional_winter_anomaly x4, average_probabilities x1, temperature_0p9 x1"
+ },
+ "rows": [
+  {
+   "step": 1,
+   "idea": "Plain TabPFN on the table as given, no changes.",
+   "score": 0.11914,
+   "brier": 0.03524,
+   "kept": false,
+   "new_best": true,
+   "ensemble_weight": 0,
+   "name": "baseline"
+  },
+  {
+   "step": 2,
+   "idea": "Use only TabPFN's two simplest ways of preparing the numbers.",
+   "score": 0.12236,
+   "brier": 0.03602,
+   "kept": false,
+   "new_best": false,
+   "ensemble_weight": 0,
+   "name": "portfolio_preprocess"
+  },
+  {
+   "step": 3,
+   "idea": "Treat the day-count columns (frost days, reporting days) as categories instead of numbers.",
+   "score": 0.12075,
+   "brier": 0.03569,
+   "kept": false,
+   "new_best": false,
+   "ensemble_weight": 0,
+   "name": "portfolio_autocat"
+  },
+  {
+   "step": 4,
+   "idea": "Add clues about snow already on the ground a week before: latest depth, an 'already 1 inch' flag, whether it was growing or melting, and a rough 'what's left after warm days' guess.",
+   "score": 0.11755,
+   "brier": 0.03493,
+   "kept": false,
+   "new_best": true,
+   "ensemble_weight": 0,
+   "name": "snow_persistence_features"
+  },
+  {
+   "step": 5,
+   "idea": "Count older winters' rows at a quarter weight so this winter matters more.",
+   "score": 0.11926,
+   "brier": 0.03542,
+   "kept": false,
+   "new_best": false,
+   "ensemble_weight": 0,
+   "name": "weight_this_winter"
+  },
+  {
+   "step": 6,
+   "idea": "Add clues about whether last week's precipitation fell as rain or snow.",
+   "score": 0.11957,
+   "brier": 0.03565,
+   "kept": false,
+   "new_best": false,
+   "ensemble_weight": 0,
+   "name": "precip_type_features"
+  },
+  {
+   "step": 7,
+   "idea": "Combine TabPFN's four internal versions by averaging their final probabilities.",
+   "score": 0.11685,
+   "brier": 0.0344,
+   "kept": true,
+   "new_best": true,
+   "ensemble_weight": 1,
+   "name": "average_probabilities"
+  },
+  {
+   "step": 8,
+   "idea": "Stop TabPFN from randomly flipping number columns upside down inside its versions.",
+   "score": 0.11979,
+   "brier": 0.03567,
+   "kept": false,
+   "new_best": false,
+   "ensemble_weight": 0,
+   "name": "no_sign_flip"
+  },
+  {
+   "step": 9,
+   "idea": "Make the answers slightly more confident (temperature 0.9).",
+   "score": 0.11825,
+   "brier": 0.03497,
+   "kept": true,
+   "new_best": false,
+   "ensemble_weight": 1,
+   "name": "temperature_0p9"
+  },
+  {
+   "step": 10,
+   "idea": "Add an 'is this winter unusual around here' clue: how much snowier or drier than normal nearby stations (about 200 km squares) have been this winter.",
+   "score": 0.11618,
+   "brier": 0.03434,
+   "kept": true,
+   "new_best": true,
+   "ensemble_weight": 4,
+   "name": "regional_winter_anomaly"
+  },
+  {
+   "step": 11,
+   "idea": "Give the 'unusual winter nearby' clue at three area sizes (about 100, 200 and 400 km).",
+   "score": 0.12571,
+   "brier": 0.03739,
+   "kept": false,
+   "new_best": false,
+   "ensemble_weight": 0,
+   "name": "multiscale_winter_anomaly"
+  },
+  {
+   "step": 12,
+   "idea": "Make the answers slightly more cautious (temperature 1.1).",
+   "score": 0.1231,
+   "brier": 0.03504,
+   "kept": false,
+   "new_best": false,
+   "ensemble_weight": 0,
+   "name": "temperature_1p1"
+  }
+ ]
+}
