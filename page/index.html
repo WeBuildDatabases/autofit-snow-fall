@@ -1,0 +1,138 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.sn-wrap{max-width:760px;margin:0 auto;font-family:var(--font-anthropic-sans);color:var(--color-fg);line-height:1.55}
+.sn-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);line-height:1.2;margin:0 0 var(--cds-gap-sm)}
+.sn-lede{font-size:var(--cds-font-size-heading);margin:0 0 var(--cds-gap-xl)}
+.sn-h{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-xl) 0 var(--cds-gap-sm)}
+.sn-muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.sn-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.sn-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--cds-gap-md)}
+.sn-two h3{margin:0 0 var(--cds-gap-xs);font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.sn-two p{margin:0}
+.sn-bars{position:relative;min-height:150px}
+.sn-bars svg text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.sn-bars .sn-lab{fill:var(--color-fg);font-size:var(--cds-font-size-body)}
+.sn-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-xs) var(--cds-pad-sm);font-size:var(--cds-font-size-caption);white-space:nowrap}
+.sn-steps{list-style:none;padding:0;margin:0}
+.sn-steps li{padding:var(--cds-pad-sm) 0;border-bottom:1px solid var(--color-border-line)}
+.sn-tbl-wrap{overflow-x:auto}
+.sn-tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sn-tbl th,.sn-tbl td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--color-border-line)}
+.sn-tbl th{font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.sn-tbl td.num,.sn-tbl th.num{text-align:right}
+.sn-flip{color:var(--color-warn);font-weight:var(--cds-font-weight-medium)}
+.sn-meter{display:inline-block;height:8px;border-radius:4px;background:var(--cds-chart-muted);width:60px;vertical-align:middle;margin-left:6px;position:relative;overflow:hidden}
+.sn-meter i{position:absolute;left:0;top:0;bottom:0;background:var(--cds-chart-1, #6aa6e8)}
+.sn-wrap details{margin-top:var(--cds-gap-xl)}
+</style>
+<div class="sn-wrap">
+  <h1 class="sn-title" id="title">Will there be snow on the ground? Two AI forecasters race to Christmas</h1>
+  <p class="sn-lede" id="lede">
+    <span data-draw="lede" class="dash-skeleton">—</span>
+  </p>
+
+  <h2 class="sn-h" id="question">The question we ask every day</h2>
+  <p>Every morning we pick about 3,600 weather stations across the US and Canada and ask one question for each: <b>a week from today, will there be at least an inch of snow on the ground there?</b> The answer is a chance, like "70%". A week later the station reports what actually happened, so every guess gets graded. No hindsight, no excuses.</p>
+
+  <h2 class="sn-h" id="forecasters">Meet the two forecasters</h2>
+  <div class="sn-two">
+    <div class="sn-card" id="card-tabpfn">
+      <h3>The champion: plain TabPFN-4</h3>
+      <p>An AI from Prior Labs that learns from a table of past examples in seconds. We hand it about 120,000 past station-days (where it was, how much snow fell that week, how cold it was, whether snow was already on the ground) and it makes its guess. Nobody tunes it. It is our current daily forecaster.</p>
+    </div>
+    <div class="sn-card" id="card-autofit">
+      <h3>The challenger: Autofit</h3>
+      <p>Same AI underneath, plus an assistant that experiments with the recipe: it tries ideas like new clues or giving this winter's days more weight, tests each idea on last week's real answers, and keeps only what helps. It retrains every week as the winter unfolds.</p>
+    </div>
+  </div>
+
+  <h2 class="sn-h" id="scoreboard">Who's winning: how often each called it right</h2>
+  <p class="sn-muted">Graded on the latest finished week, Nov 28 to Dec 4, 2026. "Right" means it said more than 50% and snow was there, or less than 50% and it wasn't.</p>
+  <div class="sn-card">
+    <div class="sn-bars" data-draw="bars" data-source="scoreboard" aria-label="Percent of forecasts called right, by forecaster"></div>
+  </div>
+  <p class="sn-muted" id="scoreboard-note">The grey bar is a forecaster with no skill at all: it gives every station the same chance, the overall snow rate. Beating it shows a forecaster is actually reading the weather.</p>
+
+  <h2 class="sn-h" id="tried">What Autofit tried</h2>
+  <p>Each line is one experiment the challenger ran, in its own words, and whether it kept the idea.</p>
+  <div class="sn-card">
+    <p class="sn-log-empty" hidden>Autofit's first training session is running now. Its experiments will appear here as soon as it finishes.</p>
+    <ul class="sn-steps" data-draw="log" data-source="autofit_log"></ul>
+  </div>
+
+  <h2 class="sn-h" id="cities">City by city: snow on the ground on <span data-draw="citydate">—</span>?</h2>
+  <p>Each forecaster's chance for the reporting station nearest each city. A <span class="sn-flip">flip</span> means the two disagree on which side of 50% it lands.</p>
+  <div class="sn-tbl-wrap">
+    <table class="sn-tbl" data-source="cities" data-row-key="city">
+      <thead><tr><th data-field="city">City</th><th data-field="station">Nearest station</th><th class="num" data-field="tabpfn4_pct">TabPFN-4</th><th class="num" data-field="autofit_pct">Autofit</th><th data-source="flips" data-field="flip">Flip?</th></tr></thead>
+      <tbody data-draw="citytable"></tbody>
+    </table>
+  </div>
+  <p class="sn-muted" id="christmas-note">The first Christmas Day forecasts come out on Dec 18 (one week ahead). From then on this table switches to Dec 25 and tracks every city whose white-Christmas odds flip.</p>
+
+  <details id="how-graded">
+    <summary>How the grading works</summary>
+    <p>Each forecast is a chance between 0% and 100%. Besides "called it right", we keep a stricter score, the average miss: square the gap between the chance and what happened (1 for snow, 0 for none) and average over every station-day. 0 is perfect; lower is better. A forecaster who says 90% and is wrong is punished far more than one who says 55% and is wrong, so it rewards honest confidence.</p>
+    <p>Average miss so far: TabPFN-4 <b data-source="scoreboard" data-field="brier" data-where="model=tabpfn4" data-draw="brier-t">—</b>, same-guess-everywhere <b data-source="scoreboard" data-field="brier" data-where="model=guess" data-draw="brier-g">—</b>, Autofit <b data-source="scoreboard" data-field="brier" data-where="model=autofit" data-draw="brier-a">—</b>.</p>
+    <p>Both forecasters only ever see what was known a week before the day they're guessing. Autofit's practice answers come from earlier weeks; the week it is graded on is kept out of its training.</p>
+  </details>
+</div>
+<script>
+const row = (id, key) => { const d = dash.data(id); return d.status === 'ok' ? d.data.find(r => r.model === key) : null; };
+dash.calc('flips', { inputs: ['cities'], title: 'Did the forecasters disagree?', description: 'Yes when one forecaster says over 50% and the other 50% or under.',
+  fn: (cities) => cities.map(c => ({ city: c.city, flip: (c.autofit_pct == null || c.tabpfn4_pct == null) ? 'waiting' : ((c.tabpfn4_pct > 50) !== (c.autofit_pct > 50) ? 'flip' : 'agree') })) });
+dash.draw('lede', (el) => {
+  const t = row('scoreboard', 'tabpfn4'), a = row('scoreboard', 'autofit'), g = row('scoreboard', 'guess');
+  el.classList.toggle('dash-skeleton', dash.data('scoreboard').status === 'loading');
+  if (!t || !g) { el.textContent = '—'; return; }
+  const s = (txt, field, model) => { const b = document.createElement('b'); b.textContent = txt; b.dataset.source = 'scoreboard'; b.dataset.field = field; b.dataset.where = 'model=' + model; return b; };
+  el.replaceChildren();
+  if (a && a.right_pct != null) {
+    const lead = a.brier < t.brier ? 'Autofit is ahead' : (a.brier > t.brier ? 'Plain TabPFN-4 is ahead' : 'It is a tie');
+    el.append(lead + ': last week Autofit called it right ', s(a.right_pct + '%', 'right_pct', 'autofit'), ' of the time, plain TabPFN-4 ', s(t.right_pct + '%', 'right_pct', 'tabpfn4'), '.');
+  } else {
+    el.append('The champion is on the board: last week plain TabPFN-4 called snow or no snow right ', s(t.right_pct + '%', 'right_pct', 'tabpfn4'), ' of the time, against ', s(g.right_pct + '%', 'right_pct', 'guess'), ' for a no-skill guess. The challenger, Autofit, is training for its first race.');
+  }
+});
+dash.draw('bars', (el) => {
+  const d = dash.data('scoreboard');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'The scoreboard failed to load.' : '—'; return; }
+  const rows = d.data; el.replaceChildren();
+  const W = el.clientWidth || 600, bh = 30, gap = 16, labW = Math.min(190, W * 0.38), H = rows.length * (bh + gap);
+  const x = d3.scaleLinear().domain([0, 100]).range([0, W - labW - 60]);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', rows.map(r => r.label + ': ' + (r.right_pct == null ? 'not run yet' : r.right_pct + '% right')).join('; '));
+  const tip = d3.select(el).append('div').attr('class', 'sn-tip').style('opacity', 0);
+  const colors = { tabpfn4: dash.colors[0], autofit: dash.colors[1], guess: 'var(--cds-chart-muted)' };
+  const g = svg.selectAll('g').data(rows).join('g').attr('transform', (r, i) => `translate(0,${i * (bh + gap)})`);
+  g.append('text').attr('class', 'sn-lab').attr('x', 0).attr('y', bh / 2 + 5).text(r => r.label);
+  g.append('rect').attr('x', labW).attr('y', 0).attr('height', bh).attr('rx', 3).attr('width', r => r.right_pct == null ? 0 : x(r.right_pct)).style('fill', r => colors[r.model] || dash.colors[2])
+    .on('pointermove', (ev, r) => { const [mx, my] = d3.pointer(ev, el); tip.style('opacity', 1).style('left', Math.min(mx + 10, W - 200) + 'px').style('top', (my - 30) + 'px').text(`${r.label}: ${r.right_pct}% right, average miss ${r.brier}`); })
+    .on('pointerleave', () => tip.style('opacity', 0));
+  g.append('text').attr('x', r => labW + (r.right_pct == null ? 0 : x(r.right_pct)) + 6).attr('y', bh / 2 + 5).text(r => r.right_pct == null ? 'training now' : r.right_pct + '%');
+});
+dash.draw('log', (el) => {
+  const d = dash.data('autofit_log');
+  if (d.status !== 'ok') { el.replaceChildren(); return; }
+  el.replaceChildren(...d.data.map(r => { const li = document.createElement('li'); li.textContent = `${r.step}. ${r.idea}${r.score != null ? ' — average miss ' + r.score : ''}${r.kept ? ' (kept)' : ' (dropped)'}`; return li; }));
+});
+
+dash.onData(() => { const d = dash.data('autofit_log'); document.querySelectorAll('.sn-log-empty').forEach(p => p.hidden = !(d.status === 'ok' && d.data.length === 0)); });
+dash.draw('citydate', (el) => { const d = dash.data('cities'); if (d.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; } el.textContent = d3.utcFormat('%A, %b %-d')(new Date(d.data[0].date + 'T00:00:00Z')); });
+dash.draw('citytable', (tb) => {
+  const d = dash.data('cities'), f = dash.data('flips');
+  if (d.status !== 'ok') { tb.replaceChildren(); if (d.status === 'error') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 5; td.textContent = 'The city forecasts failed to load.'; } return; }
+  const fl = new Map((f.data || []).map(r => [r.city, r.flip]));
+  tb.replaceChildren(...d.data.map(r => {
+    const tr = document.createElement('tr');
+    const c1 = tr.insertCell(); c1.textContent = r.city;
+    const c2 = tr.insertCell(); c2.textContent = r.station; c2.className = 'sn-muted';
+    for (const k of ['tabpfn4_pct', 'autofit_pct']) { const c = tr.insertCell(); c.className = 'num'; c.textContent = r[k] == null ? '…' : r[k] + '%'; }
+    const c5 = tr.insertCell(); const v = fl.get(r.city); c5.textContent = v === 'flip' ? 'Flip' : v === 'agree' ? 'Agree' : '…'; if (v === 'flip') c5.className = 'sn-flip';
+    return tr;
+  }));
+});
+dash.draw('brier-t', (el) => { const r = row('scoreboard', 'tabpfn4'); el.textContent = r ? String(r.brier) : '—'; });
+dash.draw('brier-g', (el) => { const r = row('scoreboard', 'guess'); el.textContent = r ? String(r.brier) : '—'; });
+dash.draw('brier-a', (el) => { const r = row('scoreboard', 'autofit'); el.textContent = r && r.brier != null ? String(r.brier) : 'not run yet'; });
+</script>
