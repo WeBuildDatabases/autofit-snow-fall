@@ -8,15 +8,16 @@ now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
 val = pd.read_csv(R / "baseline_val.csv")
 models = [("tabpfn4", "Plain TabPFN-4", "p_tabpfn4")]
 if (R / "autofit_val.csv").exists():
-    val["p_autofit"] = pd.read_csv(R / "autofit_val.csv")["p_autofit"].values
     models.append(("autofit", "Autofit", "p_autofit"))
+# Autofit's file is in its own row order, so each model is graded against the answers in its own file.
+frames = {"p_tabpfn4": val, "p_autofit": pd.read_csv(R / "autofit_val.csv") if len(models) > 1 else None}
 y = val.y_snow.values
 rows = []
 for key, label, col in models:
-    p = val[col].values
+    f = frames[col]; p = f[col].values; yy = f.y_snow.values
     rows.append({"model": key, "label": label, "status": "graded",
-                 "right_pct": round(100 * float(((p >= .5) == (y == 1)).mean()), 1),
-                 "brier": round(float(((p - y) ** 2).mean()), 4)})
+                 "right_pct": round(100 * float(((p >= .5) == (yy == 1)).mean()), 1),
+                 "brier": round(float(((p - yy) ** 2).mean()), 4)})
 if len(models) == 1:
     rows.append({"model": "autofit", "label": "Autofit", "status": "not run yet", "right_pct": None, "brier": None})
 base = float(pd.read_csv("data/autofit_train.csv", usecols=["fold", "y_snow"]).query("fold == -1").y_snow.mean())
@@ -52,6 +53,10 @@ for city, la, lo in CITIES:
                 "autofit_pct": None if pa is None or pd.isna(pa) else round(100 * float(pa)), "date": str(r.t)[:10]})
 json.dump({"rows": out, "meta": [{"label": "Station picked", "value": "nearest reporting station within 40 km of the city centre"}]},
           open(P / "cities.json", "w"), indent=1)
-log = json.load(open(R / "autofit_log.json")) if (R / "autofit_log.json").exists() else {"rows": []}
+log = {"rows": []}
+if (R / "autofit_log.json").exists():
+    raw = json.load(open(R / "autofit_log.json"))
+    log = {"rows": [{"step": r["step"], "idea": r["idea"], "score": r.get("brier"), "kept": bool(r.get("kept"))} for r in raw["rows"]],
+           "meta": [{"label": "Autofit session", "value": raw.get("session", "")}, {"label": "score", "value": "average miss (Brier) on the graded week"}]}
 json.dump(log, open(P / "autofit_log.json", "w"), indent=1)
 print(json.dumps(rows, indent=1)); print(len(out), "cities"); print(now)

@@ -10,9 +10,9 @@
   {
    "model": "autofit",
    "label": "Autofit",
-   "status": "not run yet",
-   "right_pct": null,
-   "brier": null
+   "status": "graded",
+   "right_pct": 95.4,
+   "brier": 0.0343
   },
   {
    "model": "guess",

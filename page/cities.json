@@ -5,7 +5,7 @@
    "station": "Anchorage Forecast Office",
    "km": 8.4,
    "tabpfn4_pct": 99,
-   "autofit_pct": null,
+   "autofit_pct": 100,
    "date": "2026-12-11"
   },
   {
@@ -13,7 +13,7 @@
    "station": "Robbinsdale 0.6 Sse",
    "km": 6.3,
    "tabpfn4_pct": 2,
-   "autofit_pct": null,
+   "autofit_pct": 0,
    "date": "2026-12-11"
   },
   {
@@ -21,7 +21,7 @@
    "station": "Harwood Heights 4.0 Ese",
    "km": 11.2,
    "tabpfn4_pct": 1,
-   "autofit_pct": null,
+   "autofit_pct": 0,
    "date": "2026-12-11"
   },
   {
@@ -29,7 +29,7 @@
    "station": "Windsor 4.0 Ne",
    "km": 3.2,
    "tabpfn4_pct": 1,
-   "autofit_pct": null,
+   "autofit_pct": 0,
    "date": "2026-12-11"
   },
   {
@@ -37,7 +37,7 @@
    "station": "Kenmore 0.3 Ese",
    "km": 8.2,
    "tabpfn4_pct": 2,
-   "autofit_pct": null,
+   "autofit_pct": 0,
    "date": "2026-12-11"
   },
   {
@@ -45,7 +45,7 @@
    "station": "Medford 1.2 W",
    "km": 9.1,
    "tabpfn4_pct": 0,
-   "autofit_pct": null,
+   "autofit_pct": 0,
    "date": "2026-12-11"
   },
   {
@@ -53,7 +53,7 @@
    "station": "Jersey City 1.6 Nne",
    "km": 4.3,
    "tabpfn4_pct": 0,
-   "autofit_pct": null,
+   "autofit_pct": 0,
    "date": "2026-12-11"
   },
   {
@@ -61,7 +61,7 @@
    "station": "Denver 0.2 Nnw (Botanic Garden",
    "km": 2.5,
    "tabpfn4_pct": 3,
-   "autofit_pct": null,
+   "autofit_pct": 3,
    "date": "2026-12-11"
   },
   {
@@ -69,7 +69,7 @@
    "station": "Holladay 0.7 E",
    "km": 12.2,
    "tabpfn4_pct": 6,
-   "autofit_pct": null,
+   "autofit_pct": 4,
    "date": "2026-12-11"
   },
   {
@@ -77,7 +77,7 @@
    "station": "St Francis 0.3 E",
    "km": 8.4,
    "tabpfn4_pct": 1,
-   "autofit_pct": null,
+   "autofit_pct": 0,
    "date": "2026-12-11"
   },
   {
@@ -85,7 +85,7 @@
    "station": "South Burlington 2.6 Ssw",
    "km": 6.6,
    "tabpfn4_pct": 1,
-   "autofit_pct": null,
+   "autofit_pct": 1,
    "date": "2026-12-11"
   },
   {
@@ -93,7 +93,7 @@
    "station": "Portland 5.4 Nw",
    "km": 7.0,
    "tabpfn4_pct": 1,
-   "autofit_pct": null,
+   "autofit_pct": 0,
    "date": "2026-12-11"
   },
   {
@@ -101,7 +101,7 @@
    "station": "Fargo 3S",
    "km": 5.7,
    "tabpfn4_pct": 8,
-   "autofit_pct": null,
+   "autofit_pct": 2,
    "date": "2026-12-11"
   },
   {
@@ -109,7 +109,7 @@
    "station": "Duluth Nws",
    "km": 9.9,
    "tabpfn4_pct": 16,
-   "autofit_pct": null,
+   "autofit_pct": 7,
    "date": "2026-12-11"
   },
   {
@@ -117,7 +117,7 @@
    "station": "South Euclid 0.2 Ese",
    "km": 14.2,
    "tabpfn4_pct": 1,
-   "autofit_pct": null,
+   "autofit_pct": 0,
    "date": "2026-12-11"
   },
   {
@@ -125,7 +125,7 @@
    "station": "Pittsburgh 3.2 Ssw",
    "km": 5.1,
    "tabpfn4_pct": 1,
-   "autofit_pct": null,
+   "autofit_pct": 0,
    "date": "2026-12-11"
   },
   {
@@ -133,7 +133,7 @@
    "station": "Des Moines Snow",
    "km": 6.4,
    "tabpfn4_pct": 1,
-   "autofit_pct": null,
+   "autofit_pct": 0,
    "date": "2026-12-11"
   },
   {
@@ -141,7 +141,7 @@
    "station": "La Vista 2.0 Wsw",
    "km": 15.3,
    "tabpfn4_pct": 1,
-   "autofit_pct": null,
+   "autofit_pct": 0,
    "date": "2026-12-11"
   },
   {
@@ -149,7 +149,7 @@
    "station": "Billings Wfo",
    "km": 6.3,
    "tabpfn4_pct": 10,
-   "autofit_pct": null,
+   "autofit_pct": 5,
    "date": "2026-12-11"
   },
   {
@@ -157,7 +157,7 @@
    "station": "Boise City 2.0 Wsw",
    "km": 5.6,
    "tabpfn4_pct": 1,
-   "autofit_pct": null,
+   "autofit_pct": 1,
    "date": "2026-12-11"
   },
   {
@@ -165,7 +165,7 @@
    "station": "Spokane 6.1 N",
    "km": 11.2,
    "tabpfn4_pct": 3,
-   "autofit_pct": null,
+   "autofit_pct": 2,
    "date": "2026-12-11"
   },
   {
@@ -173,7 +173,7 @@
    "station": "Vienna 3.3 N",
    "km": 19.8,
    "tabpfn4_pct": 0,
-   "autofit_pct": null,
+   "autofit_pct": 0,
    "date": "2026-12-11"
   },
   {
@@ -181,7 +181,7 @@
    "station": "Etobicoke 5.6 Ese",
    "km": 9.3,
    "tabpfn4_pct": 1,
-   "autofit_pct": null,
+   "autofit_pct": 0,
    "date": "2026-12-11"
   },
   {
@@ -189,7 +189,7 @@
    "station": "Montreal 1.9 S",
    "km": 1.6,
    "tabpfn4_pct": 1,
-   "autofit_pct": null,
+   "autofit_pct": 1,
    "date": "2026-12-11"
   },
   {
@@ -197,7 +197,7 @@
    "station": "Winnipeg A Cs",
    "km": 8.1,
    "tabpfn4_pct": 9,
-   "autofit_pct": null,
+   "autofit_pct": 8,
    "date": "2026-12-11"
   },
   {
@@ -205,7 +205,7 @@
    "station": "Calgary Intl A",
    "km": 9.0,
    "tabpfn4_pct": 56,
-   "autofit_pct": null,
+   "autofit_pct": 53,
    "date": "2026-12-11"
   },
   {
@@ -213,7 +213,7 @@
    "station": "Edmonton International Cs",
    "km": 28.1,
    "tabpfn4_pct": 11,
-   "autofit_pct": null,
+   "autofit_pct": 21,
    "date": "2026-12-11"
   },
   {
@@ -221,7 +221,7 @@
    "station": "Halifax 0.9 Ene",
    "km": 0.9,
    "tabpfn4_pct": 1,
-   "autofit_pct": null,
+   "autofit_pct": 1,
    "date": "2026-12-11"
   }
  ],

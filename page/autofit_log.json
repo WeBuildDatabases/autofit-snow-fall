@@ -1,3 +1,86 @@
 {
- "rows": []
+ "rows": [
+  {
+   "step": 1,
+   "idea": "Plain TabPFN on the table as given, no changes.",
+   "score": 0.03524,
+   "kept": false
+  },
+  {
+   "step": 2,
+   "idea": "Use only TabPFN's two simplest ways of preparing the numbers.",
+   "score": 0.03602,
+   "kept": false
+  },
+  {
+   "step": 3,
+   "idea": "Treat the day-count columns (frost days, reporting days) as categories instead of numbers.",
+   "score": 0.03569,
+   "kept": false
+  },
+  {
+   "step": 4,
+   "idea": "Add clues about snow already on the ground a week before: latest depth, an 'already 1 inch' flag, whether it was growing or melting, and a rough 'what's left after warm days' guess.",
+   "score": 0.03493,
+   "kept": false
+  },
+  {
+   "step": 5,
+   "idea": "Count older winters' rows at a quarter weight so this winter matters more.",
+   "score": 0.03542,
+   "kept": false
+  },
+  {
+   "step": 6,
+   "idea": "Add clues about whether last week's precipitation fell as rain or snow.",
+   "score": 0.03565,
+   "kept": false
+  },
+  {
+   "step": 7,
+   "idea": "Combine TabPFN's four internal versions by averaging their final probabilities.",
+   "score": 0.0344,
+   "kept": true
+  },
+  {
+   "step": 8,
+   "idea": "Stop TabPFN from randomly flipping number columns upside down inside its versions.",
+   "score": 0.03567,
+   "kept": false
+  },
+  {
+   "step": 9,
+   "idea": "Make the answers slightly more confident (temperature 0.9).",
+   "score": 0.03497,
+   "kept": true
+  },
+  {
+   "step": 10,
+   "idea": "Add an 'is this winter unusual around here' clue: how much snowier or drier than normal nearby stations (about 200 km squares) have been this winter.",
+   "score": 0.03434,
+   "kept": true
+  },
+  {
+   "step": 11,
+   "idea": "Give the 'unusual winter nearby' clue at three area sizes (about 100, 200 and 400 km).",
+   "score": 0.03739,
+   "kept": false
+  },
+  {
+   "step": 12,
+   "idea": "Make the answers slightly more cautious (temperature 1.1).",
+   "score": 0.03504,
+   "kept": false
+  }
+ ],
+ "meta": [
+  {
+   "label": "Autofit session",
+   "value": "dc28ac"
+  },
+  {
+   "label": "score",
+   "value": "average miss (Brier) on the graded week"
+  }
+ ]
 }
