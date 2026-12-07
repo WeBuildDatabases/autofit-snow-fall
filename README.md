@@ -12,7 +12,7 @@ winning, what Autofit changed, and which cities' Christmas odds flipped.
 ## Status (Dec 7, 2026)
 
 - [x] `scripts/build_table.py`: builds Autofit's training table from the Door 01 pipeline.
-- [ ] First Autofit session (CLI) on that table.
+- [x] First Autofit session (CLI) on that table: session dc28ac, Dec 7. Validation log loss 0.1191 -> 0.1159, Brier 0.0353 -> 0.0343. Files in `results/autofit_*`.
 - [ ] Nightly champion vs challenger forecast + scoring.
 - [ ] GitHub Action (nightly schedule + run-now button).
 - [ ] "What changed" page section.
