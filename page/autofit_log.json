@@ -72,15 +72,5 @@
    "score": 0.03504,
    "kept": false
   }
- ],
- "meta": [
-  {
-   "label": "Autofit session",
-   "value": "dc28ac"
-  },
-  {
-   "label": "score",
-   "value": "average miss (Brier) on the graded week"
-  }
  ]
 }

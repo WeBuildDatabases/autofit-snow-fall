@@ -1,0 +1,120 @@
+{
+  "session_id": "dc28ac",
+  "created": 1796624054.8223903,
+  "updated": 1796624395.4562278,
+  "state": "fitted",
+  "phase": "done",
+  "stopping": false,
+  "dropped": [],
+  "stop_reason": "budget",
+  "last_error": null,
+  "pid": null,
+  "socket": null,
+  "data": {
+    "csv": "/root/work/autofit-snow-fall/data/autofit_train.csv",
+    "target": "y_snow"
+  },
+  "target": "y_snow",
+  "metric": "log_loss",
+  "config": {
+    "max_iterations": 12,
+    "metric": "log_loss",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "task": "classification"
+  },
+  "context": "Each row is a weather station on a target date; y_snow = 1 if >= 25 mm of snow is on the ground. Features use only data up to 7 days before. Folds are given: validation is the latest week of this winter; never change them. Lessons from a prior study: winters drift, so this winter's own rows matter more than more history rows; snow that is on the ground tends to stay.",
+  "round": 1,
+  "round_started": 1796624059.6954405,
+  "max_cost_usd": 5.0,
+  "llm_cost_usd": 0.6283685,
+  "claude_account": "api_key",
+  "tabpfn_left": {
+    "left": 21779857,
+    "period": "monthly",
+    "resets": "2027-01-01 00:00:00 UTC"
+  },
+  "llm_tokens": 408999,
+  "messages": [],
+  "decisions": [],
+  "changes": [],
+  "approval_rule": null,
+  "profile": {
+    "rows": 151104,
+    "features": 22,
+    "kinds": {
+      "number": 22,
+      "category": 0,
+      "text": 0,
+      "date": 0
+    },
+    "missing_share": 0.0595,
+    "fold_column": "fold",
+    "folds": 1,
+    "classes": 2,
+    "smallest_class_share": 0.3484,
+    "positive_class": "1",
+    "tables": {}
+  },
+  "dataset": {
+    "hash": "d20d742d2f58d674",
+    "name": "autofit_train",
+    "rows": 151104,
+    "columns": [
+      "clim_n",
+      "clim_rate",
+      "days_since_snwd",
+      "doy_cos",
+      "doy_sin",
+      "elev",
+      "frost_days_7d",
+      "lat",
+      "lon",
+      "prcp_7d",
+      "prcp_obs_7d",
+      "snow_7d",
+      "snow_obs_7d",
+      "snwd_lag11",
+      "snwd_lag7",
+      "snwd_lag8",
+      "snwd_max_7d",
+      "this_winter",
+      "tmax_7d",
+      "tmin_7d",
+      "tmin_obs_7d",
+      "window_age_days",
+      "y_snow"
+    ]
+  },
+  "cv_key": "14b1f74bf8f4f15d",
+  "custom_metric": null,
+  "audience": "beginner",
+  "report": "/root/work/autofit-snow-fall/autofit-report-dc28ac.html",
+  "live": "/root/work/autofit-snow-fall/autofit-live-dc28ac.html",
+  "said": [
+    {
+      "text": "I'll start by looking at the template, the leaderboard and the data's columns.",
+      "ts": 1796624097.7283354,
+      "tool": "bash: cat train.py; cat experiments_ca0168/leaderboard.md; cat context.md; head -3 train.csv; ls experiments_ca0168"
+    },
+    {
+      "text": "The best model is now `010_regional_winter_anomaly`, with a log loss of **0.11618**, down from the baseline's **0.11914** (lower is better). Combining the best experiments into one ensemble scores **0.11593**. All 9 experiments ran; three of them helped and the gains add up.\n\nEverything is checked against a single week (the latest week of this winter), and each run uses a fresh random seed. So differences of around 0.001 between runs could be chance rather than a real effect.\n\n**What helped (each one builds on the one before):**\n\n| Exp | What changed | Score | Ensemble |\n|---|---|---|---|\n| 004 | Snow-on-the-ground clues: latest known depth, an \"already \u226525 mm\" flag, whether depth was growing or shrinking, and a rough \"depth left after warm days\" guess | 0.11755 | 0.11755 |\n| 007 | Combine the model's 4 internal versions by averaging their final probabilities | 0.11685 | 0.11677 |\n| 010 | \"Is this winter unusual around here\" clue: in each ~200 km square, how much more or less snowy than normal nearby stations have been this winter. It is learned from training rows only and leaves out the station's own rows, so it can't see its own answers | **0.11618** | **0.11593** |\n\n**What did not help (each compared with the best run at the time):**\n- **Counting older-winter rows at a quarter weight (005):** 0.11926 vs 0.11755. Even though winters drift, simply trusting history less didn't pay off. A clue that describes how this winter differs (010) worked better.\n- **Rain and snow-share clues (006):** 0.11957 vs 0.11755.\n- **Stopping the model from flipping number columns upside down (008):** 0.11979 vs 0.11685.\n- **Confidence dial at 0.9, sharper (009):** 0.11825 vs 0.11685.\n- **Confidence dial at 1.1, more cautious (012):** 0.12310 vs 0.11618. The default of 1.0 was best in both directions.\n- **The winter clue at three area sizes, ~100/200/400 km (011):** 0.12571 vs 0.11618. The small squares probably contain too few stations.\n\n**Data checks:** I found no duplicate rows and no ID column that would let the model recognise rows it has already seen. Validation is early December of this winter, while this winter's training rows end around late November. Older winters have about 42% snowy rows against about 22% this winter, which matches the user's warning that winters drift.",
+      "ts": 1796624382.8607836,
+      "tool": null,
+      "final": true
+    }
+  ],
+  "control": {
+    "question": null,
+    "question_paused": null,
+    "limit": null,
+    "paused": false,
+    "owner": 693
+  },
+  "best": {
+    "number": 10,
+    "name": "regional_winter_anomaly",
+    "score": 0.11617509429101831
+  },
+  "n_experiments": 12
+}

@@ -1,0 +1,3 @@
+Each row is a weather station on a target date; y_snow = 1 if >= 25 mm of snow is on the ground. Features use only data up to 7 days before. Folds are given: validation is the latest week of this winter; never change them. Lessons from a prior study: winters drift, so this winter's own rows matter more than more history rows; snow that is on the ground tends to stay.
+
+The user is new to machine learning. Write each experiment's `description` in plain words a newcomer understands: what it changes and why it could help, without jargon. A description that flags a data issue still starts with `Data issue:`. Before you run an experiment, say in two or three plain sentences why you try it.

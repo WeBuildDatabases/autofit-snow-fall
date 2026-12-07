@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-12-07T06:15:39.842582+00:00",
+  "name": "snow_persistence_features",
+  "status": "success",
+  "metrics": {
+    "score": 0.11754512556128835,
+    "folds_run": 1,
+    "n_repeats": 1,
+    "runtime_s": 11.8,
+    "server_cv_job_s": 10.24,
+    "score_ensemble": 0.11754512556128835
+  },
+  "params": {
+    "persist": {},
+    "model": {
+      "model_path": "v4_default",
+      "n_estimators": 4,
+      "softmax_temperature": 1.0,
+      "balance_probabilities": false,
+      "average_before_softmax": true,
+      "ignore_pretraining_limits": true,
+      "inference_precision": null,
+      "random_state": 296122409,
+      "inference_config": "{'TRANSFORM_TEXT': False, 'TRANSFORM_DATES': False}",
+      "presets": null,
+      "categorical_features_indices": null,
+      "fit_mode": null,
+      "paper_version": true,
+      "thinking_mode": false,
+      "thinking_effort": null,
+      "thinking_timeout_s": null,
+      "thinking_metric": null,
+      "group_col": null,
+      "time_col": null,
+      "group_time_col": null,
+      "api_mode": "auto",
+      "client_options": "ClientOptions(timeout=900.0, headers={})",
+      "text_handling": "advanced",
+      "categorical_features": null,
+      "sample_weight_column": null,
+      "label_reliability_column": null
+    }
+  },
+  "description": "Adds ready-made clues about snow already on the ground a week earlier: the most recent known snow depth, a yes/no flag for 'at least 25 mm was already there', whether the depth was growing or shrinking, how warm it was (warm days melt snow) and a rough 'depth left after melting' guess. Snow on the ground tends to stay, so these should make the model's job easier.",
+  "dir": "/root/.autofit/sessions/dc28ac/work/experiments_ca0168/004_snow_persistence_features",
+  "ensemble": {
+    "score": 0.11754512556128835,
+    "size": 1,
+    "weights": {
+      "004_snow_persistence_features": 1.0
+    }
+  }
+}

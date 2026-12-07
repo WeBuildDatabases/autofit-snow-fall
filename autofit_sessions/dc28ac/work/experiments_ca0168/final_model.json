@@ -1,0 +1,1 @@
+{"best": "010_regional_winter_anomaly", "weights": {"010_regional_winter_anomaly": 4.0, "007_average_probabilities": 1.0, "009_temperature_0p9": 1.0}, "score": 0.11593284813889143, "postprocess": null, "controls": {"pin": [], "exclude": [], "single": false}}

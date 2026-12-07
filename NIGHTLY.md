@@ -1,0 +1,57 @@
+# Nightly run (runbook for the scheduled session)
+
+Each night a fresh Claude Code session follows these steps. State lives on the branch
+`claude/nightly-data` (forecast history, Autofit sessions, page data); `main` holds the code.
+
+## 0. Budget guard
+Dan approved up to 10M TabPFN credits from Dec 7 to Christmas, starting from 52.55M used
+(limit 75M, resets Jan 1). Stop and report, spending nothing, if usage is already above **62.5M**.
+Check with `python -c "import tabpfn_client as tc; print(tc.get_api_usage())"`.
+Typical costs: ~56k per nightly champion forecast, a few k per Autofit predict, ~1M per weekly retrain.
+
+## 1. Setup
+```bash
+cd ~ && for r in autofit-snow-fall will_it_snow_for_the_holidays_2026-; do
+  [ -d $r ] || git clone https://github.com/WeBuildDatabases/$r.git; done
+cd ~/autofit-snow-fall && git fetch origin && git checkout -B claude/nightly-data origin/claude/nightly-data \
+  && git merge --no-edit origin/main
+python3 -m venv ~/venv && ~/venv/bin/pip install -q -r ~/will_it_snow_for_the_holidays_2026-/requirements.txt
+uv tool install -q --exclude-newer "2 days" git+https://github.com/PriorLabs/autofit
+export TABPFN_TOKEN=$TABPFN_ACCESS_TOKEN ANTHROPIC_API_KEY=$AUTOFIT_ANTHROPIC_KEY
+export AUTOFIT_SESSION_ROOT=/tmp/autofit_live   # new sessions run here; saved copies live in autofit_sessions/
+(cd ~/will_it_snow_for_the_holidays_2026- && ~/venv/bin/python src/download.py --config config.yaml)
+~/venv/bin/python scripts/build_table.py --door01 ~/will_it_snow_for_the_holidays_2026-
+```
+(`ANTHROPIC_API_KEY` itself is hidden from cloud shells, so the key is saved as `AUTOFIT_ANTHROPIC_KEY`.)
+
+## 2. Weekly Autofit retrain (Sundays, or when there is no usable session)
+Run `autofit doctor`, then the `autofit start` command in README.md (session root above), then
+`autofit wait --timeout 3000` until the fit ends. Afterwards:
+- `echo <session id> > results/autofit_latest.txt`
+- `autofit predict` on the fold-0 rows of `data/autofit_train.csv` and write `results/autofit_val.csv`
+  with columns `ID, t, fold, y_snow, p_autofit` (keys from `data/val_keys.csv`, same row order).
+- Write `results/autofit_log.json`: `{"session", "date", "rows": [{"step", "idea", "score", "brier", "kept"}]}`,
+  one row per experiment; `idea` in plain words a non-expert understands, `score` = validation log loss,
+  `brier` = validation Brier, `kept` = part of the final model.
+- Save the session for later nights as autofit_sessions/README.md describes: copy it to
+  `autofit_sessions/<id>`, gzip `train.pkl` to `train.pkl.gz`, leave out `work/train.csv`, `host.sock`, `host.lock`.
+  `scripts/nightly.py` unpacks it itself before `autofit predict`.
+If `autofit predict` fails on a stored session on a weekday, run the retrain instead.
+
+## 3. Forecast, grade, page data
+`~/venv/bin/python scripts/nightly.py --skip-build --door01 ~/will_it_snow_for_the_holidays_2026-`
+It adds tonight's champion (plain TabPFN-4) and challenger (Autofit) forecasts to `results/forecasts.csv`,
+grades every forecast whose day now has an answer (`results/graded.csv`) and rewrites `page/*.json`.
+
+## 4. Save
+Commit `results/`, `page/`, `autofit_sessions/` and push `claude/nightly-data`.
+
+## 5. Update the results page
+Artifact slug `bf29cbc2-4af6-4858-a5b3-754558652059` (Dashboard type). Upload `page/scoreboard.json`,
+`page/cities.json` and `page/autofit_log.json` as assets, then `db_write` `update` on
+`datasets/scoreboard`, `datasets/cities` and `datasets/autofit_log` setting `source.url` to the new
+`/_blob/...` url and `updated: {at: <now, ISO UTC>, by: "Claude"}` (read each with `db_get` first for `ifVersion`).
+
+## 6. Report
+One short line per night. Call out any city whose two forecasts land on different sides of 50% (a flip),
+anything that failed, and credits used tonight and in total since Dec 7.

@@ -33,6 +33,7 @@ cur = dfc.features(con, cfg, f"""SELECT ID, dt AS t, snwd AS snwd_t FROM daily S
     WHERE snwd IS NOT NULL AND dt BETWEEN DATE '{ws}' AND DATE '{D}'""")
 q = dfc.features(con, cfg, f"""SELECT ID, DATE '{D + dt.timedelta(days=lead)}' AS t, NULL::DOUBLE AS snwd_t
     FROM daily SEMI JOIN elig USING (ID) WHERE dt = DATE '{D}' AND snwd IS NOT NULL""")
+outcomes = cur[["ID", "t", "y_snow"]].copy()  # every known this-winter answer, for grading forecasts
 vstart = D - dt.timedelta(days=a.val_days - 1)
 gap_lo = vstart - dt.timedelta(days=lead)
 t = pd.to_datetime(cur.t).dt.date
@@ -48,6 +49,7 @@ os.chdir(Path(__file__).resolve().parents[1])
 Path(a.out).parent.mkdir(parents=True, exist_ok=True)
 tab.to_csv(a.out, index=False)
 keys.to_csv(Path(a.out).with_name("val_keys.csv"), index=False)
+outcomes.to_csv(Path(a.out).with_name("outcomes.csv"), index=False)
 q["this_winter"] = 1
 q[["ID", "t"] + FEATURES + ["this_winter"]].to_csv(a.questions, index=False)
 print(f"latest target date {D}; val {vstart}..{D}; gap {gap_lo}..{vstart - dt.timedelta(days=1)} dropped")

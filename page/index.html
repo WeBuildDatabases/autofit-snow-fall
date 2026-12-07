@@ -84,7 +84,7 @@
   </div>
 
   <h2 class="sn-h" id="scoreboard">Who's winning: how often each called it right</h2>
-  <p class="sn-muted">Graded on the latest finished week, Nov 28 to Dec 4, 2026. "Right" means it said more than 50% and snow was there, or less than 50% and it wasn't.</p>
+  <p class="sn-muted">Graded on <span data-draw="period" data-source="scoreboard" data-field="period" data-row="0">—</span>. "Right" means it said more than 50% and snow was there, or less than 50% and it wasn't.</p>
   <div class="sn-card">
     <div class="sn-bars" data-draw="bars" data-source="scoreboard" aria-label="Percent of forecasts called right, by forecaster"></div>
   </div>
@@ -126,7 +126,7 @@ dash.draw('lede', (el) => {
   el.replaceChildren();
   if (a && a.right_pct != null) {
     const lead = a.brier < t.brier ? 'Autofit is ahead' : (a.brier > t.brier ? 'Plain TabPFN-4 is ahead' : 'It is a tie');
-    el.append(lead + ': last week Autofit called it right ', s(a.right_pct + '%', 'right_pct', 'autofit'), ' of the time, plain TabPFN-4 ', s(t.right_pct + '%', 'right_pct', 'tabpfn4'), '.');
+    el.append(lead + ' so far: Autofit called snow or no snow right ', s(a.right_pct + '%', 'right_pct', 'autofit'), ' of the time, plain TabPFN-4 ', s(t.right_pct + '%', 'right_pct', 'tabpfn4'), ', and a no-skill guess ', s(g.right_pct + '%', 'right_pct', 'guess'), '.');
   } else {
     el.append('The champion is on the board: last week plain TabPFN-4 called snow or no snow right ', s(t.right_pct + '%', 'right_pct', 'tabpfn4'), ' of the time, against ', s(g.right_pct + '%', 'right_pct', 'guess'), ' for a no-skill guess. The challenger, Autofit, is training for its first race.');
   }
@@ -170,6 +170,7 @@ dash.draw('citytable', (tb) => {
 });
 document.querySelectorAll('.sn-champ').forEach(e => { e.style.borderLeftColor = dash.colors[0]; });
 document.querySelectorAll('.sn-chal').forEach(e => { e.style.borderLeftColor = dash.colors[1]; });
+dash.draw('period', (el) => { const d = dash.data('scoreboard'); el.textContent = d.status === 'ok' && d.data.length ? d.data[0].period : '—'; });
 dash.draw('brier-t', (el) => { const r = row('scoreboard', 'tabpfn4'); el.textContent = r ? String(r.brier) : '—'; });
 dash.draw('brier-g', (el) => { const r = row('scoreboard', 'guess'); el.textContent = r ? String(r.brier) : '—'; });
 dash.draw('brier-a', (el) => { const r = row('scoreboard', 'autofit'); el.textContent = r && r.brier != null ? String(r.brier) : 'not run yet'; });
