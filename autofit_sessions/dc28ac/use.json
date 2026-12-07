@@ -1,0 +1,12 @@
+{
+  "id": "48e4be08fc6b3324",
+  "kind": "predict",
+  "data": "/tmp/q_feats.csv",
+  "started": 1796628111.0058088,
+  "ended": 1796628120.2483814,
+  "members_done": 3,
+  "members_total": 3,
+  "rows": 3608,
+  "predictions": "/tmp/q_pred2.csv",
+  "text": "Wrote 3608 predictions to /tmp/q_pred2.csv."
+}

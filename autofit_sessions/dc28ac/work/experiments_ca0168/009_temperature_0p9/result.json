@@ -1,0 +1,54 @@
+{
+  "timestamp": "2026-12-07T06:17:55.998816+00:00",
+  "name": "temperature_0p9",
+  "status": "success",
+  "metrics": {
+    "score": 0.11825031116054108,
+    "folds_run": 1,
+    "n_repeats": 1,
+    "runtime_s": 10.4,
+    "server_cv_job_s": 9.02,
+    "score_ensemble": 0.11664920220840067
+  },
+  "params": {
+    "persist": {},
+    "model": {
+      "model_path": "v4_default",
+      "n_estimators": 4,
+      "softmax_temperature": 0.9,
+      "balance_probabilities": false,
+      "average_before_softmax": false,
+      "ignore_pretraining_limits": true,
+      "inference_precision": null,
+      "random_state": 1656421924,
+      "inference_config": "{'TRANSFORM_TEXT': False, 'TRANSFORM_DATES': False}",
+      "presets": null,
+      "categorical_features_indices": null,
+      "fit_mode": null,
+      "paper_version": true,
+      "thinking_mode": false,
+      "thinking_effort": null,
+      "thinking_timeout_s": null,
+      "thinking_metric": null,
+      "group_col": null,
+      "time_col": null,
+      "group_time_col": null,
+      "api_mode": "auto",
+      "client_options": "ClientOptions(timeout=900.0, headers={})",
+      "text_handling": "advanced",
+      "categorical_features": null,
+      "sample_weight_column": null,
+      "label_reliability_column": null
+    }
+  },
+  "description": "Same as 007, but turns the model's confidence dial slightly toward sharper answers (0.9 instead of 1.0). Whether snow is on the ground is often very predictable from last week's depth, so slightly more confident chances may score better.",
+  "dir": "/root/.autofit/sessions/dc28ac/work/experiments_ca0168/009_temperature_0p9",
+  "ensemble": {
+    "score": 0.11664920220840067,
+    "size": 2,
+    "weights": {
+      "007_average_probabilities": 2.0,
+      "009_temperature_0p9": 1.0
+    }
+  }
+}

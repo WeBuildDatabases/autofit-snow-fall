@@ -1,0 +1,59 @@
+{
+  "timestamp": "2026-12-07T06:18:36.701504+00:00",
+  "name": "regional_winter_anomaly",
+  "status": "success",
+  "metrics": {
+    "score": 0.11617509429101831,
+    "folds_run": 1,
+    "n_repeats": 1,
+    "runtime_s": 12.9,
+    "server_cv_job_s": 10.35,
+    "score_ensemble": 0.11593284813889143
+  },
+  "params": {
+    "persist": {},
+    "anomaly": {
+      "cell_deg": 2.0,
+      "prior_n": 30.0
+    },
+    "model": {
+      "model_path": "v4_default",
+      "n_estimators": 4,
+      "softmax_temperature": 1.0,
+      "balance_probabilities": false,
+      "average_before_softmax": false,
+      "ignore_pretraining_limits": true,
+      "inference_precision": null,
+      "random_state": 1825412382,
+      "inference_config": "{'TRANSFORM_TEXT': False, 'TRANSFORM_DATES': False}",
+      "presets": null,
+      "categorical_features_indices": null,
+      "fit_mode": null,
+      "paper_version": true,
+      "thinking_mode": false,
+      "thinking_effort": null,
+      "thinking_timeout_s": null,
+      "thinking_metric": null,
+      "group_col": null,
+      "time_col": null,
+      "group_time_col": null,
+      "api_mode": "auto",
+      "client_options": "ClientOptions(timeout=900.0, headers={})",
+      "text_handling": "advanced",
+      "categorical_features": null,
+      "sample_weight_column": null,
+      "label_reliability_column": null
+    }
+  },
+  "description": "Same as 007, plus a clue about how unusual this winter is locally: in each roughly 200 km square, how much more or less often nearby stations had snow on the ground this winter than their long-term normal. It is worked out from the training rows only and leaves out the station's own rows, so it cannot peek at the answer. Winters drift, so knowing 'this area is running low on snow this year' may help.",
+  "dir": "/root/.autofit/sessions/dc28ac/work/experiments_ca0168/010_regional_winter_anomaly",
+  "ensemble": {
+    "score": 0.11593284813889143,
+    "size": 3,
+    "weights": {
+      "010_regional_winter_anomaly": 4.0,
+      "007_average_probabilities": 1.0,
+      "009_temperature_0p9": 1.0
+    }
+  }
+}

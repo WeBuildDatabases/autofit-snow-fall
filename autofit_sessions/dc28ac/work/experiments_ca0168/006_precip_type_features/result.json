@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-12-07T06:16:42.346059+00:00",
+  "name": "precip_type_features",
+  "status": "success",
+  "metrics": {
+    "score": 0.11957140577222675,
+    "folds_run": 1,
+    "n_repeats": 1,
+    "runtime_s": 12.5,
+    "server_cv_job_s": 10.48,
+    "score_ensemble": 0.11754512556128835
+  },
+  "params": {
+    "persist": {},
+    "model": {
+      "model_path": "v4_default",
+      "n_estimators": 4,
+      "softmax_temperature": 1.0,
+      "balance_probabilities": false,
+      "average_before_softmax": true,
+      "ignore_pretraining_limits": true,
+      "inference_precision": null,
+      "random_state": 473935668,
+      "inference_config": "{'TRANSFORM_TEXT': False, 'TRANSFORM_DATES': False}",
+      "presets": null,
+      "categorical_features_indices": null,
+      "fit_mode": null,
+      "paper_version": true,
+      "thinking_mode": false,
+      "thinking_effort": null,
+      "thinking_timeout_s": null,
+      "thinking_metric": null,
+      "group_col": null,
+      "time_col": null,
+      "group_time_col": null,
+      "api_mode": "auto",
+      "client_options": "ClientOptions(timeout=900.0, headers={})",
+      "text_handling": "advanced",
+      "categorical_features": null,
+      "sample_weight_column": null,
+      "label_reliability_column": null
+    }
+  },
+  "description": "Keeps the snow clues from 004 and adds clues about what kind of weather fell last week: how much of the precipitation came as snow, how much rain fell (rain melts snow, especially on existing snow), snowfall during cold weeks, and the share of nights below freezing. These separate weeks that build snow up from weeks that wash it away.",
+  "dir": "/root/.autofit/sessions/dc28ac/work/experiments_ca0168/006_precip_type_features",
+  "ensemble": {
+    "score": 0.11754512556128835,
+    "size": 1,
+    "weights": {
+      "004_snow_persistence_features": 1.0
+    }
+  }
+}

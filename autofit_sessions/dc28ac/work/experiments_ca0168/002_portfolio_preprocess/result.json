@@ -1,0 +1,52 @@
+{
+  "timestamp": "2026-12-07T06:14:45.835544+00:00",
+  "name": "portfolio_preprocess",
+  "status": "success",
+  "metrics": {
+    "score": 0.12236334058803415,
+    "folds_run": 1,
+    "n_repeats": 1,
+    "runtime_s": 8.7,
+    "server_cv_job_s": 7.71,
+    "score_ensemble": 0.11913927201871093
+  },
+  "params": {
+    "model": {
+      "model_path": "v4_default",
+      "n_estimators": 4,
+      "softmax_temperature": 1.0,
+      "balance_probabilities": false,
+      "average_before_softmax": true,
+      "ignore_pretraining_limits": true,
+      "inference_precision": null,
+      "random_state": 2,
+      "inference_config": "{'PREPROCESS_TRANSFORMS': [{'name': 'none', 'categorical_name': 'ordinal', 'append_original': False, 'differentiable': False, 'global_transformer_name': None, 'max_features_per_estimator': 2048, 'max_onehot_cardinality': None, 'random_sign_flip_numericals': True}, {'name': 'safepower', 'categorical_name': 'ordinal_shuffled', 'append_original': False, 'differentiable': False, 'global_transformer_name': None, 'max_features_per_estimator': 2048, 'max_onehot_cardinality': None, 'random_sign_flip_numericals': True}], 'TRANSFORM_TEXT': False, 'TRANSFORM_DATES': False}",
+      "presets": null,
+      "categorical_features_indices": null,
+      "fit_mode": null,
+      "paper_version": true,
+      "thinking_mode": false,
+      "thinking_effort": null,
+      "thinking_timeout_s": null,
+      "thinking_metric": null,
+      "group_col": null,
+      "time_col": null,
+      "group_time_col": null,
+      "api_mode": "auto",
+      "client_options": "ClientOptions(timeout=900.0, headers={})",
+      "text_handling": "advanced",
+      "categorical_features": null,
+      "sample_weight_column": null,
+      "label_reliability_column": null
+    }
+  },
+  "description": "Portfolio: TabPFN-4's first two preprocessing pipelines only (none / safepower), 2 estimators each.",
+  "dir": "/root/.autofit/sessions/dc28ac/work/experiments_ca0168/002_portfolio_preprocess",
+  "ensemble": {
+    "score": 0.11913927201871093,
+    "size": 1,
+    "weights": {
+      "001_baseline": 1.0
+    }
+  }
+}
