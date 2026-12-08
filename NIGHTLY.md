@@ -16,7 +16,7 @@ cd ~ && for r in autofit-snow-fall will_it_snow_for_the_holidays_2026-; do
 cd ~/autofit-snow-fall && git fetch origin && git checkout -B claude/nightly-data origin/claude/nightly-data \
   && git merge --no-edit origin/main
 python3 -m venv ~/venv && ~/venv/bin/pip install -q -r ~/will_it_snow_for_the_holidays_2026-/requirements.txt
-uv tool install -q --exclude-newer "2 days" git+https://github.com/PriorLabs/autofit
+uv tool install -q --exclude-newer "2 days" "autofit @ git+https://github.com/PriorLabs/autofit#subdirectory=plugins/autofit"
 export TABPFN_TOKEN=$TABPFN_ACCESS_TOKEN ANTHROPIC_API_KEY=$AUTOFIT_ANTHROPIC_KEY
 export AUTOFIT_SESSION_ROOT=/tmp/autofit_live   # new sessions run here; saved copies live in autofit_sessions/
 (cd ~/will_it_snow_for_the_holidays_2026- && ~/venv/bin/python src/download.py --config config.yaml)
