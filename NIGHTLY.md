@@ -7,7 +7,10 @@ Each night a fresh Claude Code session follows these steps. State lives on the b
 Dan approved up to 10M TabPFN credits from Dec 7 to Christmas, starting from 52.55M used
 (limit 75M, resets Jan 1). Stop and report, spending nothing, if usage is already above **62.5M**.
 Check with `python -c "import tabpfn_client as tc; print(tc.get_api_usage())"`.
-Typical costs: ~56k per nightly champion forecast, a few k per Autofit predict, ~1M per weekly retrain.
+Typical costs: ~58k per nightly champion forecast, ~174k per Autofit predict (it refits each of the
+saved ensemble's 3 members on the API, so about 3x the champion), ~230k a night in all, ~1M per weekly
+retrain. `scripts/nightly.py --quote` prints tonight's estimate; the script also enforces the 62.5M stop
+and prints the credits each step used, so the report can quote them.
 
 ## 1. Setup
 ```bash
@@ -22,10 +25,14 @@ export AUTOFIT_SESSION_ROOT=/tmp/autofit_live   # new sessions run here; saved c
 (cd ~/will_it_snow_for_the_holidays_2026- && ~/venv/bin/python src/download.py --config config.yaml)
 ~/venv/bin/python scripts/build_table.py --door01 ~/will_it_snow_for_the_holidays_2026-
 ```
+`scripts/nightly.py` checks the installed Autofit before any spend and reinstalls the pinned
+release (v0.1.2, from `plugins/autofit`) if it is missing or a different version, so a change in
+Autofit's repo can't break the night. To move to a newer Autofit, change `AUTOFIT_VERSION` there.
 (`ANTHROPIC_API_KEY` itself is hidden from cloud shells, so the key is saved as `AUTOFIT_ANTHROPIC_KEY`.)
 
 ## 2. Weekly Autofit retrain (Sundays, or when there is no usable session)
-Run `autofit doctor`, then the `autofit start` command in README.md (session root above), then
+Run `~/venv/bin/python scripts/nightly.py --ensure-autofit` (so the new session is made by the pinned
+release that later nights predict with), `autofit doctor`, then the `autofit start` command in README.md (session root above), then
 `autofit wait --timeout 3000` until the fit ends. Afterwards:
 - `echo <session id> > results/autofit_latest.txt`
 - `autofit predict` on the fold-0 rows of `data/autofit_train.csv` and write `results/autofit_val.csv`

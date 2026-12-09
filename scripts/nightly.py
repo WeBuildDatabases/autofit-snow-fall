@@ -5,9 +5,15 @@
 3. Challenger: the latest Autofit session in autofit_sessions/ forecasts the same questions.
 4. Append both to results/forecasts.csv; grade every forecast whose target date now has an answer
    (results/graded.csv); then rebuild the page data (scripts/page_data.py).
-Use --quote to print the champion's TabPFN credit estimate and stop.
+Use --quote to print the TabPFN credit estimate for tonight and stop.
+
+Credits: the champion is one TabPFN fit. The challenger's `autofit predict` refits every member of
+the saved Autofit ensemble on the API (dc28ac has 3 members), so it costs about members x champion.
+The script stops before spending anything if usage is above BUDGET_STOP, makes sure the pinned
+Autofit is installed before the champion is paid for, and saves the champion's forecasts as soon as
+they exist, so a challenger failure never means paying for the champion twice.
 """
-import argparse, datetime as dt, json, os, subprocess, sys
+import argparse, datetime as dt, json, os, re, shutil, subprocess, sys
 from pathlib import Path
 import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]; os.chdir(ROOT)
@@ -16,32 +22,83 @@ ap.add_argument("--door01", default="/home/user/will_it_snow_for_the_holidays_20
 ap.add_argument("--sessions", default="autofit_sessions")
 ap.add_argument("--quote", action="store_true")
 ap.add_argument("--skip-build", action="store_true")
+ap.add_argument("--ensure-autofit", action="store_true", help="install the pinned Autofit if needed, then stop")
+ap.add_argument("--budget-stop", type=float, default=62.5e6, help="stop if TabPFN usage is above this")
 a = ap.parse_args()
+# Autofit moved its package into plugins/autofit on Dec 7 (0.1.2), which broke the unpinned install.
+# Pin a release tag so the layout or a new release can't change under the nightly run.
+AUTOFIT_VERSION = "0.1.2"
+AUTOFIT_SPEC = f"autofit @ git+https://github.com/PriorLabs/autofit@v{AUTOFIT_VERSION}#subdirectory=plugins/autofit"
+
+
+def autofit_version():
+    """Installed Autofit version from `uv tool list` (the CLI has no --version), or None."""
+    if not shutil.which("autofit"):
+        return None
+    r = subprocess.run(["uv", "tool", "list"], capture_output=True, text=True)
+    m = re.search(r"^autofit v(\S+)", r.stdout, re.M)
+    return m.group(1) if m else "unknown"
+
+
+def ensure_autofit():
+    """Install the pinned Autofit if it is missing or a different version. Returns its path."""
+    have = autofit_version()
+    if have != AUTOFIT_VERSION:
+        print(f"autofit {have or 'missing'}: installing {AUTOFIT_VERSION}")
+        subprocess.run(["uv", "tool", "install", "-q", "--force", "--exclude-newer", "2 days", AUTOFIT_SPEC], check=True)
+        os.environ["PATH"] = str(Path.home() / ".local" / "bin") + os.pathsep + os.environ["PATH"]
+        have = autofit_version()
+        if have != AUTOFIT_VERSION:
+            sys.exit(f"autofit install failed (found {have}); challenger can't run, stopping before any spend")
+    return shutil.which("autofit")
+
+
+def usage():
+    import tabpfn_client as tc
+    m = re.search(r"used (\d+)", str(tc.get_api_usage()))
+    return int(m.group(1)) if m else None
+
+
+def ensemble_members(session_dir):
+    """Number of TabPFN fits one `autofit predict` makes for this session (members of the final model)."""
+    for fm in sorted(Path(session_dir).glob("work/experiments_*/final_model.json")):
+        w = json.loads(fm.read_text()).get("weights") or {}
+        return max(1, sum(1 for v in w.values() if v))
+    return 1
 os.environ.setdefault("TABPFN_TOKEN", os.environ.get("TABPFN_ACCESS_TOKEN", ""))
 py = sys.executable
+if a.ensure_autofit:
+    print("autofit ready:", ensure_autofit(), AUTOFIT_VERSION); sys.exit()
 if not a.skip_build:
     subprocess.run([py, "scripts/build_table.py", "--door01", a.door01], check=True)
 tab = pd.read_csv("data/autofit_train.csv"); q = pd.read_csv("data/questions.csv")
 feats = [c for c in tab.columns if c not in ("fold", "y_snow")]
 from tabpfn_client import TabPFNClassifier
 from tabpfn_client.cost import estimate_cost
-import tabpfn_client as tc
 cost = float(estimate_cost(tab[feats].astype("float32"), q[feats].astype("float32"), model_version="v4").estimated_cost)
-print(f"champion quote: {cost:,.0f} credits")
+sroot = Path(a.sessions)
+sessions = sorted([d for d in sroot.iterdir() if d.is_dir()], key=lambda d: d.stat().st_mtime) if sroot.exists() else []
+latest = Path("results/autofit_latest.txt").read_text().strip() if Path("results/autofit_latest.txt").exists() else (sessions[-1].name if sessions else "")
+members = ensemble_members(sroot / latest) if latest else 0
+print(f"quote: champion {cost:,.0f} credits; challenger ~{members * cost:,.0f} ({members} Autofit members x champion); "
+      f"total ~{(1 + members) * cost:,.0f}")
 if a.quote: sys.exit()
+used0 = usage()
+print(f"TabPFN usage before tonight: {used0:,}" if used0 is not None else "TabPFN usage: unknown")
+if used0 is not None and used0 > a.budget_stop:
+    sys.exit(f"usage {used0:,} is above the stop line {a.budget_stop:,.0f}: spending nothing tonight")
+autofit_exe = ensure_autofit() if latest else None
 target = str(q.t.iloc[0])[:10]
 issue = (dt.date.fromisoformat(target) - dt.timedelta(days=7)).isoformat()
 fc_path = Path("results/forecasts.csv")
 done = pd.read_csv(fc_path) if fc_path.exists() else pd.DataFrame(columns=["issue_date", "target_date", "ID", "model", "p", "session"])
-new = []
 if not ((done.target_date == target) & (done.model == "tabpfn4")).any():
     m = TabPFNClassifier(random_state=0); m.fit(tab[feats].astype("float32"), tab.y_snow)
     p = m.predict_proba(q[feats].astype("float32"))[:, 1]
-    new.append(pd.DataFrame({"issue_date": issue, "target_date": target, "ID": q.ID, "model": "tabpfn4", "p": p, "session": ""}))
-    print("champion done;", tc.get_api_usage())
-sroot = Path(a.sessions)
-sessions = sorted([d for d in sroot.iterdir() if d.is_dir()], key=lambda d: d.stat().st_mtime) if sroot.exists() else []
-latest = Path("results/autofit_latest.txt").read_text().strip() if Path("results/autofit_latest.txt").exists() else (sessions[-1].name if sessions else "")
+    done = pd.concat([done, pd.DataFrame({"issue_date": issue, "target_date": target, "ID": q.ID, "model": "tabpfn4", "p": p, "session": ""})], ignore_index=True)
+    done.to_csv(fc_path, index=False)   # saved now: a challenger failure must not cost a second champion fit
+    used1 = usage()
+    print(f"champion done: {used1 - used0:,} credits" if None not in (used0, used1) else "champion done")
 if latest and not ((done.target_date == target) & (done.model == "autofit")).any():
     import gzip, shutil, tempfile
     root = Path(tempfile.mkdtemp(prefix="autofit_sessions_")); sd = root / latest
@@ -51,14 +108,18 @@ if latest and not ((done.target_date == target) & (done.model == "autofit")).any
         with gzip.open(gz) as fi, open(sd / "train.pkl", "wb") as fo: shutil.copyfileobj(fi, fo)
     inp = Path("data/questions.features.csv"); q.drop(columns=["ID", "t"]).to_csv(inp, index=False)
     out = Path("data/questions.autofit.csv")
-    subprocess.run(["autofit", "predict", str(inp), "--session-root", str(root), "-s", latest, "-o", str(out)], check=True)
+    used1 = usage()
+    subprocess.run([autofit_exe, "predict", str(inp), "--session-root", str(root), "-s", latest, "-o", str(out)], check=True)
     pr = pd.read_csv(out)
-    new.append(pd.DataFrame({"issue_date": issue, "target_date": target, "ID": q.ID, "model": "autofit", "p": pr["proba_1"].values, "session": latest}))
-    print(f"challenger done with session {latest}")
+    done = pd.concat([done, pd.DataFrame({"issue_date": issue, "target_date": target, "ID": q.ID, "model": "autofit", "p": pr["proba_1"].values, "session": latest})], ignore_index=True)
+    done.to_csv(fc_path, index=False)
+    used2 = usage()
+    print(f"challenger done with session {latest}: {used2 - used1:,} credits" if None not in (used1, used2) else f"challenger done with session {latest}")
 elif not latest:
     print("no Autofit session yet: challenger skipped tonight")
-if new:
-    done = pd.concat([done] + new, ignore_index=True); done.to_csv(fc_path, index=False)
+used3 = usage()
+if None not in (used0, used3):
+    print(f"credits tonight: {used3 - used0:,}; usage now {used3:,}")
 oc = pd.read_csv("data/outcomes.csv"); oc["target_date"] = oc.t.astype(str).str[:10]
 g = done.merge(oc[["ID", "target_date", "y_snow"]], on=["ID", "target_date"])
 g = g[g.y_snow.notna()]
