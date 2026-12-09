@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-12-09T10:42:37.901894+00:00",
+  "name": "season_day",
+  "status": "success",
+  "metrics": {
+    "score": 0.16328317987386348,
+    "folds_run": 1,
+    "n_repeats": 1,
+    "runtime_s": 10.4,
+    "server_cv_job_s": 9.57,
+    "score_ensemble": 0.1527945196973577
+  },
+  "params": {
+    "season": {},
+    "model": {
+      "model_path": "v4_default",
+      "n_estimators": 4,
+      "softmax_temperature": 1.0,
+      "balance_probabilities": false,
+      "average_before_softmax": true,
+      "ignore_pretraining_limits": true,
+      "inference_precision": null,
+      "random_state": 694306557,
+      "inference_config": "{'TRANSFORM_TEXT': False, 'TRANSFORM_DATES': False}",
+      "presets": null,
+      "categorical_features_indices": null,
+      "fit_mode": null,
+      "paper_version": true,
+      "thinking_mode": false,
+      "thinking_effort": null,
+      "thinking_timeout_s": null,
+      "thinking_metric": null,
+      "group_col": null,
+      "time_col": null,
+      "group_time_col": null,
+      "api_mode": "auto",
+      "client_options": "ClientOptions(timeout=900.0, headers={})",
+      "text_handling": "advanced",
+      "categorical_features": null,
+      "sample_weight_column": null,
+      "label_reliability_column": null
+    }
+  },
+  "description": "Adds one number: how many days into the snow season (counted from July 1) the target date is. The data only stores the date as two wave-shaped columns, which makes 'later in the winter' hard to read; a plain day count lets the model follow how snow builds up through the season.",
+  "dir": "/tmp/autofit_live/321056/work/experiments_716e98/006_season_day",
+  "ensemble": {
+    "score": 0.1527945196973577,
+    "size": 1,
+    "weights": {
+      "001_baseline": 1.0
+    }
+  }
+}

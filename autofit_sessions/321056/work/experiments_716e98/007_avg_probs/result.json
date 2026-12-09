@@ -1,0 +1,52 @@
+{
+  "timestamp": "2026-12-09T10:42:59.297824+00:00",
+  "name": "avg_probs",
+  "status": "success",
+  "metrics": {
+    "score": 0.15724877910515442,
+    "folds_run": 1,
+    "n_repeats": 1,
+    "runtime_s": 9.1,
+    "server_cv_job_s": 8.28,
+    "score_ensemble": 0.1527945196973577
+  },
+  "params": {
+    "model": {
+      "model_path": "v4_default",
+      "n_estimators": 4,
+      "softmax_temperature": 1.0,
+      "balance_probabilities": false,
+      "average_before_softmax": false,
+      "ignore_pretraining_limits": true,
+      "inference_precision": null,
+      "random_state": 863123403,
+      "inference_config": "{'TRANSFORM_TEXT': False, 'TRANSFORM_DATES': False}",
+      "presets": null,
+      "categorical_features_indices": null,
+      "fit_mode": null,
+      "paper_version": true,
+      "thinking_mode": false,
+      "thinking_effort": null,
+      "thinking_timeout_s": null,
+      "thinking_metric": null,
+      "group_col": null,
+      "time_col": null,
+      "group_time_col": null,
+      "api_mode": "auto",
+      "client_options": "ClientOptions(timeout=900.0, headers={})",
+      "text_handling": "advanced",
+      "categorical_features": null,
+      "sample_weight_column": null,
+      "label_reliability_column": null
+    }
+  },
+  "description": "Same data as the baseline. The model is internally 4 slightly different sub-models; here their final snow chances are averaged directly, instead of averaging their raw scores first. This often gives better-calibrated chances (less over-confident), which is what the score rewards.",
+  "dir": "/tmp/autofit_live/321056/work/experiments_716e98/007_avg_probs",
+  "ensemble": {
+    "score": 0.1527945196973577,
+    "size": 1,
+    "weights": {
+      "001_baseline": 1.0
+    }
+  }
+}

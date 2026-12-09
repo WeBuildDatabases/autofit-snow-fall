@@ -1,0 +1,52 @@
+{
+  "timestamp": "2026-12-09T10:43:40.313578+00:00",
+  "name": "temp_0_85",
+  "status": "success",
+  "metrics": {
+    "score": 0.15591191697924506,
+    "folds_run": 1,
+    "n_repeats": 1,
+    "runtime_s": 9.2,
+    "server_cv_job_s": 8.39,
+    "score_ensemble": 0.1527945196973577
+  },
+  "params": {
+    "model": {
+      "model_path": "v4_default",
+      "n_estimators": 4,
+      "softmax_temperature": 0.85,
+      "balance_probabilities": false,
+      "average_before_softmax": true,
+      "ignore_pretraining_limits": true,
+      "inference_precision": null,
+      "random_state": 2003736055,
+      "inference_config": "{'TRANSFORM_TEXT': False, 'TRANSFORM_DATES': False}",
+      "presets": null,
+      "categorical_features_indices": null,
+      "fit_mode": null,
+      "paper_version": true,
+      "thinking_mode": false,
+      "thinking_effort": null,
+      "thinking_timeout_s": null,
+      "thinking_metric": null,
+      "group_col": null,
+      "time_col": null,
+      "group_time_col": null,
+      "api_mode": "auto",
+      "client_options": "ClientOptions(timeout=900.0, headers={})",
+      "text_handling": "advanced",
+      "categorical_features": null,
+      "sample_weight_column": null,
+      "label_reliability_column": null
+    }
+  },
+  "description": "Same data as the baseline, but the model's snow chances are pushed a little further from 50/50 (more decisive). Softer chances made the score worse, and snow on the ground usually stays, so many cases are near-certain; being a bit more decisive may fit them better.",
+  "dir": "/tmp/autofit_live/321056/work/experiments_716e98/009_temp_0_85",
+  "ensemble": {
+    "score": 0.1527945196973577,
+    "size": 1,
+    "weights": {
+      "001_baseline": 1.0
+    }
+  }
+}

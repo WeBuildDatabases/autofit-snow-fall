@@ -1,0 +1,52 @@
+{
+  "timestamp": "2026-12-09T10:44:37.003341+00:00",
+  "name": "no_outlier_clip",
+  "status": "success",
+  "metrics": {
+    "score": 0.15991575660232737,
+    "folds_run": 1,
+    "n_repeats": 1,
+    "runtime_s": 9.3,
+    "server_cv_job_s": 8.43,
+    "score_ensemble": 0.1527945196973577
+  },
+  "params": {
+    "model": {
+      "model_path": "v4_default",
+      "n_estimators": 4,
+      "softmax_temperature": 1.0,
+      "balance_probabilities": false,
+      "average_before_softmax": true,
+      "ignore_pretraining_limits": true,
+      "inference_precision": null,
+      "random_state": 1660577483,
+      "inference_config": "{'OUTLIER_REMOVAL_STD': None, 'TRANSFORM_TEXT': False, 'TRANSFORM_DATES': False}",
+      "presets": null,
+      "categorical_features_indices": null,
+      "fit_mode": null,
+      "paper_version": true,
+      "thinking_mode": false,
+      "thinking_effort": null,
+      "thinking_timeout_s": null,
+      "thinking_metric": null,
+      "group_col": null,
+      "time_col": null,
+      "group_time_col": null,
+      "api_mode": "auto",
+      "client_options": "ClientOptions(timeout=900.0, headers={})",
+      "text_handling": "advanced",
+      "categorical_features": null,
+      "sample_weight_column": null,
+      "label_reliability_column": null
+    }
+  },
+  "description": "Same as the baseline, but the model no longer cuts off very large values. Here the extremes are real, not typing errors: snow depths over 5 m in the mountains, and stations whose last snow-depth reading is years old (days_since_snwd up to ~2,470). Keeping them exact lets the model tell deep snow and stale readings apart from ordinary rows.",
+  "dir": "/tmp/autofit_live/321056/work/experiments_716e98/012_no_outlier_clip",
+  "ensemble": {
+    "score": 0.1527945196973577,
+    "size": 1,
+    "weights": {
+      "001_baseline": 1.0
+    }
+  }
+}

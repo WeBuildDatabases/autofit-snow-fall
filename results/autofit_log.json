@@ -1,33 +1,33 @@
 {
- "session": "dc28ac",
- "date": "2026-12-07",
- "metric": "log loss on the validation week (Nov 28 to Dec 4, 28,542 station-days); lower is better",
- "kept_means": "part of the final model (a weighted blend of three experiments)",
+ "session": "321056",
+ "date": "2026-12-09",
+ "metric": "log loss on the validation week (Dec 1 to Dec 7, 25,393 station-days); lower is better",
+ "kept_means": "part of the final model (the plain baseline alone: nothing beat it this week)",
  "baseline": {
-  "log_loss": 0.11914,
-  "brier_tabpfn4_door01": 0.0353
+  "log_loss": 0.15279,
+  "brier_tabpfn4_door01": 0.04664
  },
  "final": {
-  "log_loss": 0.11593,
-  "brier": 0.03428,
-  "blend": "regional_winter_anomaly x4, average_probabilities x1, temperature_0p9 x1"
+  "log_loss": 0.15279,
+  "brier": 0.04664,
+  "blend": "baseline x1"
  },
  "rows": [
   {
    "step": 1,
    "idea": "Plain TabPFN on the table as given, no changes.",
-   "score": 0.11914,
-   "brier": 0.03524,
-   "kept": false,
+   "score": 0.15279,
+   "brier": 0.04664,
+   "kept": true,
    "new_best": true,
-   "ensemble_weight": 0,
+   "ensemble_weight": 1.0,
    "name": "baseline"
   },
   {
    "step": 2,
    "idea": "Use only TabPFN's two simplest ways of preparing the numbers.",
-   "score": 0.12236,
-   "brier": 0.03602,
+   "score": 0.16103,
+   "brier": 0.05006,
    "kept": false,
    "new_best": false,
    "ensemble_weight": 0,
@@ -35,9 +35,9 @@
   },
   {
    "step": 3,
-   "idea": "Treat the day-count columns (frost days, reporting days) as categories instead of numbers.",
-   "score": 0.12075,
-   "brier": 0.03569,
+   "idea": "Treat the weekly count columns (frost days, readings) as categories instead of numbers.",
+   "score": 0.15937,
+   "brier": 0.04911,
    "kept": false,
    "new_best": false,
    "ensemble_weight": 0,
@@ -45,93 +45,93 @@
   },
   {
    "step": 4,
-   "idea": "Add clues about snow already on the ground a week before: latest depth, an 'already 1 inch' flag, whether it was growing or melting, and a rough 'what's left after warm days' guess.",
-   "score": 0.11755,
-   "brier": 0.03493,
-   "kept": false,
-   "new_best": true,
-   "ensemble_weight": 0,
-   "name": "snow_persistence_features"
-  },
-  {
-   "step": 5,
-   "idea": "Count older winters' rows at a quarter weight so this winter matters more.",
-   "score": 0.11926,
-   "brier": 0.03542,
+   "idea": "Count rows from older winters only 0.3 as much as this winter's rows.",
+   "score": 0.16395,
+   "brier": 0.04985,
    "kept": false,
    "new_best": false,
    "ensemble_weight": 0,
    "name": "weight_this_winter"
   },
   {
-   "step": 6,
-   "idea": "Add clues about whether last week's precipitation fell as rain or snow.",
-   "score": 0.11957,
-   "brier": 0.03565,
+   "step": 5,
+   "idea": "Add clues about whether snow already on the ground will last another week.",
+   "score": 0.15931,
+   "brier": 0.04877,
    "kept": false,
    "new_best": false,
    "ensemble_weight": 0,
-   "name": "precip_type_features"
+   "name": "persistence_feats"
+  },
+  {
+   "step": 6,
+   "idea": "Add how many days into the snow season the date is.",
+   "score": 0.16328,
+   "brier": 0.05025,
+   "kept": false,
+   "new_best": false,
+   "ensemble_weight": 0,
+   "name": "season_day"
   },
   {
    "step": 7,
-   "idea": "Combine TabPFN's four internal versions by averaging their final probabilities.",
-   "score": 0.11685,
-   "brier": 0.0344,
-   "kept": true,
-   "new_best": true,
-   "ensemble_weight": 1,
-   "name": "average_probabilities"
+   "idea": "Average the four sub-models' final snow chances directly.",
+   "score": 0.15725,
+   "brier": 0.04804,
+   "kept": false,
+   "new_best": false,
+   "ensemble_weight": 0,
+   "name": "avg_probs"
   },
   {
    "step": 8,
-   "idea": "Stop TabPFN from randomly flipping number columns upside down inside its versions.",
-   "score": 0.11979,
-   "brier": 0.03567,
+   "idea": "Make the snow chances a little less extreme (closer to 50/50).",
+   "score": 0.16348,
+   "brier": 0.04983,
+   "kept": false,
+   "new_best": false,
+   "ensemble_weight": 0,
+   "name": "temp_1_15"
+  },
+  {
+   "step": 9,
+   "idea": "Make the snow chances a little more decisive (further from 50/50).",
+   "score": 0.15591,
+   "brier": 0.04822,
+   "kept": false,
+   "new_best": false,
+   "ensemble_weight": 0,
+   "name": "temp_0_85"
+  },
+  {
+   "step": 10,
+   "idea": "Combine the two closest tries: more decisive chances plus direct averaging.",
+   "score": 0.16759,
+   "brier": 0.05213,
+   "kept": false,
+   "new_best": false,
+   "ensemble_weight": 0,
+   "name": "temp085_avgprobs"
+  },
+  {
+   "step": 11,
+   "idea": "Stop the model from randomly flipping columns upside down for variety.",
+   "score": 0.1673,
+   "brier": 0.05149,
    "kept": false,
    "new_best": false,
    "ensemble_weight": 0,
    "name": "no_sign_flip"
   },
   {
-   "step": 9,
-   "idea": "Make the answers slightly more confident (temperature 0.9).",
-   "score": 0.11825,
-   "brier": 0.03497,
-   "kept": true,
-   "new_best": false,
-   "ensemble_weight": 1,
-   "name": "temperature_0p9"
-  },
-  {
-   "step": 10,
-   "idea": "Add an 'is this winter unusual around here' clue: how much snowier or drier than normal nearby stations (about 200 km squares) have been this winter.",
-   "score": 0.11618,
-   "brier": 0.03434,
-   "kept": true,
-   "new_best": true,
-   "ensemble_weight": 4,
-   "name": "regional_winter_anomaly"
-  },
-  {
-   "step": 11,
-   "idea": "Give the 'unusual winter nearby' clue at three area sizes (about 100, 200 and 400 km).",
-   "score": 0.12571,
-   "brier": 0.03739,
-   "kept": false,
-   "new_best": false,
-   "ensemble_weight": 0,
-   "name": "multiscale_winter_anomaly"
-  },
-  {
    "step": 12,
-   "idea": "Make the answers slightly more cautious (temperature 1.1).",
-   "score": 0.1231,
-   "brier": 0.03504,
+   "idea": "Stop the model from cutting off very large values (deep mountain snow is real).",
+   "score": 0.15992,
+   "brier": 0.04931,
    "kept": false,
    "new_best": false,
    "ensemble_weight": 0,
-   "name": "temperature_1p1"
+   "name": "no_outlier_clip"
   }
  ]
 }

@@ -1,0 +1,12 @@
+{
+  "id": "bea9be58a2f0a20a",
+  "kind": "predict",
+  "data": "/tmp/val_features.csv",
+  "started": 1796813126.8290284,
+  "ended": 1796813148.4845293,
+  "members_done": 1,
+  "members_total": 1,
+  "rows": 25393,
+  "predictions": "/tmp/val_pred.csv",
+  "text": "Wrote 25393 predictions to /tmp/val_pred.csv."
+}
