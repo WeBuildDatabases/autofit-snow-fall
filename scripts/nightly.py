@@ -26,9 +26,13 @@ ap.add_argument("--ensure-autofit", action="store_true", help="install the pinne
 ap.add_argument("--budget-stop", type=float, default=62.5e6, help="stop if TabPFN usage is above this")
 a = ap.parse_args()
 # Autofit moved its package into plugins/autofit on Dec 7 (0.1.2), which broke the unpinned install.
-# Pin a release tag so the layout or a new release can't change under the nightly run.
+# Pin an exact commit: a saved model only loads with the same Autofit `core` source (its hash is
+# recorded as "0.1.2+<hash>" in the session's model_versions.json), and the v0.1.2 tag and main
+# both differ from the build that made session 321056 (Dec 9). 945cab6 has core hash f0d905541551.
 AUTOFIT_VERSION = "0.1.2"
-AUTOFIT_SPEC = f"autofit @ git+https://github.com/PriorLabs/autofit@v{AUTOFIT_VERSION}#subdirectory=plugins/autofit"
+AUTOFIT_COMMIT = "945cab687cbb5a7695910a1b8d4dfff729b8d8f4"
+AUTOFIT_CORE_HASH = "f0d905541551"
+AUTOFIT_SPEC = f"autofit @ git+https://github.com/PriorLabs/autofit@{AUTOFIT_COMMIT}#subdirectory=plugins/autofit"
 
 
 def autofit_version():
@@ -40,15 +44,27 @@ def autofit_version():
     return m.group(1) if m else "unknown"
 
 
+def autofit_core_hash():
+    """The installed Autofit's `core` source hash, computed the way Autofit records it, or None."""
+    import glob, hashlib
+    hits = glob.glob(str(Path.home() / ".local/share/uv/tools/autofit/lib/python*/site-packages/autofit/core"))
+    if not hits:
+        return None
+    package, digest = Path(hits[0]), hashlib.sha256()
+    for path in sorted(package.rglob("*.py")):
+        digest.update(str(path.relative_to(package)).encode()); digest.update(path.read_bytes())
+    return digest.hexdigest()[:12]
+
+
 def ensure_autofit():
-    """Install the pinned Autofit if it is missing or a different version. Returns its path."""
+    """Install the pinned Autofit if it is missing or a different build. Returns its path."""
     have = autofit_version()
-    if have != AUTOFIT_VERSION:
+    if have != AUTOFIT_VERSION or autofit_core_hash() != AUTOFIT_CORE_HASH:
         print(f"autofit {have or 'missing'}: installing {AUTOFIT_VERSION}")
         subprocess.run(["uv", "tool", "install", "-q", "--force", "--exclude-newer", "2 days", AUTOFIT_SPEC], check=True)
         os.environ["PATH"] = str(Path.home() / ".local" / "bin") + os.pathsep + os.environ["PATH"]
         have = autofit_version()
-        if have != AUTOFIT_VERSION:
+        if have != AUTOFIT_VERSION or autofit_core_hash() != AUTOFIT_CORE_HASH:
             sys.exit(f"autofit install failed (found {have}); challenger can't run, stopping before any spend")
     return shutil.which("autofit")
 

@@ -19,15 +19,18 @@ cd ~ && for r in autofit-snow-fall will_it_snow_for_the_holidays_2026-; do
 cd ~/autofit-snow-fall && git fetch origin && git checkout -B claude/nightly-data origin/claude/nightly-data \
   && git merge --no-edit origin/main
 python3 -m venv ~/venv && ~/venv/bin/pip install -q -r ~/will_it_snow_for_the_holidays_2026-/requirements.txt
-uv tool install -q --exclude-newer "2 days" "autofit @ git+https://github.com/PriorLabs/autofit#subdirectory=plugins/autofit"
+~/venv/bin/python scripts/nightly.py --ensure-autofit   # installs the pinned Autofit commit
 export TABPFN_TOKEN=$TABPFN_ACCESS_TOKEN ANTHROPIC_API_KEY=$AUTOFIT_ANTHROPIC_KEY
 export AUTOFIT_SESSION_ROOT=/tmp/autofit_live   # new sessions run here; saved copies live in autofit_sessions/
 (cd ~/will_it_snow_for_the_holidays_2026- && ~/venv/bin/python src/download.py --config config.yaml)
 ~/venv/bin/python scripts/build_table.py --door01 ~/will_it_snow_for_the_holidays_2026-
 ```
 `scripts/nightly.py` checks the installed Autofit before any spend and reinstalls the pinned
-release (v0.1.2, from `plugins/autofit`) if it is missing or a different version, so a change in
-Autofit's repo can't break the night. To move to a newer Autofit, change `AUTOFIT_VERSION` there.
+commit (945cab6, v0.1.2 with core hash f0d905541551) if it is missing or a different build, so a
+change in Autofit's repo can't break the night. A saved model loads only with the exact `core` source
+that saved it (see the session's `model_versions.json`): Dec 10's run failed because a fresh install
+of `main` had moved on. To move to a newer Autofit, change `AUTOFIT_COMMIT` and `AUTOFIT_CORE_HASH`
+there and retrain the same night.
 (`ANTHROPIC_API_KEY` itself is hidden from cloud shells, so the key is saved as `AUTOFIT_ANTHROPIC_KEY`.)
 
 ## 2. Weekly Autofit retrain (Sundays, or when there is no usable session)
