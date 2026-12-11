@@ -8,7 +8,7 @@ import json, datetime as dt, math, os
 from pathlib import Path
 import numpy as np, pandas as pd
 R = Path("results"); P = Path("page"); P.mkdir(exist_ok=True)
-DOOR = Path(os.environ.get("DOOR01", "/home/user/will_it_snow_for_the_holidays_2026-"))
+DOOR = Path(os.environ.get("DOOR01", os.path.expanduser("~/will_it_snow_for_the_holidays_2026-")))
 LABEL = {"tabpfn4": "Plain TabPFN-4", "autofit": "Autofit"}
 fmt = lambda d: dt.date.fromisoformat(d).strftime("%b %-d")
 
