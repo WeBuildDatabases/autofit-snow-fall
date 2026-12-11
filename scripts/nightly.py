@@ -18,7 +18,7 @@ from pathlib import Path
 import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]; os.chdir(ROOT)
 ap = argparse.ArgumentParser()
-ap.add_argument("--door01", default="/home/user/will_it_snow_for_the_holidays_2026-")
+ap.add_argument("--door01", default=os.path.expanduser("~/will_it_snow_for_the_holidays_2026-"))
 ap.add_argument("--sessions", default="autofit_sessions")
 ap.add_argument("--quote", action="store_true")
 ap.add_argument("--skip-build", action="store_true")
@@ -125,4 +125,4 @@ g = done.merge(oc[["ID", "target_date", "y_snow"]], on=["ID", "target_date"])
 g = g[g.y_snow.notna()]
 g.to_csv("results/graded.csv", index=False)
 print(f"graded rows: {len(g):,} over {g.target_date.nunique()} target dates")
-subprocess.run([py, "scripts/page_data.py"], check=True)
+subprocess.run([py, "scripts/page_data.py"], check=True, env={**os.environ, "DOOR01": a.door01})
