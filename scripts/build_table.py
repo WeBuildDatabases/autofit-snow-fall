@@ -7,12 +7,12 @@ fold column (Autofit's predefined folds; negative = always train):
 Rows whose target date falls in the 7-day gap just before the validation block are dropped,
 so no training answer would have been unknown on a validation row's issue date.
 """
-import argparse, datetime as dt, sys
+import argparse, datetime as dt, os, sys
 from pathlib import Path
 import duckdb, pandas as pd, yaml
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--door01", default="/home/user/will_it_snow_for_the_holidays_2026-")
+ap.add_argument("--door01", default=os.path.expanduser("~/will_it_snow_for_the_holidays_2026-"))
 ap.add_argument("--out", default="data/autofit_train.csv")
 ap.add_argument("--questions", default="data/questions.csv")
 ap.add_argument("--val-days", type=int, default=7)

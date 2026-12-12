@@ -53,6 +53,12 @@ If `autofit predict` fails on a stored session on a weekday, run the retrain ins
 It adds tonight's champion (plain TabPFN-4) and challenger (Autofit) forecasts to `results/forecasts.csv`,
 grades every forecast whose day now has an answer (`results/graded.csv`) and rewrites `page/*.json`.
 
+A night with no new issue date is normal. NOAA refreshes the GHCN-Daily bucket once a day, around
+00:30 UTC, and the newest day in each refresh is only partly in (on Dec 11 it held Dec 9 with 1,966
+US+CA snow-depth reports, against about 4,900 on a full day). A day counts only once it has 2,000
+reports (`MIN_STATIONS` in the Door 01 repo's `src/daily_forecast.py`), so the newest usable day is
+usually 2 to 3 days before the run. A forecast for day D can be graded from about D+3.
+
 ## 4. Save
 Commit `results/`, `page/`, `autofit_sessions/` and push `claude/nightly-data`.
 
