@@ -66,6 +66,11 @@ Artifact slug `bf29cbc2-4af6-4858-a5b3-754558652059` (Dashboard type). Upload `p
 `datasets/scoreboard`, `datasets/cities` and `datasets/autofit_log` setting `source.url` to the new
 `/_blob/...` url and `updated: {at: <now, ISO UTC>, by: "Claude"}` (read each with `db_get` first for `ifVersion`).
 
+The page's HTML is the store document `files/index.html`, a copy of `page/index.html` in this repo. The
+nightly run does not touch it. When the pipeline changes (data rule, lessons, models, retrain plan,
+grading, pages), update the "How it works" tab (`<section id="how">` in `page/index.html`) in the same
+change and write the new file to `files/index.html` (`db_get` first for `ifVersion`).
+
 ## 6. Report
 One short line per night. Call out any city whose two forecasts land on different sides of 50% (a flip),
 anything that failed, and credits used tonight and in total since Dec 7.
