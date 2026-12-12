@@ -15,7 +15,7 @@ fmt = lambda d: dt.date.fromisoformat(d).strftime("%b %-d")
 def score(p, y):
     return {"right_pct": round(100 * float(((p >= .5) == (y == 1)).mean()), 1), "brier": round(float(((p - y) ** 2).mean()), 4)}
 
-rows = []; period = None
+rows = []; period = None; phase = "nightly"
 g = pd.read_csv(R / "graded.csv") if (R / "graded.csv").exists() else pd.DataFrame()
 if len(g):
     both = g.pivot_table(index=["ID", "target_date"], columns="model", values="p").dropna()
@@ -34,11 +34,27 @@ if period is None:
         rows.append({"model": "autofit", "label": LABEL["autofit"], "status": "graded", **score(av.p_autofit.values, av.y_snow.values)})
     else:
         rows.append({"model": "autofit", "label": "Autofit", "status": "not run yet", "right_pct": None, "brier": None})
-    period = f"the practice week, Nov 28 to Dec 4 ({len(val):,} station-days)"
+    period = f"a practice week, Nov 28 to Dec 4 ({len(val):,} station-days); no nightly forecast has an answer yet"
+    phase = "practice"   # Autofit's bar here is its first model (dc28ac), which chose its recipe on this same week
     ytrain = val.y_snow.values
 base = float(pd.read_csv("data/autofit_train.csv", usecols=["fold", "y_snow"]).query("fold == -1").y_snow.mean())
 rows.append({"model": "guess", "label": "Same guess everywhere", "status": "graded", **score(np.full(len(ytrain), base), ytrain)})
-for r in rows: r["period"] = period
+fc = pd.read_csv(R / "forecasts.csv")
+tgt = fc.target_date.max()
+# Plain-words facts the page shows next to the scoreboard, so its text can't drift from the data.
+n_last = int(fc[fc.target_date == tgt].ID.nunique()); n_days = int(fc.target_date.nunique())
+coverage = f"The latest run forecast {n_last:,} stations for {fmt(tgt)}. A full day is about 3,600; {n_days} days have been forecast so far."
+autofit_now = ""
+if (R / "autofit_log.json").exists():
+    raw = json.load(open(R / "autofit_log.json"))
+    kept = [r for r in raw["rows"] if r.get("kept")]
+    when = fmt(raw["date"]) if raw.get("date") else "its last retrain"
+    if [r["step"] for r in kept] == [1]:
+        autofit_now = (f"Autofit's current model, trained {when}, is the plain recipe: none of its {len(raw['rows']) - 1} experiments "
+                       "beat it that week. Until the next retrain the two forecasters differ only in how fresh their lessons are.")
+    else:
+        autofit_now = f"Autofit's current model, trained {when}, blends {len(kept)} of the {len(raw['rows'])} recipes it tried."
+for r in rows: r.update(period=period, phase=phase, coverage=coverage, autofit_now=autofit_now)
 json.dump({"rows": rows}, open(P / "scoreboard.json", "w"), indent=1)
 
 CITIES = [("Anchorage, AK", 61.22, -149.90), ("Minneapolis, MN", 44.98, -93.27), ("Chicago, IL", 41.88, -87.63),
@@ -49,8 +65,6 @@ CITIES = [("Anchorage, AK", 61.22, -149.90), ("Minneapolis, MN", 44.98, -93.27),
   ("Billings, MT", 45.78, -108.50), ("Boise, ID", 43.62, -116.20), ("Spokane, WA", 47.66, -117.43), ("Washington, DC", 38.91, -77.04),
   ("Toronto, ON", 43.65, -79.38), ("Montreal, QC", 45.50, -73.57), ("Winnipeg, MB", 49.90, -97.14), ("Calgary, AB", 51.05, -114.07),
   ("Ottawa, ON", 45.42, -75.70), ("Quebec City, QC", 46.81, -71.21), ("Edmonton, AB", 53.55, -113.49), ("Halifax, NS", 44.65, -63.58)]
-fc = pd.read_csv(R / "forecasts.csv")
-tgt = fc.target_date.max()
 w = fc[fc.target_date == tgt].pivot_table(index="ID", columns="model", values="p").reset_index()
 st = {}
 for line in open(DOOR / "data/raw/ghcnd-stations.txt"):

@@ -53,8 +53,9 @@ grades every forecast whose day now has an answer (`results/graded.csv`) and rew
 A night with no new issue date is normal. NOAA refreshes the GHCN-Daily bucket once a day, around
 00:30 UTC, and the newest day in each refresh is only partly in (on Dec 11 it held Dec 9 with 1,966
 US+CA snow-depth reports, against about 4,900 on a full day). A day counts only once it has 2,000
-reports (`MIN_STATIONS` in the Door 01 repo's `src/daily_forecast.py`), so the newest usable day is
-usually 2 to 3 days before the run. A forecast for day D can be graded from about D+3.
+reports and 80% of the usual daily count (`MIN_STATIONS`, `MIN_SHARE` in the Door 01 repo's
+`src/daily_forecast.py`), so a half-posted day is left for the next night and the newest usable day
+is usually 3 days before the run. A forecast for day D can be graded from about D+3.
 
 ## 4. Save
 Commit `results/`, `page/`, `autofit_sessions/` and push `claude/nightly-data`.
@@ -64,6 +65,11 @@ Artifact slug `bf29cbc2-4af6-4858-a5b3-754558652059` (Dashboard type). Upload `p
 `page/cities.json` and `page/autofit_log.json` as assets, then `db_write` `update` on
 `datasets/scoreboard`, `datasets/cities` and `datasets/autofit_log` setting `source.url` to the new
 `/_blob/...` url and `updated: {at: <now, ISO UTC>, by: "Claude"}` (read each with `db_get` first for `ifVersion`).
+
+The page's HTML is the store document `files/index.html`, a copy of `page/index.html` in this repo. The
+nightly run does not touch it. When the pipeline changes (data rule, lessons, models, retrain plan,
+grading, pages), update the "How it works" tab (`<section id="how">` in `page/index.html`) in the same
+change and write the new file to `files/index.html` (`db_get` first for `ifVersion`).
 
 ## 6. Report
 One short line per night. Call out any city whose two forecasts land on different sides of 50% (a flip),
