@@ -50,7 +50,22 @@
 .sn-hero .sn-lede{color:#e8decb;font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(16px,1.6vw,19px);margin:0}
 .sn-hero .sn-lede b{color:#f3d9a4}
 .sn-panel{--color-fg:#11201c;--color-fg-muted:#53645f;--color-bg:#ffffff;--color-panel:#f4f8f6;--color-border-line:#d9e2de;--cds-text-secondary:#53645f;--cds-chart-muted:#c9d2ce;background:#fbfaf6;color:#11201c;border-radius:12px;padding:clamp(18px,3vw,36px);box-shadow:0 1px 0 rgba(0,0,0,.08)}
-.sn-panel>.sn-h:first-child{margin-top:0}
+.sn-panel>section>.sn-h:first-child{margin-top:0}
+.sn-tabs{display:flex;gap:6px;margin:0;padding:0 clamp(8px,2vw,20px)}
+.sn-tab{appearance:none;border:1px solid rgba(243,217,164,.45);border-bottom:0;background:transparent;color:#f3d9a4;font:700 clamp(15px,1.6vw,17px)/1.2 "Libre Caslon Text",Georgia,serif;padding:10px clamp(14px,2.4vw,22px);border-radius:10px 10px 0 0;cursor:pointer}
+.sn-tab:hover{background:rgba(243,217,164,.12)}
+.sn-tab:focus-visible{outline:2px solid #f3d9a4;outline-offset:2px}
+.sn-tab-on,.sn-tab-on:hover{background:#fbfaf6;color:#0f3b32;border-color:#fbfaf6}
+.sn-lane{flex-direction:column;gap:var(--cds-gap-xs);align-items:stretch}
+.sn-lane .sn-arrow{padding:0}
+.sn-lane>.sn-tag{align-self:flex-start}
+.sn-mini{border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:8px 12px;background:#f4f8f6}
+.sn-mini b{display:block}
+.sn-mini.sn-champ,.sn-mini.sn-chal{border-left-width:4px}
+.sn-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-xs)}
+.sn-dashed{border-style:dashed;background:transparent;margin-top:var(--cds-gap-xs)}
+.sn-panel a{color:#0f3b32}
+@media print{.sn-tabs{display:none}.sn-panel section[hidden]{display:block!important;break-before:page}}
 .sn-panel .sn-h{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;font-size:clamp(20px,2.2vw,26px);color:#0f3b32}
 .sn-panel .sn-card,.sn-panel .sn-step{background:#ffffff}
 .sn-panel .sn-num{background:#0f3b32;color:#fbf8f1}
@@ -71,33 +86,17 @@
     <span data-draw="lede" class="dash-skeleton">—</span>
   </p>
   </header>
+  <div class="sn-tabs" role="tablist" aria-label="Sections of this page">
+    <button type="button" class="sn-tab sn-tab-on" role="tab" id="tab-race" aria-controls="race" aria-selected="true" data-tab="race">The race</button>
+    <button type="button" class="sn-tab" role="tab" id="tab-how" aria-controls="how" aria-selected="false" tabindex="-1" data-tab="how">How it works</button>
+  </div>
   <div class="sn-panel">
+  <section id="race" role="tabpanel" aria-labelledby="tab-race">
 
   <h2 class="sn-h" id="question">The question we ask every day</h2>
   <p>Every morning we take the newest full day of weather-station reports from across the US and Canada and ask one question for each station that reported: <b>a week after that report, will there be at least an inch of snow on the ground there?</b> The answer is a chance, like "70%". Reports take about three days to arrive in full, so each forecast looks about four days past the morning it is made. When the day comes, the station reports what actually happened, so every guess gets graded. No hindsight, no excuses.</p>
-  <p class="sn-muted"><span data-draw="coverage" data-source="scoreboard" data-field="coverage" data-row="0">—</span></p>
+  <p class="sn-muted"><span data-draw="coverage" data-source="scoreboard" data-field="coverage" data-row="0">—</span> <a href="#how" data-tab-link="how">See how it works.</a></p>
 
-  <h2 class="sn-h" id="flow">How it works, start to finish</h2>
-  <div class="sn-flow" role="list" aria-label="How the forecast works, in six steps">
-    <div class="sn-step" role="listitem"><span class="sn-num">1</span><p><b>Weather stations report every day</b><span class="sn-desc">On a full day about 3,600 US and Canadian stations give us a usable snow reading, collected by NOAA. Reports trickle in over a few days.</span></p></div>
-    <div class="sn-arrow" aria-hidden="true">↓</div>
-    <div class="sn-step" role="listitem"><span class="sn-num">2</span><p><b>We turn the reports into a table of lessons</b><span class="sn-desc">Each row: a station's weather a week before, and whether an inch of snow was on the ground a week later.</span></p></div>
-    <div class="sn-arrow" aria-hidden="true">↓</div>
-    <div class="sn-step sn-forkhead" role="listitem"><span class="sn-num">3</span><p><b>Two forecasters study the same table</b></p></div>
-    <div class="sn-arrow sn-arrow-split" aria-hidden="true">↙ ↘</div>
-    <div class="sn-fork">
-      <div class="sn-step sn-champ"><span class="sn-tag">Champion · no tuning · forecasts nightly</span><b>Plain TabPFN-4</b><p class="sn-desc">Reads the lessons and forecasts straight away.</p></div>
-      <div class="sn-step sn-chal"><span class="sn-tag">Challenger · re-tunes weekly · forecasts nightly</span><b>Autofit</b><p class="sn-desc">First experiments with the recipe:</p>
-        <div class="sn-loop" aria-label="Autofit's experiment loop"><span>try an idea</span><i>→</i><span>test it on the latest graded week</span><i>→</i><span>keep or drop</span><i>↺ repeat</i><i>→</i><span>blend the best</span></div></div>
-    </div>
-    <div class="sn-arrow sn-arrow-split" aria-hidden="true">↘ ↙</div>
-    <div class="sn-step" role="listitem"><span class="sn-num">4</span><p><b>Each gives every station a chance of snow, 7 days out</b><span class="sn-desc">For example, "a 70% chance of an inch or more on the ground next Friday."</span></p></div>
-    <div class="sn-arrow" aria-hidden="true">↓</div>
-    <div class="sn-step" role="listitem"><span class="sn-num">5</span><p><b>A week later, reality grades them</b><span class="sn-desc">Each station reports whether an inch or more was actually there, and every forecast is scored.</span></p></div>
-    <p class="sn-cycle">↺ Repeats every day. Graded days become new lessons in step 2.</p>
-    <div class="sn-arrow" aria-hidden="true">↓</div>
-    <div class="sn-step" role="listitem"><span class="sn-num">6</span><p><b>This page shows who's winning</b><span class="sn-desc">The scoreboard, what Autofit tried, and the cities where the two disagree, counting down to Christmas Day.</span></p></div>
-  </div>
 
   <h2 class="sn-h" id="forecasters">Meet the two forecasters</h2>
   <div class="sn-two">
@@ -117,7 +116,7 @@
   <div class="sn-card">
     <div class="sn-bars" data-draw="bars" data-source="scoreboard" aria-label="Percent of forecasts called right, by forecaster"></div>
   </div>
-  <p class="sn-muted" data-draw="practicenote" data-source="scoreboard" data-field="phase" data-row="0" hidden>This is a practice week, not the race. Autofit's bar is its first model, which chose its recipe by its score on this same week, so its small lead is flattering. The nightly forecasts replace these bars as soon as their days have answers.</p>
+  <p class="sn-muted" id="practice-note" hidden>This is a practice week, not the race. Autofit's bar is its first model, which chose its recipe by its score on this same week, so its small lead is flattering. The nightly forecasts replace these bars as soon as their days have answers.</p>
   <p class="sn-muted" id="scoreboard-note">The grey bar is a forecaster with no skill at all: it gives every station the same chance, the overall snow rate. Beating it shows a forecaster is actually reading the weather.</p>
 
   <h2 class="sn-h" id="tried">What Autofit tried</h2>
@@ -143,6 +142,75 @@
     <p>Average miss so far: TabPFN-4 <b data-source="scoreboard" data-field="brier" data-where="model=tabpfn4" data-draw="brier-t">—</b>, same-guess-everywhere <b data-source="scoreboard" data-field="brier" data-where="model=guess" data-draw="brier-g">—</b>, Autofit <b data-source="scoreboard" data-field="brier" data-where="model=autofit" data-draw="brier-a">—</b>.</p>
     <p>Both forecasters only ever see what was known a week before the day they're guessing. In the practice week the graded rows were kept out of training, but Autofit chose which ideas to keep by its score on that same week. The nightly forecasts have no such overlap.</p>
   </details>
+  </section>
+  <section id="how" role="tabpanel" aria-labelledby="tab-how" hidden>
+  <h2 class="sn-h" id="flow">The short version</h2>
+  <div class="sn-flow" role="list" aria-label="How the forecast works, in six steps">
+    <div class="sn-step" role="listitem"><span class="sn-num">1</span><p><b>Weather stations report every day</b><span class="sn-desc">On a full day about 3,600 US and Canadian stations give us a usable snow reading, collected by NOAA. Reports trickle in over a few days.</span></p></div>
+    <div class="sn-arrow" aria-hidden="true">↓</div>
+    <div class="sn-step" role="listitem"><span class="sn-num">2</span><p><b>We turn the reports into a table of lessons</b><span class="sn-desc">Each row: a station's weather a week before, and whether an inch of snow was on the ground a week later.</span></p></div>
+    <div class="sn-arrow" aria-hidden="true">↓</div>
+    <div class="sn-step sn-forkhead" role="listitem"><span class="sn-num">3</span><p><b>Two forecasters study the same table</b></p></div>
+    <div class="sn-arrow sn-arrow-split" aria-hidden="true">↙ ↘</div>
+    <div class="sn-fork">
+      <div class="sn-step sn-champ"><span class="sn-tag">Champion · no tuning · forecasts nightly</span><b>Plain TabPFN-4</b><p class="sn-desc">Reads the lessons and forecasts straight away.</p></div>
+      <div class="sn-step sn-chal"><span class="sn-tag">Challenger · re-tunes weekly · forecasts nightly</span><b>Autofit</b><p class="sn-desc">First experiments with the recipe:</p>
+        <div class="sn-loop" aria-label="Autofit's experiment loop"><span>try an idea</span><i>→</i><span>test it on the latest graded week</span><i>→</i><span>keep or drop</span><i>↺ repeat</i><i>→</i><span>blend the best</span></div></div>
+    </div>
+    <div class="sn-arrow sn-arrow-split" aria-hidden="true">↘ ↙</div>
+    <div class="sn-step" role="listitem"><span class="sn-num">4</span><p><b>Each gives every station a chance of snow, 7 days out</b><span class="sn-desc">For example, "a 70% chance of an inch or more on the ground next Friday."</span></p></div>
+    <div class="sn-arrow" aria-hidden="true">↓</div>
+    <div class="sn-step" role="listitem"><span class="sn-num">5</span><p><b>A week later, reality grades them</b><span class="sn-desc">Each station reports whether an inch or more was actually there, and every forecast is scored.</span></p></div>
+    <p class="sn-cycle">↺ Repeats every day. Graded days become new lessons in step 2.</p>
+    <div class="sn-arrow" aria-hidden="true">↓</div>
+    <div class="sn-step" role="listitem"><span class="sn-num">6</span><p><b>This page shows who's winning</b><span class="sn-desc">The scoreboard, what Autofit tried, and the cities where the two disagree, counting down to Christmas Day.</span></p></div>
+  </div>
+
+  <h2 class="sn-h" id="pipeline">The full pipeline, behind the scenes</h2>
+  <p>Two jobs run every day from the same weather reports. One feeds the daily scorecard on our main results page. The other is the race on this page.</p>
+  <div class="sn-flow" role="list" aria-label="The full pipeline, from weather reports to the two pages">
+    <div class="sn-step" role="listitem"><span class="sn-num">1</span><p><b>NOAA collects the station reports</b><span class="sn-desc">US and Canadian stations send in snow depth, snowfall, rain and temperature. A full day holds about 4,900 snow readings.</span></p></div>
+    <div class="sn-arrow" aria-hidden="true">↓</div>
+    <div class="sn-step" role="listitem"><span class="sn-num">2</span><p><b>We wait for a full day</b><span class="sn-desc">A day's reports arrive over about three days: roughly 40% on the first morning, 85% on the next. We use the newest day that is nearly full, so about 3,600 stations get a forecast instead of half that.</span></p></div>
+    <div class="sn-arrow sn-arrow-split" aria-hidden="true">↙ ↘</div>
+    <div class="sn-fork" role="listitem">
+      <div class="sn-step sn-lane" id="job-scorecard">
+        <span class="sn-tag">Job 1 · daily scorecard · main results page</span>
+        <div class="sn-mini"><b>Lessons</b><span class="sn-desc">The last 21 days of this winter, plus 100,000 station-days from 19 past winters.</span></div>
+        <div class="sn-arrow" aria-hidden="true">↓</div>
+        <div class="sn-mini sn-champ"><b>Plain TabPFN-4</b><span class="sn-desc">Reads the lessons and forecasts straight away. No tuning.</span></div>
+      </div>
+      <div class="sn-step sn-lane" id="job-showdown">
+        <span class="sn-tag">Job 2 · the race · this page</span>
+        <div class="sn-mini"><b>Lessons</b><span class="sn-desc">All of this winter so far, plus the same 100,000 past station-days.</span></div>
+        <div class="sn-arrow" aria-hidden="true">↓</div>
+        <div class="sn-pair">
+          <div class="sn-mini sn-champ"><b>Champion: plain TabPFN-4</b><span class="sn-desc">Refit on the lessons every night.</span></div>
+          <div class="sn-mini sn-chal"><b>Challenger: Autofit</b><span class="sn-desc">Forecasts with the recipe it saved at its last retrain.</span></div>
+        </div>
+        <div class="sn-mini sn-dashed"><b>About once a week, Autofit retrains</b><span class="sn-desc">An AI assistant tests 12 recipes on the latest week and keeps what helps. If nothing helps, it keeps the plain recipe.</span></div>
+      </div>
+    </div>
+    <div class="sn-arrow sn-arrow-split" aria-hidden="true">↘ ↙</div>
+    <div class="sn-step" role="listitem"><span class="sn-num">3</span><p><b>Every forecast is a chance of snow, 7 days after the report</b><span class="sn-desc">One chance per station of at least an inch of snow on the ground. Forecasts are saved when made and never changed.</span></p></div>
+    <div class="sn-arrow" aria-hidden="true">↓</div>
+    <div class="sn-step" role="listitem"><span class="sn-num">4</span><p><b>The station's own report grades it</b><span class="sn-desc">The answer arrives about three days after the target day. Graded days become new lessons for both jobs.</span></p></div>
+    <div class="sn-arrow sn-arrow-split" aria-hidden="true">↙ ↘</div>
+    <div class="sn-fork" role="listitem">
+      <div class="sn-step sn-lane"><span class="sn-tag">Main results page</span><b>Daily scorecard and Christmas map</b><span class="sn-desc">The map shows 13,456 stations. Until Dec 21 it is history only: how often each had snow at Christmas over 22 winters.</span></div>
+      <div class="sn-step sn-lane"><span class="sn-tag">This page</span><b>Scoreboard, Autofit's experiments, city table</b><span class="sn-desc">The city table shows the nearest forecast station to each of 30 cities, when one is within 40 km.</span></div>
+    </div>
+  </div>
+
+  <h2 class="sn-h" id="now">Where things stand</h2>
+  <div class="sn-card">
+    <ul class="sn-steps">
+      <li><span data-draw="coverage" data-source="scoreboard" data-field="coverage" data-row="0">—</span></li>
+      <li><span data-draw="autofitnow" data-source="scoreboard" data-field="autofit_now" data-row="0">—</span></li>
+      <li>The scoreboard is graded on <span data-draw="period" data-source="scoreboard" data-field="period" data-row="0">—</span>.</li>
+    </ul>
+  </div>
+  </section>
   </div>
 </div>
 </div>
@@ -204,10 +272,23 @@ dash.draw('citytable', (tb) => {
 document.querySelectorAll('.sn-champ').forEach(e => { e.style.borderLeftColor = '#2f6d55'; });
 document.querySelectorAll('.sn-chal').forEach(e => { e.style.borderLeftColor = '#9a1a2e'; });
 dash.draw('period', (el) => { const d = dash.data('scoreboard'); el.textContent = d.status === 'ok' && d.data.length ? d.data[0].period : '—'; });
-dash.draw('coverage', (el) => { const r = row('scoreboard', 'tabpfn4'); el.textContent = r && r.coverage ? r.coverage : ''; });
-dash.draw('autofitnow', (el) => { const r = row('scoreboard', 'tabpfn4'); el.textContent = r && r.autofit_now ? r.autofit_now : ''; });
-dash.draw('practicenote', (el) => { const r = row('scoreboard', 'tabpfn4'); el.hidden = !(r && r.phase === 'practice'); });
+dash.draw('coverage', (el) => { const r = row('scoreboard', 'tabpfn4'); el.textContent = r && r.coverage ? r.coverage : '—'; });
+dash.draw('autofitnow', (el) => { const r = row('scoreboard', 'tabpfn4'); el.textContent = r && r.autofit_now ? r.autofit_now : '—'; });
+dash.onData(() => { const r = row('scoreboard', 'tabpfn4'); document.querySelectorAll('#practice-note').forEach(p => { p.hidden = !(r && r.phase === 'practice'); }); });
 dash.draw('brier-t', (el) => { const r = row('scoreboard', 'tabpfn4'); el.textContent = r ? String(r.brier) : '—'; });
 dash.draw('brier-g', (el) => { const r = row('scoreboard', 'guess'); el.textContent = r ? String(r.brier) : '—'; });
 dash.draw('brier-a', (el) => { const r = row('scoreboard', 'autofit'); el.textContent = r && r.brier != null ? String(r.brier) : 'not run yet'; });
+const showTab = (name, link) => {
+  const sections = document.querySelectorAll('.sn-panel > section');
+  if (![...sections].some(s => s.id === name)) return;
+  sections.forEach(s => { s.hidden = s.id !== name; });
+  document.querySelectorAll('.sn-tab').forEach(b => { const on = b.dataset.tab === name; b.classList.toggle('sn-tab-on', on); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+  if (link) dash.setLink(name);
+};
+document.querySelectorAll('.sn-tab').forEach(b => {
+  b.addEventListener('click', () => showTab(b.dataset.tab, true));
+  b.addEventListener('keydown', (ev) => { if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return; const all = [...document.querySelectorAll('.sn-tab')]; const n = all[(all.indexOf(b) + (ev.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length]; n.focus(); showTab(n.dataset.tab, true); });
+});
+document.querySelectorAll('[data-tab-link]').forEach(a => a.addEventListener('click', (ev) => { ev.preventDefault(); showTab(a.dataset.tabLink, true); document.querySelectorAll('.sn-tabs').forEach(t => t.scrollIntoView({ block: 'start' })); }));
+{ const h = (location.hash || '').slice(1); const sec = h && [...document.querySelectorAll('.sn-panel > section')].find(s => s.id === h || s.querySelector('#' + CSS.escape(h))); if (sec) showTab(sec.id, false); }
 </script>
