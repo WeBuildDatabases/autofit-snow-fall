@@ -21,7 +21,7 @@
    "label": "Same guess everywhere",
    "status": "graded",
    "right_pct": 76.8,
-   "brier": 0.1946,
+   "brier": 0.1907,
    "period": "the practice week, Nov 28 to Dec 4 (28,542 station-days)"
   }
  ]
