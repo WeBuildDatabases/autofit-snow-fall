@@ -50,7 +50,7 @@ autofit start data/autofit_train.csv --target y_snow --metric log_loss \
 Brier score is the Door 01 metric; log loss is the closest built-in proper score.
 
 Cost quotes (free `estimate_cost`): ~54k TabPFN credits per experiment, ~1M per retrain;
-~56k per nightly forecast per model. Approved budget: 10M credits through Christmas.
+~56k per nightly forecast per model.
 
 Interface: Autofit CLI.
 
