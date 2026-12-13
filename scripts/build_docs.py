@@ -5,6 +5,7 @@ the theme's CSS variables and uploaded assets (/_blob/...). This script wraps th
 drawing code in a standalone document:
   - a small `dash` stand-in that loads the three data files and runs the page's draw callbacks,
   - d3 v7 (vendored in docs/vendor/, ISC licence), the Caslon fonts and the cover picture,
+  - masthead links to the four public contest pages, and a footer link to this repository,
   - default values for the theme variables the page uses.
 
 The page reads its data live from the `claude/nightly-data` branch (where the nightly run commits
@@ -22,9 +23,11 @@ FONTS = {"11d55afadca61814d0067d9d34839df8": "fonts/caslon-regular.woff2",
          "1b200cff84c1287d12149bdae9a9ff20": "fonts/caslon-bold.woff2",
          "a2e18308a2a2dd124c0e44908bf7259d": "fonts/caslon-italic.woff2",
          "685d30b4d31c1a4e8b048de954d5f571": "winter.webp"}
-NAV = {"https://claude.ai/artifact/KiRG2q77FF9NdpK2sQv9kt": "https://github.com/WeBuildDatabases/will_it_snow_for_the_holidays_2026-",
-       "https://claude.ai/artifact/Qc8RZAChPmDo74kYpn8toz": f"https://github.com/{REPO}",
-       "https://claude.ai/artifact/5bRezzUe8UXvt3Sh7WS4Kh": "https://github.com/WeBuildDatabases/tabpfn-advent-thinking-budget"}
+PAGES = [("White Christmas", "https://webuilddatabases.github.io/will_it_snow_for_the_holidays_2026-/"),
+         ("Snow Showdown", "https://webuilddatabases.github.io/autofit-snow-fall/"),
+         ("Thinking Budget", "https://webuilddatabases.github.io/tabpfn-advent-thinking-budget/"),
+         ("Sprig", "https://webuilddatabases.github.io/tabpfn-advent-sprig-agent/")]
+FOOTER = "Winter Almanac &nbsp; / &nbsp; Advent of TabPFN · December 2026"
 
 THEME = """:root{--font-anthropic-sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
 --font-anthropic-serif:"Libre Caslon Text",Georgia,serif;--color-fg:#18382f;--color-fg-muted:#536762;--color-bg:#fff;
@@ -64,8 +67,14 @@ def main():
     for blob, path in FONTS.items():
         html = html.replace(f"/_blob/{blob}", path)
     assert "/_blob/" not in html, "page uses an upload this script doesn't know about"
-    for old, new in NAV.items():
-        html = html.replace(old, new)
+    # Masthead: the four public contest pages; footer: this repository.
+    cur = ' aria-current="page"'
+    nav = '<nav class="links" aria-label="Winter Almanac pages">' + "".join(
+        f'<a href="{u}"{cur if n == "Snow Showdown" else ""}>{n}</a>' for n, u in PAGES) + "</nav>"
+    html, n = re.subn(r'<nav class="links"[^>]*>.*?</nav>', nav, html, count=1, flags=re.S)
+    assert n == 1, "masthead links not found"
+    assert FOOTER in html, "footer not found"
+    html = html.replace(FOOTER, FOOTER + f' &nbsp; / &nbsp; <a href="https://github.com/{REPO}" style="color:inherit">Code and data on GitHub</a>', 1)
     html = re.sub(r'<meta name="dash-[^>]*>\n?', "", html)
     html = html.replace("<style>", "<style>\n" + THEME + "\n", 1)
     html = html.replace('<h2 class="sn-h" id="scoreboard">',
