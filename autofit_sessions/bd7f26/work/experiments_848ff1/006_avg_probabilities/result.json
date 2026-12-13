@@ -1,0 +1,52 @@
+{
+  "timestamp": "2026-12-13T10:43:57.362722+00:00",
+  "name": "avg_probabilities",
+  "status": "success",
+  "metrics": {
+    "score": 0.17815276731199658,
+    "folds_run": 1,
+    "n_repeats": 1,
+    "runtime_s": 9.8,
+    "server_cv_job_s": 8.67,
+    "score_ensemble": 0.16791355165088845
+  },
+  "params": {
+    "model": {
+      "model_path": "v4_default",
+      "n_estimators": 4,
+      "softmax_temperature": 1.0,
+      "balance_probabilities": false,
+      "average_before_softmax": false,
+      "ignore_pretraining_limits": true,
+      "inference_precision": null,
+      "random_state": 1867135881,
+      "inference_config": "{'TRANSFORM_TEXT': False, 'TRANSFORM_DATES': False}",
+      "presets": null,
+      "categorical_features_indices": null,
+      "fit_mode": null,
+      "paper_version": true,
+      "thinking_mode": false,
+      "thinking_effort": null,
+      "thinking_timeout_s": null,
+      "thinking_metric": null,
+      "group_col": null,
+      "time_col": null,
+      "group_time_col": null,
+      "api_mode": "auto",
+      "client_options": "ClientOptions(timeout=900.0, headers={})",
+      "text_handling": "advanced",
+      "categorical_features": null,
+      "sample_weight_column": null,
+      "label_reliability_column": null
+    }
+  },
+  "description": "The model is a team of four sub-models. Here their answers are combined by averaging their final probabilities directly, instead of averaging their raw scores first. Averaging probabilities tends to give more cautious, less overconfident answers, which the score used here (log loss) rewards.",
+  "dir": "/tmp/autofit_live/bd7f26/work/experiments_848ff1/006_avg_probabilities",
+  "ensemble": {
+    "score": 0.16791355165088845,
+    "size": 1,
+    "weights": {
+      "001_baseline": 1.0
+    }
+  }
+}

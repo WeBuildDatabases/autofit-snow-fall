@@ -1,0 +1,56 @@
+{
+  "timestamp": "2026-12-13T10:45:19.977840+00:00",
+  "name": "neighbor_clim",
+  "status": "success",
+  "metrics": {
+    "score": 0.1687199139543966,
+    "folds_run": 1,
+    "n_repeats": 1,
+    "runtime_s": 12.0,
+    "server_cv_job_s": 10.22,
+    "score_ensemble": 0.1667960298205179
+  },
+  "params": {
+    "nbr": {
+      "k": 5
+    },
+    "model": {
+      "model_path": "v4_default",
+      "n_estimators": 4,
+      "softmax_temperature": 0.85,
+      "balance_probabilities": false,
+      "average_before_softmax": true,
+      "ignore_pretraining_limits": true,
+      "inference_precision": null,
+      "random_state": 1849303549,
+      "inference_config": "{'TRANSFORM_TEXT': False, 'TRANSFORM_DATES': False}",
+      "presets": null,
+      "categorical_features_indices": null,
+      "fit_mode": null,
+      "paper_version": true,
+      "thinking_mode": false,
+      "thinking_effort": null,
+      "thinking_timeout_s": null,
+      "thinking_metric": null,
+      "group_col": null,
+      "time_col": null,
+      "group_time_col": null,
+      "api_mode": "auto",
+      "client_options": "ClientOptions(timeout=900.0, headers={})",
+      "text_handling": "advanced",
+      "categorical_features": null,
+      "sample_weight_column": null,
+      "label_reliability_column": null
+    }
+  },
+  "description": "Adds what nearby stations tell us: the average past snow rate of the 5 closest other stations, how much higher or lower this station sits than them, and how far away they are. 15% of rows have no past snow rate of their own, and snow climate changes smoothly across the map, so neighbours give a stand-in. The station list is built only from the rows the model learns from.",
+  "dir": "/tmp/autofit_live/bd7f26/work/experiments_848ff1/009_neighbor_clim",
+  "ensemble": {
+    "score": 0.1667960298205179,
+    "size": 2,
+    "weights": {
+      "001_baseline": 1.0,
+      "009_neighbor_clim": 1.0
+    }
+  }
+}

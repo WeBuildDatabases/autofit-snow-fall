@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-12-13T10:44:39.912405+00:00",
+  "name": "no_sign_flip",
+  "status": "success",
+  "metrics": {
+    "score": 0.17595677154745218,
+    "folds_run": 1,
+    "n_repeats": 1,
+    "runtime_s": 9.8,
+    "server_cv_job_s": 8.69,
+    "score_ensemble": 0.16748770310697508
+  },
+  "params": {
+    "model": {
+      "model_path": "v4_default",
+      "n_estimators": 4,
+      "softmax_temperature": 0.85,
+      "balance_probabilities": false,
+      "average_before_softmax": true,
+      "ignore_pretraining_limits": true,
+      "inference_precision": null,
+      "random_state": 2087712989,
+      "inference_config": "{'PREPROCESS_TRANSFORMS': [{'name': 'none', 'categorical_name': 'ordinal', 'append_original': False, 'differentiable': False, 'global_transformer_name': None, 'max_features_per_estimator': 2048, 'max_onehot_cardinality': None, 'random_sign_flip_numericals': False}, {'name': 'safepower', 'categorical_name': 'ordinal_shuffled', 'append_original': False, 'differentiable': False, 'global_transformer_name': None, 'max_features_per_estimator': 2048, 'max_onehot_cardinality': None, 'random_sign_flip_numericals': False}, {'name': 'squashing_scaler_default', 'categorical_name': 'ordinal_shuffled', 'append_original': False, 'differentiable': False, 'global_transformer_name': None, 'max_features_per_estimator': 2048, 'max_onehot_cardinality': None, 'random_sign_flip_numericals': False}, {'name': 'quantile_norm', 'categorical_name': 'ordinal', 'append_original': False, 'differentiable': False, 'global_transformer_name': None, 'max_features_per_estimator': 2048, 'max_onehot_cardinality': None, 'random_sign_flip_numericals': False}], 'TRANSFORM_TEXT': False, 'TRANSFORM_DATES': False}",
+      "presets": null,
+      "categorical_features_indices": null,
+      "fit_mode": null,
+      "paper_version": true,
+      "thinking_mode": false,
+      "thinking_effort": null,
+      "thinking_timeout_s": null,
+      "thinking_metric": null,
+      "group_col": null,
+      "time_col": null,
+      "group_time_col": null,
+      "api_mode": "auto",
+      "client_options": "ClientOptions(timeout=900.0, headers={})",
+      "text_handling": "advanced",
+      "categorical_features": null,
+      "sample_weight_column": null,
+      "label_reliability_column": null
+    }
+  },
+  "description": "By default the model randomly turns some number columns upside down (multiplies them by -1) for some of its four sub-models, to add variety. Snow depth is very lopsided (mostly 0, a few huge values) and carries most of the signal, and an upside-down version of it looks unlike anything natural. This turns the flipping off; everything else matches the temperature-0.85 run.",
+  "dir": "/tmp/autofit_live/bd7f26/work/experiments_848ff1/008_no_sign_flip",
+  "ensemble": {
+    "score": 0.16748770310697508,
+    "size": 2,
+    "weights": {
+      "001_baseline": 1.0,
+      "007_sharper_temp085": 1.0
+    }
+  }
+}

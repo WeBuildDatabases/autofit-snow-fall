@@ -1,0 +1,44 @@
+{
+  "timestamp": "2026-12-13T10:41:17.943030+00:00",
+  "name": "baseline",
+  "status": "success",
+  "metrics": {
+    "score": 0.16791355165088845,
+    "folds_run": 1,
+    "n_repeats": 1,
+    "runtime_s": 15.2,
+    "server_cv_job_s": 13.95
+  },
+  "params": {
+    "model": {
+      "model_path": "v4_default",
+      "n_estimators": 4,
+      "softmax_temperature": 1.0,
+      "balance_probabilities": false,
+      "average_before_softmax": true,
+      "ignore_pretraining_limits": true,
+      "inference_precision": null,
+      "random_state": 0,
+      "inference_config": "{'TRANSFORM_TEXT': False, 'TRANSFORM_DATES': False}",
+      "presets": null,
+      "categorical_features_indices": null,
+      "fit_mode": null,
+      "paper_version": true,
+      "thinking_mode": false,
+      "thinking_effort": null,
+      "thinking_timeout_s": null,
+      "thinking_metric": null,
+      "group_col": null,
+      "time_col": null,
+      "group_time_col": null,
+      "api_mode": "auto",
+      "client_options": "ClientOptions(timeout=900.0, headers={})",
+      "text_handling": "advanced",
+      "categorical_features": null,
+      "sample_weight_column": null,
+      "label_reliability_column": null
+    }
+  },
+  "description": "Baseline, no preprocessing",
+  "dir": "/tmp/autofit_live/bd7f26/work/experiments_848ff1/001_baseline"
+}

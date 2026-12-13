@@ -1,0 +1,59 @@
+{
+  "timestamp": "2026-12-13T10:45:56.889298+00:00",
+  "name": "neighbor_this_winter",
+  "status": "success",
+  "metrics": {
+    "score": 0.16360067848752266,
+    "folds_run": 1,
+    "n_repeats": 1,
+    "runtime_s": 13.0,
+    "server_cv_job_s": 10.51,
+    "score_ensemble": 0.16230520459009798
+  },
+  "params": {
+    "nbr": {
+      "k": 5
+    },
+    "nbr_tw": {
+      "k": 10
+    },
+    "model": {
+      "model_path": "v4_default",
+      "n_estimators": 4,
+      "softmax_temperature": 0.85,
+      "balance_probabilities": false,
+      "average_before_softmax": true,
+      "ignore_pretraining_limits": true,
+      "inference_precision": null,
+      "random_state": 970231892,
+      "inference_config": "{'TRANSFORM_TEXT': False, 'TRANSFORM_DATES': False}",
+      "presets": null,
+      "categorical_features_indices": null,
+      "fit_mode": null,
+      "paper_version": true,
+      "thinking_mode": false,
+      "thinking_effort": null,
+      "thinking_timeout_s": null,
+      "thinking_metric": null,
+      "group_col": null,
+      "time_col": null,
+      "group_time_col": null,
+      "api_mode": "auto",
+      "client_options": "ClientOptions(timeout=900.0, headers={})",
+      "text_handling": "advanced",
+      "categorical_features": null,
+      "sample_weight_column": null,
+      "label_reliability_column": null
+    }
+  },
+  "description": "On top of the neighbour climate clues, adds how often the 10 closest other stations had snow on the ground so far THIS winter (from the rows the model learns from). Winters differ from each other, so a picture of this winter's snow in the area can help more than long-term averages. The station's own rows are left out, so a row never sees its own answer.",
+  "dir": "/tmp/autofit_live/bd7f26/work/experiments_848ff1/010_neighbor_this_winter",
+  "ensemble": {
+    "score": 0.16230520459009798,
+    "size": 2,
+    "weights": {
+      "010_neighbor_this_winter": 3.0,
+      "001_baseline": 1.0
+    }
+  }
+}

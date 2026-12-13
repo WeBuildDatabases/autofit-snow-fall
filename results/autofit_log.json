@@ -1,137 +1,137 @@
 {
- "session": "321056",
- "date": "2026-12-09",
- "metric": "log loss on the validation week (Dec 1 to Dec 7, 25,393 station-days); lower is better",
- "kept_means": "part of the final model (the plain baseline alone: nothing beat it this week)",
+ "session": "bd7f26",
+ "date": "2026-12-13",
+ "metric": "log loss on the validation week (Dec 3 to Dec 9, 29,027 station-days); lower is better",
+ "kept_means": "part of the final model (a blend: nearest-stations-this-winter x2, plain baseline x1, nearest-stations-last-4-days x1)",
  "baseline": {
-  "log_loss": 0.15279,
-  "brier_tabpfn4_door01": 0.04664
+  "log_loss": 0.16791,
+  "brier_tabpfn4_door01": 0.05066
  },
  "final": {
-  "log_loss": 0.15279,
-  "brier": 0.04664,
-  "blend": "baseline x1"
+  "log_loss": 0.16217,
+  "brier": 0.04966,
+  "blend": "neighbor_this_winter x2 + baseline x1 + neighbor_recent_days x1"
  },
  "rows": [
   {
    "step": 1,
    "idea": "Plain TabPFN on the table as given, no changes.",
-   "score": 0.15279,
-   "brier": 0.04664,
+   "score": 0.16791,
+   "brier": 0.05066,
    "kept": true,
    "new_best": true,
-   "ensemble_weight": 1.0,
+   "ensemble_weight": 0.25,
    "name": "baseline"
   },
   {
    "step": 2,
    "idea": "Use only TabPFN's two simplest ways of preparing the numbers.",
-   "score": 0.16103,
-   "brier": 0.05006,
+   "score": 0.16974,
+   "brier": 0.0514,
    "kept": false,
    "new_best": false,
-   "ensemble_weight": 0,
+   "ensemble_weight": 0.0,
    "name": "portfolio_preprocess"
   },
   {
    "step": 3,
    "idea": "Treat the weekly count columns (frost days, readings) as categories instead of numbers.",
-   "score": 0.15937,
-   "brier": 0.04911,
+   "score": 0.17086,
+   "brier": 0.0523,
    "kept": false,
    "new_best": false,
-   "ensemble_weight": 0,
+   "ensemble_weight": 0.0,
    "name": "portfolio_autocat"
   },
   {
    "step": 4,
    "idea": "Count rows from older winters only 0.3 as much as this winter's rows.",
-   "score": 0.16395,
-   "brier": 0.04985,
+   "score": 0.1799,
+   "brier": 0.05484,
    "kept": false,
    "new_best": false,
-   "ensemble_weight": 0,
+   "ensemble_weight": 0.0,
    "name": "weight_this_winter"
   },
   {
    "step": 5,
-   "idea": "Add clues about whether snow already on the ground will last another week.",
-   "score": 0.15931,
-   "brier": 0.04877,
+   "idea": "Add ready-made snow clues: depth above or below the 25 mm line, growing or melting, share of precipitation that fell as snow.",
+   "score": 0.17296,
+   "brier": 0.05232,
    "kept": false,
    "new_best": false,
-   "ensemble_weight": 0,
-   "name": "persistence_feats"
+   "ensemble_weight": 0.0,
+   "name": "snow_features"
   },
   {
    "step": 6,
-   "idea": "Add how many days into the snow season the date is.",
-   "score": 0.16328,
-   "brier": 0.05025,
+   "idea": "Average the four sub-models' final probabilities instead of their raw scores, for more cautious answers.",
+   "score": 0.17815,
+   "brier": 0.05372,
    "kept": false,
    "new_best": false,
-   "ensemble_weight": 0,
-   "name": "season_day"
+   "ensemble_weight": 0.0,
+   "name": "avg_probabilities"
   },
   {
    "step": 7,
-   "idea": "Average the four sub-models' final snow chances directly.",
-   "score": 0.15725,
-   "brier": 0.04804,
+   "idea": "Make the model slightly more confident (push its probabilities a bit toward 0 or 1).",
+   "score": 0.16814,
+   "brier": 0.05173,
    "kept": false,
    "new_best": false,
-   "ensemble_weight": 0,
-   "name": "avg_probs"
+   "ensemble_weight": 0.0,
+   "name": "sharper_temp085"
   },
   {
    "step": 8,
-   "idea": "Make the snow chances a little less extreme (closer to 50/50).",
-   "score": 0.16348,
-   "brier": 0.04983,
+   "idea": "Stop the model from randomly flipping number columns upside down for variety.",
+   "score": 0.17596,
+   "brier": 0.05389,
    "kept": false,
    "new_best": false,
-   "ensemble_weight": 0,
-   "name": "temp_1_15"
-  },
-  {
-   "step": 9,
-   "idea": "Make the snow chances a little more decisive (further from 50/50).",
-   "score": 0.15591,
-   "brier": 0.04822,
-   "kept": false,
-   "new_best": false,
-   "ensemble_weight": 0,
-   "name": "temp_0_85"
-  },
-  {
-   "step": 10,
-   "idea": "Combine the two closest tries: more decisive chances plus direct averaging.",
-   "score": 0.16759,
-   "brier": 0.05213,
-   "kept": false,
-   "new_best": false,
-   "ensemble_weight": 0,
-   "name": "temp085_avgprobs"
-  },
-  {
-   "step": 11,
-   "idea": "Stop the model from randomly flipping columns upside down for variety.",
-   "score": 0.1673,
-   "brier": 0.05149,
-   "kept": false,
-   "new_best": false,
-   "ensemble_weight": 0,
+   "ensemble_weight": 0.0,
    "name": "no_sign_flip"
   },
   {
-   "step": 12,
-   "idea": "Stop the model from cutting off very large values (deep mountain snow is real).",
-   "score": 0.15992,
-   "brier": 0.04931,
+   "step": 9,
+   "idea": "Add what the 5 nearest stations usually see: their long-term snow rate, height difference and distance.",
+   "score": 0.16872,
+   "brier": 0.0509,
    "kept": false,
    "new_best": false,
-   "ensemble_weight": 0,
-   "name": "no_outlier_clip"
+   "ensemble_weight": 0.0,
+   "name": "neighbor_clim"
+  },
+  {
+   "step": 10,
+   "idea": "Also add how often the 10 nearest stations have had snow on the ground so far this winter.",
+   "score": 0.1636,
+   "brier": 0.05005,
+   "kept": true,
+   "new_best": true,
+   "ensemble_weight": 0.5,
+   "name": "neighbor_this_winter"
+  },
+  {
+   "step": 11,
+   "idea": "Also add how often the 10 nearest stations had snow on the ground in just the last 4 days.",
+   "score": 0.1646,
+   "brier": 0.05018,
+   "kept": true,
+   "new_best": false,
+   "ensemble_weight": 0.25,
+   "name": "neighbor_recent_days"
+  },
+  {
+   "step": 12,
+   "idea": "Also add whether this winter is snowier or barer than usual around the station.",
+   "score": 0.1655,
+   "brier": 0.05107,
+   "kept": false,
+   "new_best": false,
+   "ensemble_weight": 0.0,
+   "name": "neighbor_winter_anomaly"
   }
  ]
 }

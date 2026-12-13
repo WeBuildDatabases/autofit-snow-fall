@@ -1,0 +1,55 @@
+{
+  "timestamp": "2026-12-13T10:42:10.116227+00:00",
+  "name": "weight_this_winter",
+  "status": "success",
+  "metrics": {
+    "score": 0.1799014728899825,
+    "folds_run": 1,
+    "n_repeats": 1,
+    "runtime_s": 11.1,
+    "server_cv_job_s": 9.83,
+    "score_ensemble": 0.16791355165088845
+  },
+  "params": {
+    "weight": {
+      "history_weight": 0.3
+    },
+    "model": {
+      "model_path": "v4_default",
+      "n_estimators": 4,
+      "softmax_temperature": 1.0,
+      "balance_probabilities": false,
+      "average_before_softmax": true,
+      "ignore_pretraining_limits": true,
+      "inference_precision": null,
+      "random_state": 942939366,
+      "inference_config": "{'TRANSFORM_TEXT': False, 'TRANSFORM_DATES': False}",
+      "presets": null,
+      "categorical_features_indices": null,
+      "fit_mode": null,
+      "paper_version": true,
+      "thinking_mode": false,
+      "thinking_effort": null,
+      "thinking_timeout_s": null,
+      "thinking_metric": null,
+      "group_col": null,
+      "time_col": null,
+      "group_time_col": null,
+      "api_mode": "auto",
+      "client_options": "ClientOptions(timeout=900.0, headers={})",
+      "text_handling": "advanced",
+      "categorical_features": null,
+      "sample_weight_column": "row_weight",
+      "label_reliability_column": null
+    }
+  },
+  "description": "Keeps every row, but when the model learns, a row from an earlier winter counts only 0.3 as much as a row from this winter. Snow was much more common in past winters (42% of rows) than this winter (21%), so leaning on this winter's rows should give probabilities that fit the current week better.",
+  "dir": "/tmp/autofit_live/bd7f26/work/experiments_848ff1/004_weight_this_winter",
+  "ensemble": {
+    "score": 0.16791355165088845,
+    "size": 1,
+    "weights": {
+      "001_baseline": 1.0
+    }
+  }
+}

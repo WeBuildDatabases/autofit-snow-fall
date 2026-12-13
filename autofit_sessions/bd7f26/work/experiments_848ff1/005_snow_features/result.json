@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-12-13T10:43:30.391191+00:00",
+  "name": "snow_features",
+  "status": "success",
+  "metrics": {
+    "score": 0.17296171947538957,
+    "folds_run": 1,
+    "n_repeats": 1,
+    "runtime_s": 14.3,
+    "server_cv_job_s": 12.96,
+    "score_ensemble": 0.16791355165088845
+  },
+  "params": {
+    "snow": {},
+    "model": {
+      "model_path": "v4_default",
+      "n_estimators": 4,
+      "softmax_temperature": 1.0,
+      "balance_probabilities": false,
+      "average_before_softmax": true,
+      "ignore_pretraining_limits": true,
+      "inference_precision": null,
+      "random_state": 1499892372,
+      "inference_config": "{'TRANSFORM_TEXT': False, 'TRANSFORM_DATES': False}",
+      "presets": null,
+      "categorical_features_indices": null,
+      "fit_mode": null,
+      "paper_version": true,
+      "thinking_mode": false,
+      "thinking_effort": null,
+      "thinking_timeout_s": null,
+      "thinking_metric": null,
+      "group_col": null,
+      "time_col": null,
+      "group_time_col": null,
+      "api_mode": "auto",
+      "client_options": "ClientOptions(timeout=900.0, headers={})",
+      "text_handling": "advanced",
+      "categorical_features": null,
+      "sample_weight_column": null,
+      "label_reliability_column": null
+    }
+  },
+  "description": "Adds a few ready-made weather clues: how far the snow depth 7 days earlier was above or below the 25 mm line, whether the snow depth was growing or shrinking, how much it had melted from its recent peak, what share of the precipitation fell as snow, what share of days stayed above freezing, and the day of the winter as one number. Snow on the ground tends to stay, so these clues spell out the persistence and melting signals the model would otherwise have to work out itself.",
+  "dir": "/tmp/autofit_live/bd7f26/work/experiments_848ff1/005_snow_features",
+  "ensemble": {
+    "score": 0.16791355165088845,
+    "size": 1,
+    "weights": {
+      "001_baseline": 1.0
+    }
+  }
+}

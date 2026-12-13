@@ -1,0 +1,1 @@
+{"best": "010_neighbor_this_winter", "weights": {"010_neighbor_this_winter": 2.0, "001_baseline": 1.0, "011_neighbor_recent_days": 1.0}, "score": 0.1621652814956358, "postprocess": null, "controls": {"pin": [], "exclude": [], "single": false}}

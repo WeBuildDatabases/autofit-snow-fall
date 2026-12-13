@@ -1,0 +1,67 @@
+{
+  "timestamp": "2026-12-13T10:46:31.019457+00:00",
+  "name": "neighbor_recent_days",
+  "status": "success",
+  "metrics": {
+    "score": 0.16459638023050932,
+    "folds_run": 1,
+    "n_repeats": 1,
+    "runtime_s": 16.6,
+    "server_cv_job_s": 13.48,
+    "score_ensemble": 0.1621652814956358
+  },
+  "params": {
+    "nbr": {
+      "k": 5
+    },
+    "nbr_tw": {
+      "k": 10,
+      "name": "nbr_snow_rate_this_winter",
+      "recent_days": null
+    },
+    "nbr_recent": {
+      "k": 10,
+      "name": "nbr_snow_rate_last4d",
+      "recent_days": 4
+    },
+    "model": {
+      "model_path": "v4_default",
+      "n_estimators": 4,
+      "softmax_temperature": 0.85,
+      "balance_probabilities": false,
+      "average_before_softmax": true,
+      "ignore_pretraining_limits": true,
+      "inference_precision": null,
+      "random_state": 1103544356,
+      "inference_config": "{'TRANSFORM_TEXT': False, 'TRANSFORM_DATES': False}",
+      "presets": null,
+      "categorical_features_indices": null,
+      "fit_mode": null,
+      "paper_version": true,
+      "thinking_mode": false,
+      "thinking_effort": null,
+      "thinking_timeout_s": null,
+      "thinking_metric": null,
+      "group_col": null,
+      "time_col": null,
+      "group_time_col": null,
+      "api_mode": "auto",
+      "client_options": "ClientOptions(timeout=900.0, headers={})",
+      "text_handling": "advanced",
+      "categorical_features": null,
+      "sample_weight_column": null,
+      "label_reliability_column": null
+    }
+  },
+  "description": "Keeps everything from the previous best run and adds one more clue: how often the 10 closest other stations had snow on the ground during only the last 4 days of this winter that the model learns from. Snow on the ground tends to stay, so the most recent regional picture should say more about the following week than the whole-winter average. The station's own rows are still left out.",
+  "dir": "/tmp/autofit_live/bd7f26/work/experiments_848ff1/011_neighbor_recent_days",
+  "ensemble": {
+    "score": 0.1621652814956358,
+    "size": 3,
+    "weights": {
+      "010_neighbor_this_winter": 2.0,
+      "001_baseline": 1.0,
+      "011_neighbor_recent_days": 1.0
+    }
+  }
+}

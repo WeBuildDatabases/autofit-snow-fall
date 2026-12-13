@@ -3,73 +3,73 @@
   {
    "step": 1,
    "idea": "Plain TabPFN on the table as given, no changes.",
-   "score": 0.04664,
+   "score": 0.05066,
    "kept": true
   },
   {
    "step": 2,
    "idea": "Use only TabPFN's two simplest ways of preparing the numbers.",
-   "score": 0.05006,
+   "score": 0.0514,
    "kept": false
   },
   {
    "step": 3,
    "idea": "Treat the weekly count columns (frost days, readings) as categories instead of numbers.",
-   "score": 0.04911,
+   "score": 0.0523,
    "kept": false
   },
   {
    "step": 4,
    "idea": "Count rows from older winters only 0.3 as much as this winter's rows.",
-   "score": 0.04985,
+   "score": 0.05484,
    "kept": false
   },
   {
    "step": 5,
-   "idea": "Add clues about whether snow already on the ground will last another week.",
-   "score": 0.04877,
+   "idea": "Add ready-made snow clues: depth above or below the 25 mm line, growing or melting, share of precipitation that fell as snow.",
+   "score": 0.05232,
    "kept": false
   },
   {
    "step": 6,
-   "idea": "Add how many days into the snow season the date is.",
-   "score": 0.05025,
+   "idea": "Average the four sub-models' final probabilities instead of their raw scores, for more cautious answers.",
+   "score": 0.05372,
    "kept": false
   },
   {
    "step": 7,
-   "idea": "Average the four sub-models' final snow chances directly.",
-   "score": 0.04804,
+   "idea": "Make the model slightly more confident (push its probabilities a bit toward 0 or 1).",
+   "score": 0.05173,
    "kept": false
   },
   {
    "step": 8,
-   "idea": "Make the snow chances a little less extreme (closer to 50/50).",
-   "score": 0.04983,
+   "idea": "Stop the model from randomly flipping number columns upside down for variety.",
+   "score": 0.05389,
    "kept": false
   },
   {
    "step": 9,
-   "idea": "Make the snow chances a little more decisive (further from 50/50).",
-   "score": 0.04822,
+   "idea": "Add what the 5 nearest stations usually see: their long-term snow rate, height difference and distance.",
+   "score": 0.0509,
    "kept": false
   },
   {
    "step": 10,
-   "idea": "Combine the two closest tries: more decisive chances plus direct averaging.",
-   "score": 0.05213,
-   "kept": false
+   "idea": "Also add how often the 10 nearest stations have had snow on the ground so far this winter.",
+   "score": 0.05005,
+   "kept": true
   },
   {
    "step": 11,
-   "idea": "Stop the model from randomly flipping columns upside down for variety.",
-   "score": 0.05149,
-   "kept": false
+   "idea": "Also add how often the 10 nearest stations had snow on the ground in just the last 4 days.",
+   "score": 0.05018,
+   "kept": true
   },
   {
    "step": 12,
-   "idea": "Stop the model from cutting off very large values (deep mountain snow is real).",
-   "score": 0.04931,
+   "idea": "Also add whether this winter is snowier or barer than usual around the station.",
+   "score": 0.05107,
    "kept": false
   }
  ]

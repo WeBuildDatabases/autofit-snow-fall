@@ -1,0 +1,60 @@
+{
+  "timestamp": "2026-12-13T10:47:00.923078+00:00",
+  "name": "neighbor_winter_anomaly",
+  "status": "success",
+  "metrics": {
+    "score": 0.16550377223579676,
+    "folds_run": 1,
+    "n_repeats": 1,
+    "runtime_s": 12.4,
+    "server_cv_job_s": 9.91,
+    "score_ensemble": 0.1621652814956358
+  },
+  "params": {
+    "nbr": {
+      "k": 5
+    },
+    "nbr_tw": {
+      "k": 10
+    },
+    "model": {
+      "model_path": "v4_default",
+      "n_estimators": 4,
+      "softmax_temperature": 0.85,
+      "balance_probabilities": false,
+      "average_before_softmax": true,
+      "ignore_pretraining_limits": true,
+      "inference_precision": null,
+      "random_state": 577910384,
+      "inference_config": "{'TRANSFORM_TEXT': False, 'TRANSFORM_DATES': False}",
+      "presets": null,
+      "categorical_features_indices": null,
+      "fit_mode": null,
+      "paper_version": true,
+      "thinking_mode": false,
+      "thinking_effort": null,
+      "thinking_timeout_s": null,
+      "thinking_metric": null,
+      "group_col": null,
+      "time_col": null,
+      "group_time_col": null,
+      "api_mode": "auto",
+      "client_options": "ClientOptions(timeout=900.0, headers={})",
+      "text_handling": "advanced",
+      "categorical_features": null,
+      "sample_weight_column": null,
+      "label_reliability_column": null
+    }
+  },
+  "description": "Keeps everything from the best run so far and adds one clue: for the 10 closest other stations, how much more (or less) often they had snow this winter than they normally do in past years. Winters differ, so a measure of 'this winter is snowier or barer than usual around here' can help the model adjust its usual expectations. Built only from the rows the model learns from; the station's own rows are left out.",
+  "dir": "/tmp/autofit_live/bd7f26/work/experiments_848ff1/012_neighbor_winter_anomaly",
+  "ensemble": {
+    "score": 0.1621652814956358,
+    "size": 3,
+    "weights": {
+      "010_neighbor_this_winter": 2.0,
+      "001_baseline": 1.0,
+      "011_neighbor_recent_days": 1.0
+    }
+  }
+}
