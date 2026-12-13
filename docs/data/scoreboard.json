@@ -1,0 +1,37 @@
+{
+ "rows": [
+  {
+   "model": "tabpfn4",
+   "label": "Plain TabPFN-4",
+   "status": "graded",
+   "right_pct": 95.2,
+   "brier": 0.0353,
+   "period": "a practice week, Nov 28 to Dec 4 (28,542 station-days); no nightly forecast has an answer yet",
+   "phase": "practice",
+   "coverage": "The latest run forecast 1,679 stations for Dec 17. A full day is about 3,600; 6 days have been forecast so far.",
+   "autofit_now": "Autofit's current model, trained Dec 13, blends 3 of the 12 recipes it tried."
+  },
+  {
+   "model": "autofit",
+   "label": "Autofit",
+   "status": "graded",
+   "right_pct": 95.4,
+   "brier": 0.0343,
+   "period": "a practice week, Nov 28 to Dec 4 (28,542 station-days); no nightly forecast has an answer yet",
+   "phase": "practice",
+   "coverage": "The latest run forecast 1,679 stations for Dec 17. A full day is about 3,600; 6 days have been forecast so far.",
+   "autofit_now": "Autofit's current model, trained Dec 13, blends 3 of the 12 recipes it tried."
+  },
+  {
+   "model": "guess",
+   "label": "Same guess everywhere",
+   "status": "graded",
+   "right_pct": 76.8,
+   "brier": 0.1913,
+   "period": "a practice week, Nov 28 to Dec 4 (28,542 station-days); no nightly forecast has an answer yet",
+   "phase": "practice",
+   "coverage": "The latest run forecast 1,679 stations for Dec 17. A full day is about 3,600; 6 days have been forecast so far.",
+   "autofit_now": "Autofit's current model, trained Dec 13, blends 3 of the 12 recipes it tried."
+  }
+ ]
+}

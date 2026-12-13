@@ -9,6 +9,8 @@ when the day arrives. This repo adds **Autofit as a challenger**: it retrains we
 newest weeks of this winter, both models forecast every night, and a page shows who is
 winning, what Autofit changed, and which cities' Christmas odds flipped.
 
+**Live page:** https://webuilddatabases.github.io/autofit-snow-fall/
+
 **A separate project from Door 01.** Door 01 asks whether TabPFN-4 forecasts better from
 10M past rows than from 100k. This entry asks a different question: night after night,
 does Prior Labs' Autofit (an agent that builds and tunes TabPFN pipelines) beat plain
@@ -76,8 +78,13 @@ The full nightly run (forecast both models, grade past forecasts, weekly retrain
 written up step by step in [`NIGHTLY.md`](NIGHTLY.md). Results are in `results/`, saved Autofit
 sessions in `autofit_sessions/`, and the showdown page in `page/`.
 
+**The public page** (`docs/`, served by GitHub Pages) is a standalone copy of `page/index.html`, built by
+`python scripts/build_docs.py`. It loads the nightly run's newest `page/*.json` straight from the
+`claude/nightly-data` branch, so it stays current without any extra step in the nightly job;
+`docs/data/` is a fallback snapshot. Rerun the build only when `page/index.html` changes.
+
 ## License
 
 The code in this repository is licensed under the [Apache License 2.0](LICENSE). The NOAA
 GHCN-Daily data is public domain. The page loads the Libre Caslon Text and Pinyon Script fonts,
-which are under the SIL Open Font License 1.1.
+which are under the SIL Open Font License 1.1. The public page bundles d3 v7 (ISC licence, `docs/vendor/d3-LICENSE.txt`).
