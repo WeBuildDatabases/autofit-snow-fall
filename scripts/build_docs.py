@@ -82,7 +82,7 @@ def main():
         f'Code and data: <a href="https://github.com/{REPO}">github.com/{REPO}</a>.</p>\n  <h2 class="sn-h" id="scoreboard">', 1)
     page = ("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
-            "<title>Snow Showdown: TabPFN-4 vs Autofit</title>\n"
+            "<title>Snow Showdown | Winter Almanac</title>\n"
             "<meta name=\"description\" content=\"Two AI forecasters, plain TabPFN-4 and Autofit, forecast snow on the ground a week ahead at US and Canadian weather stations every night, graded against what happened.\">\n"
             "<script src=\"vendor/d3.v7.min.js\"></script>\n" + SHIM + "</head>\n<body>\n" + html + "\n</body>\n</html>\n")
     (OUT / "data").mkdir(parents=True, exist_ok=True)

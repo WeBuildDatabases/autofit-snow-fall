@@ -1,6 +1,8 @@
-# Autofit snow challenger (work in progress)
+# Snow Showdown: plain TabPFN-4 vs Autofit
 
 An entry for Prior Labs' Advent of TabPFN "Impress the Grandmaster" door, Track B.
+
+**[Showdown page](https://webuilddatabases.github.io/autofit-snow-fall/)**: the live scoreboard, what Autofit tried, and the city forecasts, updated every night.
 
 Our Door 01 entry ([will_it_snow_for_the_holidays_2026-](https://github.com/WeBuildDatabases/will_it_snow_for_the_holidays_2026-))
 issues a forecast every morning: plain TabPFN-4 gives every reporting US and Canadian weather
@@ -8,8 +10,6 @@ station a chance of at least 1 inch of snow on the ground 7 days later, and grad
 when the day arrives. This repo adds **Autofit as a challenger**: it retrains weekly on the
 newest weeks of this winter, both models forecast every night, and a page shows who is
 winning, what Autofit changed, and which cities' Christmas odds flipped.
-
-**Live page:** https://webuilddatabases.github.io/autofit-snow-fall/
 
 **A separate project from Door 01.** Door 01 asks whether TabPFN-4 forecasts better from
 10M past rows than from 100k. This entry asks a different question: night after night,
@@ -40,7 +40,7 @@ and `data/questions.csv` (gitignored; rebuilt from NOAA data in a minute or two)
 - Dec 7 build: latest target date Dec 4; validation Nov 28 to Dec 4 (28,542 rows, 23% snow);
   training 122,562 rows; 3,608 question rows for Dec 11.
 
-## Planned Autofit run
+## The Autofit run command
 
 ```bash
 export TABPFN_TOKEN=$TABPFN_ACCESS_TOKEN   # same key as Door 01
