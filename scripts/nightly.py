@@ -23,7 +23,7 @@ ap.add_argument("--sessions", default="autofit_sessions")
 ap.add_argument("--quote", action="store_true")
 ap.add_argument("--skip-build", action="store_true")
 ap.add_argument("--ensure-autofit", action="store_true", help="install the pinned Autofit if needed, then stop")
-ap.add_argument("--budget-stop", type=float, default=62.5e6, help="stop if TabPFN usage is above this")
+ap.add_argument("--budget-stop", type=float, default=69e6, help="stop if TabPFN usage is above this")
 a = ap.parse_args()
 # Autofit moved its package into plugins/autofit on Dec 7 (0.1.2), which broke the unpinned install.
 # Pin a release tag so the layout or a new release can't change under the nightly run.
