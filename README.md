@@ -19,13 +19,71 @@ nightly head-to-head grading, and the showdown page. What is reused from Door 01
 NOAA data download, its 21 features, its 100k history sample and its TabPFN-4 forecaster,
 which serves as the champion to beat.
 
-## Status (Dec 13, 2026)
+## Track B at a glance
 
-- [x] `scripts/build_table.py`: builds Autofit's training table from the Door 01 pipeline.
-- [x] First Autofit session (CLI) on that table: session dc28ac, Dec 7. Validation log loss 0.1191 -> 0.1159, Brier 0.0353 -> 0.0343. Files in `results/autofit_*`.
-- [x] Nightly champion vs challenger forecast + scoring (`scripts/nightly.py`, runbook in `NIGHTLY.md`).
-- [x] Nightly schedule: a scheduled session follows `NIGHTLY.md` each night (no GitHub Action).
-- [x] Showdown page with the "what changed" section (`page/`, data from `scripts/page_data.py`).
+- **What it does:** a scheduled retrain. Autofit retrains every week on the newest weeks of this
+  winter; every night both models forecast the same stations 7 days ahead, every forecast is graded
+  once its day has an answer, and the [Showdown page](https://webuilddatabases.github.io/autofit-snow-fall/)
+  reports the score, what Autofit changed, and which cities' Christmas odds flipped.
+- **Autofit interface:** the Autofit CLI (`autofit start`, `autofit wait`, `autofit predict`), v0.1.2.
+- **Trigger without Claude Code:** the nightly forecast, grading and page data are one Python command
+  (`scripts/nightly.py`, see [Run it from cron](#run-it-from-cron)). The page reads the results
+  straight from the `claude/nightly-data` branch, so anyone can open it with no tools at all.
+- **Autofit's session reports:** [Dec 7, session dc28ac](https://webuilddatabases.github.io/autofit-snow-fall/reports/dc28ac.html)
+  and [Dec 13, session bd7f26](https://webuilddatabases.github.io/autofit-snow-fall/reports/bd7f26.html)
+  (copies in `docs/reports/`; the saved sessions are in `autofit_sessions/` here and on `claude/nightly-data`).
+
+## What Autofit found, honestly
+
+Each retrain has 12 experiments. Scores are on a held-out validation week of this winter (lower is better).
+
+| Session | Validation week | Plain TabPFN (Autofit's baseline) | Autofit's final blend | Gain | What it kept |
+|---|---|---|---|---|---|
+| dc28ac (Dec 7) | Nov 28 to Dec 4 | log loss 0.1191, Brier 0.0352 | 0.1159, Brier 0.0343 | 2.7% | an "is this winter unusual around here" clue from stations in about 200 km squares, plus averaged probabilities and slightly sharper answers |
+| 321056 (Dec 9) | Dec 1 to Dec 7 | log loss 0.1528, Brier 0.0466 | the same | none | nothing beat the baseline in 11 tries, so the final model is plain TabPFN (a mid-week retrain, see below) |
+| bd7f26 (Dec 13) | Dec 3 to Dec 9 | log loss 0.1679, Brier 0.0507 | 0.1622, Brier 0.0497 | 3.4% | snow at the nearest stations this winter and over the last 4 days, blended with the plain baseline |
+
+The gains are small. Door 01's TabPFN-4 is already a strong forecaster, and a validation week
+is one week of weather. The live, out-of-sample answer is the nightly grading on the page; the
+first forecasts get their answers from about Dec 14.
+
+**Steering, before and after.** We gave Autofit two lessons from Door 01 in `--context`
+(see the run command below): "this winter's own rows matter more than more history rows" and
+"snow that is on the ground tends to stay". Autofit turned both into experiments in both
+sessions we have reports for: it weighted this winter's rows more, and it built snow-on-the-ground clues. Neither
+idea made the final model: weighting this winter's rows lost both times (0.1193 vs 0.1191, and
+0.1799 vs 0.1679), and the snow clues won a little in the first session (0.1176) but were beaten
+by a better idea and lost in the second (0.1730). What won was Autofit's own idea in a direction
+we had pointed it to: local, this-winter information from nearby stations. We have not run a
+session without the context, so there is no clean A/B on the steering itself.
+
+**What didn't work or surprised us.**
+- Most experiments made things worse: 7 of 11 on Dec 7, all 11 on Dec 9 and 8 of 11 on Dec 13. On Dec 9 Autofit
+  kept the plain baseline rather than force a change. The reports show every experiment.
+- A session saved by Autofit 0.1.1 (dc28ac) would not load in 0.1.2, so the Dec 9 night had to retrain
+  mid-week. The nightly script now pins Autofit to a release tag.
+- `autofit predict` refits each member of the saved ensemble on the TabPFN API, so the challenger
+  costs about 3 times the champion each night.
+- NOAA posts the newest day only partly, so a day is forecast only once it has enough stations, and
+  some nights have nothing new to forecast. Nightly coverage is 1,700 to 3,900 stations, not every station.
+
+## Run it from cron
+
+After the setup in [`NIGHTLY.md`](NIGHTLY.md) (steps 1 and 2), one cron line runs the whole night
+with no Claude Code session:
+
+```bash
+# crontab: 06:00 UTC each night, with TABPFN_TOKEN set in the cron environment
+0 6 * * * cd ~/will_it_snow_for_the_holidays_2026- && ~/venv/bin/python src/download.py --config config.yaml \
+  && cd ~/autofit-snow-fall && ~/venv/bin/python scripts/nightly.py --door01 ~/will_it_snow_for_the_holidays_2026- \
+  && git add results page && git commit -qm "Nightly run" && git push -q origin claude/nightly-data
+```
+
+It downloads the newest NOAA data, rebuilds the table, forecasts both models, grades past
+forecasts and rewrites `page/*.json`; the push is what updates the public page.
+
+`scripts/nightly.py --quote` prints the night's TabPFN credit estimate first. Our own nightly run
+is a scheduled session that follows `NIGHTLY.md` and adds the weekly retrain and a short report.
 
 ## The training table
 
