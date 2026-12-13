@@ -5,11 +5,12 @@ Each night a fresh Claude Code session follows these steps. State lives on the b
 
 ## 0. Budget guard
 Dan approved up to 10M TabPFN credits from Dec 7 to Christmas, starting from 52.55M used
-(limit 75M, resets Jan 1). Stop and report, spending nothing, if usage is already above **62.5M**.
+(limit 75M, resets Jan 1). Another contest entry on the same account spent about 6.5M on Dec 12, so the stop
+was moved up by that amount on Dec 12 (Dan approved): stop and report, spending nothing, if usage is already above **69M**.
 Check with `python -c "import tabpfn_client as tc; print(tc.get_api_usage())"`.
 Typical costs: ~58k per nightly champion forecast, ~174k per Autofit predict (it refits each of the
 saved ensemble's 3 members on the API, so about 3x the champion), ~230k a night in all, ~1M per weekly
-retrain. `scripts/nightly.py --quote` prints tonight's estimate; the script also enforces the 62.5M stop
+retrain. `scripts/nightly.py --quote` prints tonight's estimate; the script also enforces the 69M stop
 and prints the credits each step used, so the report can quote them.
 
 ## 1. Setup
@@ -56,8 +57,9 @@ grades every forecast whose day now has an answer (`results/graded.csv`) and rew
 A night with no new issue date is normal. NOAA refreshes the GHCN-Daily bucket once a day, around
 00:30 UTC, and the newest day in each refresh is only partly in (on Dec 11 it held Dec 9 with 1,966
 US+CA snow-depth reports, against about 4,900 on a full day). A day counts only once it has 2,000
-reports (`MIN_STATIONS` in the Door 01 repo's `src/daily_forecast.py`), so the newest usable day is
-usually 2 to 3 days before the run. A forecast for day D can be graded from about D+3.
+reports and 80% of the usual daily count (`MIN_STATIONS`, `MIN_SHARE` in the Door 01 repo's
+`src/daily_forecast.py`), so a half-posted day is left for the next night and the newest usable day
+is usually 3 days before the run. A forecast for day D can be graded from about D+3.
 
 ## 4. Save
 Commit `results/`, `page/`, `autofit_sessions/` and push `claude/nightly-data`.
@@ -67,6 +69,14 @@ Artifact slug `bf29cbc2-4af6-4858-a5b3-754558652059` (Dashboard type). Upload `p
 `page/cities.json` and `page/autofit_log.json` as assets, then `db_write` `update` on
 `datasets/scoreboard`, `datasets/cities` and `datasets/autofit_log` setting `source.url` to the new
 `/_blob/...` url and `updated: {at: <now, ISO UTC>, by: "Claude"}` (read each with `db_get` first for `ifVersion`).
+
+The page's HTML is the store document `files/index.html`, a copy of `page/index.html` in this repo. The
+nightly run does not touch it. When the pipeline changes (data rule, lessons, models, retrain plan,
+grading, pages), update the "How it works" tab (`<section id="how">` in `page/index.html`) in the same
+change and write the new file to `files/index.html` (`db_get` first for `ifVersion`).
+The page has three tabs (`<section id="race">` Scoreboard, `<section id="city">` City forecasts,
+`<section id="how">` How it works). Its cover picture is the uploaded asset the stylesheet names
+(`/_blob/685d30b4d31c1a4e8b048de954d5f571`); `page/winter.webp` is the same picture, kept here as the source.
 
 ## 6. Report
 One short line per night. Call out any city whose two forecasts land on different sides of 50% (a flip),
