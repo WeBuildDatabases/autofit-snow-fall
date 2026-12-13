@@ -71,6 +71,9 @@ The page's HTML is the store document `files/index.html`, a copy of `page/index.
 nightly run does not touch it. When the pipeline changes (data rule, lessons, models, retrain plan,
 grading, pages), update the "How it works" tab (`<section id="how">` in `page/index.html`) in the same
 change and write the new file to `files/index.html` (`db_get` first for `ifVersion`).
+The page has three tabs (`<section id="race">` Scoreboard, `<section id="city">` City forecasts,
+`<section id="how">` How it works). Its cover picture is the uploaded asset the stylesheet names
+(`/_blob/685d30b4d31c1a4e8b048de954d5f571`); `page/winter.webp` is the same picture, kept here as the source.
 
 ## 6. Report
 One short line per night. Call out any city whose two forecasts land on different sides of 50% (a flip),
