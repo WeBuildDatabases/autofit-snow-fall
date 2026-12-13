@@ -69,18 +69,19 @@ session without the context, so there is no clean A/B on the steering itself.
 
 ## Run it from cron
 
-After the setup in [`NIGHTLY.md`](NIGHTLY.md) (steps 1 and 2), one cron line runs the whole night
-with no Claude Code session:
+After the setup in [`NIGHTLY.md`](NIGHTLY.md) (steps 1 and 2), `scripts/cron_nightly.sh` runs the
+whole night with no Claude Code session: it downloads the newest NOAA data, rebuilds the table,
+forecasts both models, grades past forecasts, rewrites `page/*.json`, and commits and pushes them
+to `claude/nightly-data`. The push is what updates the public page.
 
 ```bash
-# crontab: 06:00 UTC each night, with TABPFN_TOKEN set in the cron environment
-0 6 * * * cd ~/will_it_snow_for_the_holidays_2026- && ~/venv/bin/python src/download.py --config config.yaml \
-  && cd ~/autofit-snow-fall && ~/venv/bin/python scripts/nightly.py --door01 ~/will_it_snow_for_the_holidays_2026- \
-  && git add results page && git commit -qm "Nightly run" && git push -q origin claude/nightly-data
+# crontab -e: 06:00 UTC each night, with TABPFN_TOKEN set in the cron environment
+0 6 * * * TABPFN_TOKEN=... ~/autofit-snow-fall/scripts/cron_nightly.sh >> ~/showdown-cron.log 2>&1
 ```
 
-It downloads the newest NOAA data, rebuilds the table, forecasts both models, grades past
-forecasts and rewrites `page/*.json`; the push is what updates the public page.
+A night with nothing new to forecast spends no credits and commits nothing. Tested Dec 13 on a
+fresh copy: setup, download, table build, Autofit install and page data ran in about 80 seconds;
+that day's forecasts already existed, so it used 0 credits.
 
 `scripts/nightly.py --quote` prints the night's TabPFN credit estimate first. Our own nightly run
 is a scheduled session that follows `NIGHTLY.md` and adds the weekly retrain and a short report.
