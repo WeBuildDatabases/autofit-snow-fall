@@ -9,13 +9,21 @@ when the day arrives. This repo adds **Autofit as a challenger**: it retrains we
 newest weeks of this winter, both models forecast every night, and a page shows who is
 winning, what Autofit changed, and which cities' Christmas odds flipped.
 
-## Status (Dec 7, 2026)
+**A separate project from Door 01.** Door 01 asks whether TabPFN-4 forecasts better from
+10M past rows than from 100k. This entry asks a different question: night after night,
+does Prior Labs' Autofit (an agent that builds and tunes TabPFN pipelines) beat plain
+TabPFN-4 on this winter's live data? What is new here is the Autofit challenger, the
+nightly head-to-head grading, and the showdown page. What is reused from Door 01 is the
+NOAA data download, its 21 features, its 100k history sample and its TabPFN-4 forecaster,
+which serves as the champion to beat.
+
+## Status (Dec 13, 2026)
 
 - [x] `scripts/build_table.py`: builds Autofit's training table from the Door 01 pipeline.
 - [x] First Autofit session (CLI) on that table: session dc28ac, Dec 7. Validation log loss 0.1191 -> 0.1159, Brier 0.0353 -> 0.0343. Files in `results/autofit_*`.
-- [ ] Nightly champion vs challenger forecast + scoring.
-- [ ] GitHub Action (nightly schedule + run-now button).
-- [ ] "What changed" page section.
+- [x] Nightly champion vs challenger forecast + scoring (`scripts/nightly.py`, runbook in `NIGHTLY.md`).
+- [x] Nightly schedule: a scheduled session follows `NIGHTLY.md` each night (no GitHub Action).
+- [x] Showdown page with the "what changed" section (`page/`, data from `scripts/page_data.py`).
 
 ## The training table
 
@@ -42,6 +50,34 @@ autofit start data/autofit_train.csv --target y_snow --metric log_loss \
 Brier score is the Door 01 metric; log loss is the closest built-in proper score.
 
 Cost quotes (free `estimate_cost`): ~54k TabPFN credits per experiment, ~1M per retrain;
-~56k per nightly forecast per model. Approved budget: 10M credits through Christmas.
+~56k per nightly forecast per model.
 
 Interface: Autofit CLI.
+
+## Requirements and data
+
+This repo builds on the public Door 01 repo, so set that up first:
+
+1. Clone https://github.com/WeBuildDatabases/will_it_snow_for_the_holidays_2026- next to this repo
+   and `pip install -r requirements.txt` from it.
+2. Download the input data with Door 01's `python src/download.py --config config.yaml`. It fetches
+   NOAA GHCN-Daily (public domain) from AWS Open Data: https://noaa-ghcn-pds.s3.amazonaws.com
+   (about https://registry.opendata.aws/noaa-ghcn/).
+3. Install Autofit v0.1.2 from https://github.com/PriorLabs/autofit (see `NIGHTLY.md`, step 1).
+4. Build the table: `python scripts/build_table.py --door01 <path to Door 01 repo>`.
+
+Environment variables: `TABPFN_TOKEN` (your Prior Labs API key; `TABPFN_ACCESS_TOKEN` also
+works), `ANTHROPIC_API_KEY` (Autofit's agent uses Claude), and optionally
+`AUTOFIT_SESSION_ROOT` (where new Autofit sessions are written) and `DOOR01` (path to the Door 01
+repo for `scripts/page_data.py`, default `~/will_it_snow_for_the_holidays_2026-`). Keep keys in the environment,
+never in files.
+
+The full nightly run (forecast both models, grade past forecasts, weekly retrain, page data) is
+written up step by step in [`NIGHTLY.md`](NIGHTLY.md). Results are in `results/`, saved Autofit
+sessions in `autofit_sessions/`, and the showdown page in `page/`.
+
+## License
+
+The code in this repository is licensed under the [Apache License 2.0](LICENSE). The NOAA
+GHCN-Daily data is public domain. The page loads the Libre Caslon Text and Pinyon Script fonts,
+which are under the SIL Open Font License 1.1.

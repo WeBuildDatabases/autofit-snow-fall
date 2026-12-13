@@ -1,6 +1,7 @@
 """Plain TabPFN-4 on Autofit's exact table: train on fold -1, grade on fold 0, forecast the questions.
 Also scores two no-skill yardsticks (snow-on-ground-today persistence, and the training snow rate).
 Writes results/baseline_val.csv (per-row probabilities) and results/baseline.json."""
+import re
 import argparse, json, os, sys
 import numpy as np, pandas as pd
 from sklearn.metrics import brier_score_loss, log_loss
@@ -23,7 +24,8 @@ pv, pq = p[:len(va)], p[len(va):]
 u1 = tc.get_api_usage()
 y = va.y_snow.values
 pers = (va["snwd_issue"].values >= 25).astype(float) if "snwd_issue" in va else None
-res = {"rows_train": len(tr), "rows_val": len(va), "credits_quote": cost, "usage_before": str(u0), "usage_after": str(u1),
+used = lambda u: int(re.search(r"used (\d+)", str(u)).group(1))
+res = {"rows_train": len(tr), "rows_val": len(va), "credits_quote": cost, "credits_used": used(u1) - used(u0),
        "tabpfn4": {"brier": brier_score_loss(y, pv), "log_loss": log_loss(y, np.clip(pv, 1e-6, 1-1e-6))},
        "base_rate": {"brier": brier_score_loss(y, np.full_like(pv, tr.y_snow.mean()))}}
 os.makedirs("results", exist_ok=True)
