@@ -4,9 +4,7 @@ Each night a fresh Claude Code session follows these steps. State lives on the b
 `claude/nightly-data` (forecast history, Autofit sessions, page data); `main` holds the code.
 
 ## 0. Budget guard
-Dan approved up to 10M TabPFN credits from Dec 7 to Christmas, starting from 52.55M used
-(limit 75M, resets Jan 1). Another contest entry on the same account spent about 6.5M on Dec 12, so the stop
-was moved up by that amount on Dec 12 (Dan approved): stop and report, spending nothing, if usage is already above **69M**.
+Stop and report, spending nothing, if the account's TabPFN usage is already above **69M** credits.
 Check with `python -c "import tabpfn_client as tc; print(tc.get_api_usage())"`.
 Typical costs: ~58k per nightly champion forecast, ~174k per Autofit predict (it refits each of the
 saved ensemble's 3 members on the API, so about 3x the champion), ~230k a night in all, ~1M per weekly
