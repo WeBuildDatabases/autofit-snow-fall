@@ -1,5 +1,13 @@
 # Nightly run (runbook for the scheduled session)
 
+> **Dec 21, 2026 only (Dan's choice on Dec 20): champion only.** The Dec 20 night cost 1,329,121
+> credits against a 400,760 `--quote` (about 3.3x), leaving usage at 67.94M. On Dec 21 run the plain
+> TabPFN-4 champion and skip Autofit: no `autofit predict`, no retrain. Run
+> `scripts/nightly.py --skip-build --sessions /tmp/no_sessions` with `results/autofit_latest.txt`
+> emptied for the run (restore it with `git checkout results/autofit_latest.txt` before committing).
+> Multiply the quote by 3.3 when checking the 0.4M / 68.5M limits, and recheck usage right before
+> the run, since other jobs also spend credits that day. From Dec 22 on, no TabPFN calls at all.
+
 Each night a fresh Claude Code session follows these steps. State lives on the branch
 `claude/nightly-data` (forecast history, Autofit sessions, page data); `main` holds the code.
 
