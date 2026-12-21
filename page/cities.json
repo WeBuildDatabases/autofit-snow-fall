@@ -2,227 +2,211 @@
  "rows": [
   {
    "city": "Anchorage, AK",
-   "station": "Anchorage 4.5 E",
-   "km": 7.3,
+   "station": "Anchorage 4.7 Ssw",
+   "km": 7.7,
    "tabpfn4_pct": 100,
-   "autofit_pct": 100,
-   "date": "2026-12-24"
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "Minneapolis, MN",
    "station": "Robbinsdale 0.6 Sse",
    "km": 6.3,
-   "tabpfn4_pct": 59,
-   "autofit_pct": 27,
-   "date": "2026-12-24"
+   "tabpfn4_pct": 52,
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "Chicago, IL",
    "station": "Harwood Heights 4.0 Ese",
    "km": 11.2,
-   "tabpfn4_pct": 14,
-   "autofit_pct": 3,
-   "date": "2026-12-24"
+   "tabpfn4_pct": 13,
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "Detroit, MI",
-   "station": "Windsor 1.7 Se",
-   "km": 5.2,
-   "tabpfn4_pct": 12,
-   "autofit_pct": 4,
-   "date": "2026-12-24"
+   "station": "Windsor 4.0 Ne",
+   "km": 3.2,
+   "tabpfn4_pct": 9,
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "Buffalo, NY",
    "station": "Kenmore 0.3 Ese",
    "km": 8.2,
-   "tabpfn4_pct": 9,
-   "autofit_pct": 2,
-   "date": "2026-12-24"
+   "tabpfn4_pct": 8,
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "Boston, MA",
    "station": "Medford 1.2 W",
    "km": 9.1,
-   "tabpfn4_pct": 2,
-   "autofit_pct": 0,
-   "date": "2026-12-24"
+   "tabpfn4_pct": 1,
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "New York, NY",
-   "station": "Little Falls Twp 0.5 Wnw",
-   "km": 26.3,
-   "tabpfn4_pct": 2,
-   "autofit_pct": 0,
-   "date": "2026-12-24"
+   "station": "Clark Twp 1.3 Ene",
+   "km": 25.4,
+   "tabpfn4_pct": 1,
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "Denver, CO",
-   "station": "Denver Water Dept",
-   "km": 2.0,
-   "tabpfn4_pct": 10,
-   "autofit_pct": 19,
-   "date": "2026-12-24"
+   "station": "Denver 0.2 Nnw (Botanic Garden",
+   "km": 2.5,
+   "tabpfn4_pct": 7,
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "Salt Lake City, UT",
    "station": "Holladay 0.7 E",
    "km": 12.2,
-   "tabpfn4_pct": 36,
-   "autofit_pct": 33,
-   "date": "2026-12-24"
+   "tabpfn4_pct": 31,
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "Milwaukee, WI",
    "station": "St Francis 0.3 E",
    "km": 8.4,
-   "tabpfn4_pct": 9,
-   "autofit_pct": 1,
-   "date": "2026-12-24"
+   "tabpfn4_pct": 15,
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "Burlington, VT",
    "station": "South Burlington 2.6 Ssw",
    "km": 6.6,
-   "tabpfn4_pct": 26,
-   "autofit_pct": 11,
-   "date": "2026-12-24"
+   "tabpfn4_pct": 31,
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "Portland, ME",
    "station": "Portland 5.5 Wnw",
    "km": 6.0,
    "tabpfn4_pct": 12,
-   "autofit_pct": 5,
-   "date": "2026-12-24"
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "Fargo, ND",
    "station": "Fargo 2.1 N",
    "km": 3.2,
-   "tabpfn4_pct": 24,
-   "autofit_pct": 11,
-   "date": "2026-12-24"
+   "tabpfn4_pct": 22,
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "Duluth, MN",
    "station": "Superior",
    "km": 7.3,
    "tabpfn4_pct": 37,
-   "autofit_pct": 23,
-   "date": "2026-12-24"
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "Cleveland, OH",
-   "station": "Lakewood 1.3 Ssw",
-   "km": 10.8,
-   "tabpfn4_pct": 7,
-   "autofit_pct": 1,
-   "date": "2026-12-24"
+   "station": "Beachwood 2.3 Se",
+   "km": 18.9,
+   "tabpfn4_pct": 10,
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "Pittsburgh, PA",
-   "station": "Aspinwall 0.0 Nw",
-   "km": 9.3,
-   "tabpfn4_pct": 1,
-   "autofit_pct": 0,
-   "date": "2026-12-24"
+   "station": "Pittsburgh 3.2 Ssw",
+   "km": 5.1,
+   "tabpfn4_pct": 3,
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "Des Moines, IA",
-   "station": "Windsor Heights 0.8 Se",
-   "km": 6.7,
-   "tabpfn4_pct": 10,
-   "autofit_pct": 2,
-   "date": "2026-12-24"
+   "station": "Des Moines Snow",
+   "km": 6.4,
+   "tabpfn4_pct": 8,
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "Omaha, NE",
    "station": "La Vista 2.0 Wsw",
    "km": 15.3,
-   "tabpfn4_pct": 5,
-   "autofit_pct": 1,
-   "date": "2026-12-24"
+   "tabpfn4_pct": 3,
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "Billings, MT",
    "station": "Billings Wfo",
    "km": 6.3,
-   "tabpfn4_pct": 14,
-   "autofit_pct": 15,
-   "date": "2026-12-24"
+   "tabpfn4_pct": 10,
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "Boise, ID",
-   "station": "Boise City 2.0 Wsw",
-   "km": 5.6,
-   "tabpfn4_pct": 14,
-   "autofit_pct": 4,
-   "date": "2026-12-24"
+   "station": "Boise Nws Wfo",
+   "km": 5.8,
+   "tabpfn4_pct": 8,
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "Spokane, WA",
    "station": "Spokane 5.5 S",
    "km": 7.7,
-   "tabpfn4_pct": 33,
-   "autofit_pct": 14,
-   "date": "2026-12-24"
+   "tabpfn4_pct": 30,
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "Washington, DC",
    "station": "Vienna 3.3 N",
    "km": 19.8,
-   "tabpfn4_pct": 2,
-   "autofit_pct": 0,
-   "date": "2026-12-24"
+   "tabpfn4_pct": 1,
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "Toronto, ON",
    "station": "Etobicoke 5.6 Ese",
    "km": 9.3,
    "tabpfn4_pct": 5,
-   "autofit_pct": 1,
-   "date": "2026-12-24"
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "Montreal, QC",
    "station": "Montreal 1.9 S",
    "km": 1.6,
-   "tabpfn4_pct": 8,
-   "autofit_pct": 2,
-   "date": "2026-12-24"
-  },
-  {
-   "city": "Calgary, AB",
-   "station": "Calgary Intl A",
-   "km": 9.0,
-   "tabpfn4_pct": 26,
-   "autofit_pct": 24,
-   "date": "2026-12-24"
-  },
-  {
-   "city": "Quebec City, QC",
-   "station": "Mont Ste-Anne",
-   "km": 37.3,
-   "tabpfn4_pct": 55,
-   "autofit_pct": 59,
-   "date": "2026-12-24"
+   "tabpfn4_pct": 9,
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "Edmonton, AB",
    "station": "Edmonton 11.2 Ssw",
    "km": 12.7,
-   "tabpfn4_pct": 55,
-   "autofit_pct": 52,
-   "date": "2026-12-24"
+   "tabpfn4_pct": 56,
+   "autofit_pct": null,
+   "date": "2026-12-25"
   },
   {
    "city": "Halifax, NS",
    "station": "Halifax 0.9 Ene",
    "km": 0.9,
    "tabpfn4_pct": 7,
-   "autofit_pct": 1,
-   "date": "2026-12-24"
+   "autofit_pct": null,
+   "date": "2026-12-25"
   }
  ]
 }
