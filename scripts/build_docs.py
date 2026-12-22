@@ -18,7 +18,9 @@ from pathlib import Path
 SRC, OUT = Path("page/index.html"), Path("docs")
 REPO = "WeBuildDatabases/autofit-snow-fall"
 LIVE = f"https://raw.githubusercontent.com/{REPO}/claude/nightly-data/page/"
-DATA = ("scoreboard", "cities", "cities_eve", "autofit_log")
+DATA = ("scoreboard", "cities", "autofit_log")
+# The Christmas Eve forecasts are final, so these load from docs/data/ only.
+FIXED = ("cities_eve", "eve_map", "borders")
 FONTS = {"11d55afadca61814d0067d9d34839df8": "fonts/caslon-regular.woff2",
          "1b200cff84c1287d12149bdae9a9ff20": "fonts/caslon-bold.woff2",
          "a2e18308a2a2dd124c0e44908bf7259d": "fonts/caslon-italic.woff2",
@@ -37,7 +39,7 @@ html,body{margin:0;background:#fffefa}
 
 SHIM = """<script>
 // Stand-in for the dashboard host's `dash` runtime: load the data, then run every draw callback.
-const LIVE = %r, DATA = %r;
+const LIVE = %r, FIXED = %r, DATA = %r;
 const dash = (() => {
   const store = {}, calcs = {}, draws = [], hooks = [];
   DATA.forEach(id => store[id] = { status: 'loading', data: [] });
@@ -46,16 +48,16 @@ const dash = (() => {
     : (store[id] || { status: 'error', data: [] });
   const render = () => { draws.forEach(([name, fn]) => document.querySelectorAll(`[data-draw="${name}"]`).forEach(el => { try { fn(el); } catch (e) { console.error(name, e); } }));
     hooks.forEach(fn => fn()); };
-  const load = async id => { for (const url of [LIVE + id + '.json', 'data/' + id + '.json']) {
+  const load = async id => { for (const url of FIXED.includes(id) ? ['data/' + id + '.json'] : [LIVE + id + '.json', 'data/' + id + '.json']) {
       try { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); const j = await r.json(); store[id] = { status: 'ok', data: j.rows || [] }; return; } catch (e) { console.warn('data', url, e); } }
     store[id] = { status: 'error', data: [] }; };
   window.addEventListener('DOMContentLoaded', () => { render(); Promise.all(DATA.map(load)).then(() => { document.querySelectorAll('.dash-skeleton').forEach(e => e.classList.remove('dash-skeleton')); render(); }); });
   let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(render, 150); });
-  return { data: get, calc: (id, c) => { calcs[id] = c; }, draw: (name, fn) => draws.push([name, fn]), onData: fn => hooks.push(fn),
+  return { data: get, calc: (id, c) => { calcs[id] = c; }, draw: (name, fn) => draws.push([name, fn]), redraw: render, onData: fn => hooks.push(fn),
     setLink: name => history.replaceState(null, '', '#' + name), colors: ['#1d604e', '#a32b29', '#8c9996'] };
 })();
 </script>
-""" % (LIVE, list(DATA))
+""" % (LIVE, list(FIXED), list(DATA + FIXED))
 
 
 def main():
@@ -92,6 +94,8 @@ def main():
         except subprocess.CalledProcessError:
             txt = Path(f"page/{id}.json").read_text()
         (OUT / "data" / f"{id}.json").write_text(txt)
+    for id in FIXED:
+        shutil.copy(f"page/{id}.json", OUT / "data" / f"{id}.json")
     print("wrote", OUT / "index.html")
 
 

@@ -106,6 +106,11 @@
 .sn-tbl{font-size:13px}.sn-tbl th,.sn-tbl td{padding:6px 4px}.sn-tbl td.sn-muted{font-size:12px}.sn-tbl .num,.sn-tbl th:last-child,.sn-tbl td:last-child{white-space:nowrap}
 }
 @media(min-width:681px){.sn-lodge .cover{background-image:linear-gradient(to right,#f9f6ec 36%,rgba(249,246,236,.94) 44%,transparent 61%),url(/_blob/685d30b4d31c1a4e8b048de954d5f571);background-size:100% 100%,min(67vw,970px) 100%}.sn-lodge .cover h1{font-size:clamp(34px,4.1vw,62px)}}
+.sn-map{margin:14px 0 26px}.sn-mapbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:8px;font-size:14px}
+.sn-mapkey i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+.sn-zoom{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px}.sn-zoom button{font:inherit;color:#18382f;background:#fff;border:1px solid #b9c6bf;border-radius:16px;padding:6px 12px;cursor:pointer}
+.sn-zoom button[aria-pressed=true]{background:#1d604e;border-color:#1d604e;color:#fff}.sn-zoom button:focus-visible{outline:2px solid #a32b29;outline-offset:2px}
+.sn-mapbox{position:relative;border:1px solid #d6ded7;background:#fffefa;overflow:hidden}.sn-mapbox svg{display:block}.sn-h3{font-size:20px;margin:26px 0 6px}
 </style>
 <div class="sn-lodge">
 <header class="mast"><div class="inner"><div class="brand"><svg width="38" height="42" viewBox="0 0 40 44" aria-hidden="true"><path fill="#ffdf9b" d="M20 0l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1Z"/><path fill="#fffaf0" d="M20 17L8 26h5L3 35h14v6h6v-6h14L27 26h5Z"/></svg>Winter Almanac</div><nav class="links" aria-label="Winter Almanac pages"><a href="https://claude.ai/artifact/KiRG2q77FF9NdpK2sQv9kt">White Christmas</a><a href="https://claude.ai/artifact/Qc8RZAChPmDo74kYpn8toz" aria-current="page">Snow Showdown</a><a href="https://claude.ai/artifact/5bRezzUe8UXvt3Sh7WS4Kh">Thinking Budget</a></nav></div></header>
@@ -168,14 +173,21 @@
   </section>
   <section id="city" role="tabpanel" aria-labelledby="tab-city" hidden>
   <h2 class="sn-h" id="eve">Christmas Eve: the last head-to-head</h2>
-  <p>Each forecaster's chance of an inch of snow on the ground on Thursday, Dec 24, at the station nearest each city. A city is left out when no station within 40 km (25 miles) got a forecast. A <span class="sn-flip">flip</span> means the two disagree on which side of 50% it lands.</p>
+  <p>Both models forecast 3,511 stations for Thursday, Dec 24. At 108 of them, one says snow and the other says no. Point at a dot to see both chances.</p>
+  <figure class="sn-map" id="evemap">
+    <div class="sn-mapbar"><span class="sn-mapkey"><i style="background:#1d604e"></i>only TabPFN-4 says snow</span><span class="sn-mapkey"><i style="background:#a32b29"></i>only Autofit says snow</span><span class="sn-mapkey"><i style="background:#c3cdc8"></i>they agree</span>
+      <span class="sn-zoom" role="group" aria-label="Zoom the map"><button type="button" data-zoom="all" aria-pressed="true">US and Canada</button><button type="button" data-zoom="midwest" aria-pressed="false">Upper Midwest</button><button type="button" data-zoom="west" aria-pressed="false">Rockies and Southwest</button></span></div>
+    <div class="sn-mapbox" data-draw="evemap" data-source="eve_map"></div>
+    <figcaption class="sn-muted" id="evemap-count"></figcaption>
+  </figure>
+  <h3 class="sn-h3">The same forecasts, city by city</h3>
+  <p>Each forecaster's chance of an inch of snow on the ground on Dec 24 at the station nearest each city. A city is left out when no station within 40 km (25 miles) got a forecast. A <span class="sn-flip">flip</span> means the two disagree on which side of 50% it lands.</p>
   <div class="sn-tbl-wrap">
     <table class="sn-tbl" data-source="cities_eve" data-row-key="city">
       <thead><tr><th data-field="city">City</th><th data-field="station">Nearest station</th><th class="num" data-field="tabpfn4_pct">TabPFN-4</th><th class="num" data-field="autofit_pct">Autofit</th><th data-source="flips" data-field="flip">Flip?</th></tr></thead>
       <tbody data-draw="evetable"></tbody>
     </table>
   </div>
-  <p class="sn-muted">Across all 3,511 stations with a Christmas Eve forecast, the two land on opposite sides of 50% at 108.</p>
 
   <h2 class="sn-h" id="cities">City by city: snow on the ground on <span data-draw="citydate">—</span>?</h2>
   <p>Only plain TabPFN-4 made a forecast for Christmas Day, so this table has one forecaster.</p>
@@ -317,6 +329,31 @@ const cityRows = (tb, id, fields, flips) => {
     return tr;
   }));
 };
+const ZOOMS = { all: [[-150, 27], [-150, 61], [-60, 27], [-56, 60], [-100, 70]], midwest: [[-98.5, 42.8], [-98.5, 49.3], [-86, 42.8], [-86, 49.3]], west: [[-120, 31.5], [-119, 42.5], [-102, 31.5], [-102, 42.5]] };
+let zoom = 'all';
+dash.draw('evemap', (el) => {
+  const d = dash.data('eve_map'), b = dash.data('borders'), fig = document.getElementById('evemap');
+  fig.hidden = d.status === 'error';
+  if (d.status !== 'ok') return;
+  const W = el.clientWidth || 900, H = Math.round(Math.min(W * 0.56, 520));
+  const proj = d3.geoConicConformal().parallels([33, 55]).rotate([zoom === 'midwest' ? 92 : zoom === 'west' ? 111 : 98, 0]).fitExtent([[8, 8], [W - 8, H - 8]], { type: 'MultiPoint', coordinates: ZOOMS[zoom] });
+  const line = d3.line();
+  const svg = d3.create('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Map of 3,511 stations. At 62, mostly in Minnesota and Wisconsin, only TabPFN-4 says snow. At 46, mostly in the Rockies and Southwest, only Autofit does.');
+  const seen = ([x, y]) => x > -20 && y > -20 && x < W + 20 && y < H + 20;
+  if (b.status === 'ok') svg.append('path').attr('d', b.data.map(r => line(r.map(p => proj(p))) + 'Z').join('')).attr('fill', '#f6f8f4').attr('stroke', '#b9c6bf').attr('stroke-width', 0.8);
+  const near = zoom !== 'all', pts = d.data.map(r => ({ r, p: proj([r[3], r[2]]) })).filter(q => seen(q.p));
+  svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', q => q.p[0]).attr('cy', q => q.p[1])
+    .attr('r', q => q.r[6] ? (near ? 8 : 5) : (near ? 3 : 1.6)).attr('fill', q => ['#c3cdc8', '#1d604e', '#a32b29'][q.r[6]]).attr('stroke', q => q.r[6] ? '#fff' : 'none').attr('stroke-width', 1.2);
+  const tip = d3.create('div').attr('class', 'sn-tip').style('opacity', 0);
+  const hit = d3.Delaunay.from(pts, q => q.p[0], q => q.p[1]);
+  svg.on('pointermove', (e) => { const [x, y] = d3.pointer(e), q = pts[hit.find(x, y)];
+    if (!q || Math.hypot(q.p[0] - x, q.p[1] - y) > 14) { tip.style('opacity', 0); return; }
+    tip.text(`${q.r[0]} (${q.r[1] || 'Canada'}): TabPFN-4 ${q.r[4]}%, Autofit ${q.r[5]}%`).style('opacity', 1).style('left', Math.min(x + 12, W - 260) + 'px').style('top', (y + 14) + 'px'); })
+    .on('pointerleave', () => tip.style('opacity', 0));
+  el.replaceChildren(svg.node(), tip.node());
+  document.getElementById('evemap-count').textContent = '62 stations where only TabPFN-4 says snow, 46 where only Autofit does.';
+});
+document.querySelectorAll('.sn-zoom button').forEach(btn => btn.addEventListener('click', () => { zoom = btn.dataset.zoom; document.querySelectorAll('.sn-zoom button').forEach(o => o.setAttribute('aria-pressed', String(o === btn))); dash.redraw ? dash.redraw() : dispatchEvent(new Event('resize')); }));
 dash.draw('evetable', (tb) => cityRows(tb, 'cities_eve', ['tabpfn4_pct', 'autofit_pct'], true));
 dash.draw('citytable', (tb) => cityRows(tb, 'cities', ['tabpfn4_pct'], false));
 document.querySelectorAll('.sn-champ').forEach(e => { e.style.borderLeftColor = '#2f6d55'; });
