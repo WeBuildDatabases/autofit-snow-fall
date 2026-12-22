@@ -140,8 +140,8 @@
     <p>Both forecasters only ever see what was known a week before the day they're guessing. In the practice week the graded rows were kept out of training, but Autofit chose which ideas to keep by its score on that same week. The nightly forecasts have no such overlap.</p>
   </details>
 
-  <h2 class="sn-h" id="question">The question we ask every day</h2>
-  <p>Every morning we take the newest full day of weather-station reports from across the US and Canada and ask one question for each station that reported: <b>a week after that report, will there be at least an inch of snow on the ground there?</b> The answer is a chance, like "70%". Reports take about three days to arrive in full, so each forecast looks about four days past the morning it is made. When the day comes, the station reports what actually happened, so every guess gets graded. No hindsight, no excuses.</p>
+  <h2 class="sn-h" id="question">The question we asked every day</h2>
+  <p>Through December 21, we took the newest full day of weather-station reports from across the US and Canada and asked one question for each station that reported: <b>a week after that report, will there be at least an inch of snow on the ground there?</b> The answer is a chance, like "70%". Reports take about three days to arrive in full, so each forecast looks about four days past the morning it was made. When the day comes, the station reports what actually happened, so every guess gets graded. No hindsight, no excuses.</p>
   <p class="sn-muted"><span data-draw="coverage" data-source="scoreboard" data-field="coverage" data-row="0">—</span> <a href="#how" data-tab-link="how">See how it works.</a></p>
 
 
@@ -153,13 +153,13 @@
     </div>
     <div class="sn-card" id="card-autofit">
       <h3>The challenger: Autofit</h3>
-      <p>Same AI underneath, plus an assistant that experiments with the recipe: it tries ideas like new clues or giving this winter's days more weight, tests each idea on last week's real answers, and keeps only what helps. Some weeks nothing helps, and it keeps the plain recipe. It retrains about once a week as the winter unfolds.</p>
+      <p>Same AI underneath, plus an assistant that experiments with the recipe: it tries ideas like new clues or giving this winter's days more weight, tests each idea on last week's real answers, and keeps only what helps. Some weeks nothing helps, and it keeps the plain recipe. It trained three times in December, on the newest days of this winter.</p>
       <p class="sn-muted"><span data-draw="autofitnow" data-source="scoreboard" data-field="autofit_now" data-row="0"></span></p>
     </div>
   </div>
 
   <h2 class="sn-h" id="tried">What Autofit tried</h2>
-  <p>Each line is one experiment the challenger ran, in its own words, and whether it kept the idea.</p>
+  <p>Each line is one experiment the challenger ran, in its own words, and whether it kept the idea. <a href="https://webuilddatabases.github.io/autofit-snow-fall/reports/bd7f26.html">See Autofit's own report, with a chart of all 12.</a></p>
   <div class="sn-card">
     <p class="sn-log-empty" hidden>Autofit's first training session is running now. Its experiments will appear here as soon as it finishes.</p>
     <ul class="sn-steps" data-draw="log" data-source="autofit_log"></ul>
@@ -167,15 +167,24 @@
 
   </section>
   <section id="city" role="tabpanel" aria-labelledby="tab-city" hidden>
+  <h2 class="sn-h" id="eve">Christmas Eve: the last head-to-head</h2>
+  <p>Each forecaster's chance of an inch of snow on the ground on Thursday, Dec 24, at the station nearest each city. A city is left out when no station within 40 km (25 miles) got a forecast. A <span class="sn-flip">flip</span> means the two disagree on which side of 50% it lands.</p>
+  <div class="sn-tbl-wrap">
+    <table class="sn-tbl" data-source="cities_eve" data-row-key="city">
+      <thead><tr><th data-field="city">City</th><th data-field="station">Nearest station</th><th class="num" data-field="tabpfn4_pct">TabPFN-4</th><th class="num" data-field="autofit_pct">Autofit</th><th data-source="flips" data-field="flip">Flip?</th></tr></thead>
+      <tbody data-draw="evetable"></tbody>
+    </table>
+  </div>
+  <p class="sn-muted">Across all 3,511 stations with a Christmas Eve forecast, the two land on opposite sides of 50% at 108.</p>
+
   <h2 class="sn-h" id="cities">City by city: snow on the ground on <span data-draw="citydate">—</span>?</h2>
-  <p>Each forecaster's chance for the forecast station nearest each city. A city is left out on days when no station within 40 km (25 miles) got a forecast. A <span class="sn-flip">flip</span> means the two disagree on which side of 50% it lands.</p>
+  <p>Only plain TabPFN-4 made a forecast for Christmas Day, so this table has one forecaster.</p>
   <div class="sn-tbl-wrap">
     <table class="sn-tbl" data-source="cities" data-row-key="city">
-      <thead><tr><th data-field="city">City</th><th data-field="station">Nearest station</th><th class="num" data-field="tabpfn4_pct">TabPFN-4</th><th class="num" data-field="autofit_pct">Autofit</th><th data-source="flips" data-field="flip">Flip?</th></tr></thead>
+      <thead><tr><th data-field="city">City</th><th data-field="station">Nearest station</th><th class="num" data-field="tabpfn4_pct">TabPFN-4</th></tr></thead>
       <tbody data-draw="citytable"></tbody>
     </table>
   </div>
-  <p class="sn-muted" id="christmas-note">The first Christmas Day forecasts come out on Dec 18 (one week ahead). From then on this table switches to Dec 25 and tracks every city whose white-Christmas odds flip.</p>
 
   </section>
   <section id="how" role="tabpanel" aria-labelledby="tab-how" hidden>
@@ -188,8 +197,8 @@
     <div class="sn-step sn-forkhead" role="listitem"><span class="sn-num">3</span><p><b>Two forecasters study the same table</b></p></div>
     <div class="sn-arrow sn-arrow-split" aria-hidden="true">↙ ↘</div>
     <div class="sn-fork">
-      <div class="sn-step sn-champ"><span class="sn-tag">Champion · no tuning · forecasts nightly</span><b>Plain TabPFN-4</b><p class="sn-desc">Reads the lessons and forecasts straight away.</p></div>
-      <div class="sn-step sn-chal"><span class="sn-tag">Challenger · re-tunes weekly · forecasts nightly</span><b>Autofit</b><p class="sn-desc">First experiments with the recipe:</p>
+      <div class="sn-step sn-champ"><span class="sn-tag">Champion · no tuning</span><b>Plain TabPFN-4</b><p class="sn-desc">Reads the lessons and forecasts straight away.</p></div>
+      <div class="sn-step sn-chal"><span class="sn-tag">Challenger · re-tunes as winter goes on</span><b>Autofit</b><p class="sn-desc">First experiments with the recipe:</p>
         <div class="sn-loop" aria-label="Autofit's experiment loop"><span>try an idea</span><i>→</i><span>test it on the latest graded week</span><i>→</i><span>keep or drop</span><i>↺ repeat</i><i>→</i><span>blend the best</span></div></div>
     </div>
     <div class="sn-arrow sn-arrow-split" aria-hidden="true">↘ ↙</div>
@@ -202,7 +211,7 @@
   </div>
 
   <h2 class="sn-h" id="pipeline">The full pipeline, behind the scenes</h2>
-  <p>Two jobs run every day from the same weather reports. One feeds the daily scorecard on our main results page. The other is the race on this page.</p>
+  <p>Two jobs used the same weather reports through December 21. Grading continues until December 29. One feeds the daily scorecard on our main results page. The other is the race on this page.</p>
   <div class="sn-flow" role="list" aria-label="The full pipeline, from weather reports to the two pages">
     <div class="sn-step" role="listitem"><span class="sn-num">1</span><p><b>NOAA collects the station reports</b><span class="sn-desc">US and Canadian stations send in snow depth, snowfall, rain and temperature. A full day holds about 4,900 snow readings.</span></p></div>
     <div class="sn-arrow" aria-hidden="true">↓</div>
@@ -232,7 +241,7 @@
     <div class="sn-step" role="listitem"><span class="sn-num">4</span><p><b>The station's own report grades it</b><span class="sn-desc">The answer arrives about three days after the target day. Graded days become new lessons for both jobs.</span></p></div>
     <div class="sn-arrow sn-arrow-split" aria-hidden="true">↙ ↘</div>
     <div class="sn-fork" role="listitem">
-      <div class="sn-step sn-lane"><span class="sn-tag">Main results page</span><b>Daily scorecard and Christmas map</b><span class="sn-desc">The map shows 13,456 stations. Until Dec 21 it is history only: how often each had snow at Christmas over 22 winters.</span></div>
+      <div class="sn-step sn-lane"><span class="sn-tag">Main results page</span><b>Daily scorecard and Christmas map</b><span class="sn-desc">The map shows TabPFN-4's chance of snow on Christmas Day at 3,460 stations.</span></div>
       <div class="sn-step sn-lane"><span class="sn-tag">This page</span><b>Scoreboard, Autofit's experiments, city table</b><span class="sn-desc">The city table shows the nearest forecast station to each of 30 cities, when one is within 40 km.</span></div>
     </div>
   </div>
@@ -252,7 +261,7 @@
 </div>
 <script>
 const row = (id, key) => { const d = dash.data(id); return d.status === 'ok' ? d.data.find(r => r.model === key) : null; };
-dash.calc('flips', { inputs: ['cities'], title: 'Did the forecasters disagree?', description: 'Flip when one forecaster says over 50% and the other 50% or under.',
+dash.calc('flips', { inputs: ['cities_eve'], title: 'Did the forecasters disagree?', description: 'Flip when one forecaster says over 50% and the other 50% or under.',
   fn: (cities) => cities.map(c => ({ city: c.city, flip: (c.autofit_pct == null || c.tabpfn4_pct == null) ? 'waiting' : ((c.tabpfn4_pct > 50) !== (c.autofit_pct > 50) ? 'flip' : 'agree') })) });
 dash.draw('lede', (el) => {
   const t = row('scoreboard', 'tabpfn4'), a = row('scoreboard', 'autofit'), g = row('scoreboard', 'guess');
@@ -261,9 +270,9 @@ dash.draw('lede', (el) => {
   const s = (txt, field, model) => { const b = document.createElement('b'); b.textContent = txt; b.dataset.source = 'scoreboard'; b.dataset.field = field; b.dataset.where = 'model=' + model; return b; };
   el.replaceChildren();
   if (a && a.right_pct != null) {
-    const lead = a.brier < t.brier ? 'Autofit is ahead' : (a.brier > t.brier ? 'Plain TabPFN-4 is ahead' : 'It is a tie');
+    const lead = a.brier < t.brier ? 'Autofit is ahead' : (a.brier > t.brier ? 'Plain TabPFN-4 is ahead' : 'It is a tie'), close = Math.abs(a.right_pct - t.right_pct) < 0.1;
     const practice = t.phase === 'practice';
-    el.append((practice ? 'No nightly forecast has been graded yet. In a practice week' : lead + ' so far:') + ' Autofit called snow or no snow right ', s(a.right_pct + '%', 'right_pct', 'autofit'), ' of the time, plain TabPFN-4 ', s(t.right_pct + '%', 'right_pct', 'tabpfn4'), ', and a no-skill guess ', s(g.right_pct + '%', 'right_pct', 'guess'), practice ? '. Autofit picked its recipe on that same week, so the nightly forecasts are the real test.' : '.');
+    el.append((practice ? 'No nightly forecast has been graded yet. In a practice week' : (close ? 'Too close to call' : lead) + ' so far:') + ' Autofit called snow or no snow right ', s(a.right_pct + '%', 'right_pct', 'autofit'), ' of the time, plain TabPFN-4 ', s(t.right_pct + '%', 'right_pct', 'tabpfn4'), ', and a no-skill guess ', s(g.right_pct + '%', 'right_pct', 'guess'), practice ? '. Autofit picked its recipe on that same week, so the nightly forecasts are the real test.' : '.');
   } else {
     el.append('The champion is on the board: last week plain TabPFN-4 called snow or no snow right ', s(t.right_pct + '%', 'right_pct', 'tabpfn4'), ' of the time, against ', s(g.right_pct + '%', 'right_pct', 'guess'), ' for a no-skill guess. The challenger, Autofit, is training for its first race.');
   }
@@ -295,19 +304,21 @@ dash.draw('log', (el) => {
 
 dash.onData(() => { const d = dash.data('autofit_log'); document.querySelectorAll('.sn-log-empty').forEach(p => p.hidden = !(d.status === 'ok' && d.data.length === 0)); });
 dash.draw('citydate', (el) => { const d = dash.data('cities'); if (d.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; } el.textContent = d3.utcFormat('%A, %b %-d')(new Date(d.data[0].date + 'T00:00:00Z')); });
-dash.draw('citytable', (tb) => {
-  const d = dash.data('cities'), f = dash.data('flips');
+const cityRows = (tb, id, fields, flips) => {
+  const d = dash.data(id);
   if (d.status !== 'ok') { tb.replaceChildren(); if (d.status === 'error') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 5; td.textContent = 'The city forecasts failed to load.'; } return; }
-  const fl = new Map((f.data || []).map(r => [r.city, r.flip]));
+  const fl = flips && new Map((dash.data('flips').data || []).map(r => [r.city, r.flip]));
   tb.replaceChildren(...d.data.map(r => {
     const tr = document.createElement('tr');
     const c1 = tr.insertCell(); c1.textContent = r.city;
     const c2 = tr.insertCell(); c2.textContent = r.station; c2.className = 'sn-muted';
-    for (const k of ['tabpfn4_pct', 'autofit_pct']) { const c = tr.insertCell(); c.className = 'num'; c.textContent = r[k] == null ? '…' : r[k] + '%'; }
-    const c5 = tr.insertCell(); const v = fl.get(r.city); c5.textContent = v === 'flip' ? 'Flip' : v === 'agree' ? 'Agree' : '…'; if (v === 'flip') c5.className = 'sn-flip';
+    for (const k of fields) { const c = tr.insertCell(); c.className = 'num'; c.textContent = r[k] == null ? '…' : r[k] + '%'; }
+    if (fl) { const c5 = tr.insertCell(); const v = fl.get(r.city); c5.textContent = v === 'flip' ? 'Flip' : v === 'agree' ? 'Agree' : '…'; if (v === 'flip') c5.className = 'sn-flip'; }
     return tr;
   }));
-});
+};
+dash.draw('evetable', (tb) => cityRows(tb, 'cities_eve', ['tabpfn4_pct', 'autofit_pct'], true));
+dash.draw('citytable', (tb) => cityRows(tb, 'cities', ['tabpfn4_pct'], false));
 document.querySelectorAll('.sn-champ').forEach(e => { e.style.borderLeftColor = '#2f6d55'; });
 document.querySelectorAll('.sn-chal').forEach(e => { e.style.borderLeftColor = '#9a1a2e'; });
 dash.draw('period', (el) => { const d = dash.data('scoreboard'); el.textContent = d.status === 'ok' && d.data.length ? d.data[0].period : '—'; });

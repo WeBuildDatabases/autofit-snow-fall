@@ -3,9 +3,9 @@
 page/index.html is written for the claude.ai dashboard host, which supplies the `dash` runtime, d3,
 the theme's CSS variables and uploaded assets (/_blob/...). This script wraps the same markup and
 drawing code in a standalone document:
-  - a small `dash` stand-in that loads the three data files and runs the page's draw callbacks,
+  - a small `dash` stand-in that loads the data files and runs the page's draw callbacks,
   - d3 v7 (vendored in docs/vendor/, ISC licence), the Caslon fonts and the cover picture,
-  - masthead links to the four public contest pages, and a footer link to this repository,
+  - masthead links for this entry only, and a footer link to this repository,
   - default values for the theme variables the page uses.
 
 The page reads its data live from the `claude/nightly-data` branch (where the nightly run commits
@@ -18,15 +18,11 @@ from pathlib import Path
 SRC, OUT = Path("page/index.html"), Path("docs")
 REPO = "WeBuildDatabases/autofit-snow-fall"
 LIVE = f"https://raw.githubusercontent.com/{REPO}/claude/nightly-data/page/"
-DATA = ("scoreboard", "cities", "autofit_log")
+DATA = ("scoreboard", "cities", "cities_eve", "autofit_log")
 FONTS = {"11d55afadca61814d0067d9d34839df8": "fonts/caslon-regular.woff2",
          "1b200cff84c1287d12149bdae9a9ff20": "fonts/caslon-bold.woff2",
          "a2e18308a2a2dd124c0e44908bf7259d": "fonts/caslon-italic.woff2",
          "685d30b4d31c1a4e8b048de954d5f571": "winter.webp"}
-PAGES = [("White Christmas", "https://webuilddatabases.github.io/will_it_snow_for_the_holidays_2026-/"),
-         ("Snow Showdown", "https://webuilddatabases.github.io/autofit-snow-fall/"),
-         ("Thinking Budget", "https://webuilddatabases.github.io/tabpfn-advent-thinking-budget/"),
-         ("Sprig", "https://webuilddatabases.github.io/tabpfn-advent-sprig-agent/")]
 FOOTER = "Winter Almanac &nbsp; / &nbsp; Advent of TabPFN · December 2026"
 
 THEME = """:root{--font-anthropic-sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
@@ -67,10 +63,10 @@ def main():
     for blob, path in FONTS.items():
         html = html.replace(f"/_blob/{blob}", path)
     assert "/_blob/" not in html, "page uses an upload this script doesn't know about"
-    # Masthead: the four public contest pages; footer: this repository.
-    cur = ' aria-current="page"'
-    nav = '<nav class="links" aria-label="Winter Almanac pages">' + "".join(
-        f'<a href="{u}"{cur if n == "Snow Showdown" else ""}>{n}</a>' for n, u in PAGES) + "</nav>"
+    # Masthead: links for this entry only; footer: this repository.
+    nav = ('<nav class="links" aria-label="This entry"><a href="#" aria-current="page">Door 03 · Snow Showdown</a>'
+           '<a href="reports/bd7f26.html">Autofit\'s report</a>'
+           f'<a href="https://github.com/{REPO}">Code and README</a></nav>')
     html, n = re.subn(r'<nav class="links"[^>]*>.*?</nav>', nav, html, count=1, flags=re.S)
     assert n == 1, "masthead links not found"
     assert FOOTER in html, "footer not found"
@@ -78,12 +74,12 @@ def main():
     html = re.sub(r'<meta name="dash-[^>]*>\n?', "", html)
     html = html.replace("<style>", "<style>\n" + THEME + "\n", 1)
     html = html.replace('<h2 class="sn-h" id="scoreboard">',
-        '<p class="sn-live">Updated every night from the forecast run. '
+        '<p class="sn-live">Forecasts ended Dec 21. Grading runs nightly through Dec 29. '
         f'Code and data: <a href="https://github.com/{REPO}">github.com/{REPO}</a>.</p>\n  <h2 class="sn-h" id="scoreboard">', 1)
     page = ("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
             "<title>Snow Showdown | Winter Almanac</title>\n"
-            "<meta name=\"description\" content=\"Two AI forecasters, plain TabPFN-4 and Autofit, forecast snow on the ground a week ahead at US and Canadian weather stations every night, graded against what happened.\">\n"
+            "<meta name=\"description\" content=\"Two AI forecasters, plain TabPFN-4 and Autofit, forecast snow on the ground a week ahead at US and Canadian weather stations, graded against what happened.\">\n"
             "<script src=\"vendor/d3.v7.min.js\"></script>\n" + SHIM + "</head>\n<body>\n" + html + "\n</body>\n</html>\n")
     (OUT / "data").mkdir(parents=True, exist_ok=True)
     (OUT / "index.html").write_text(page)
