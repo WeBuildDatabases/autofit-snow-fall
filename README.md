@@ -2,7 +2,7 @@
 
 An entry for Prior Labs' Advent of TabPFN "Impress the Grandmaster" door, Track B.
 
-**[Showdown page](https://webuilddatabases.github.io/autofit-snow-fall/)**: the live scoreboard, what Autofit tried, and the city forecasts, updated every night.
+**[Showdown page](https://webuilddatabases.github.io/autofit-snow-fall/)**: the live scoreboard, what Autofit tried, and the city forecasts. Forecasts ended Dec 21; grading runs nightly through Dec 29.
 
 Our Door 01 entry ([will_it_snow_for_the_holidays_2026-](https://github.com/WeBuildDatabases/will_it_snow_for_the_holidays_2026-))
 issues a forecast every morning: plain TabPFN-4 gives every reporting US and Canadian weather
