@@ -2,14 +2,14 @@
 
 An entry for Prior Labs' Advent of TabPFN "Impress the Grandmaster" door, Track B.
 
-**[Showdown page](https://webuilddatabases.github.io/autofit-snow-fall/)**: the live scoreboard, what Autofit tried, and the city forecasts. Forecasts ended Dec 21; grading runs nightly through Dec 29.
+**[Showdown page](https://webuilddatabases.github.io/autofit-snow-fall/)**: the live scoreboard, what Autofit tried, a map of where the two disagree on Christmas Eve, and the city forecasts. Forecasts ended Dec 21; grading runs nightly through Dec 29.
 
 Our Door 01 entry ([will_it_snow_for_the_holidays_2026-](https://github.com/WeBuildDatabases/will_it_snow_for_the_holidays_2026-))
-issues a forecast every morning: plain TabPFN-4 gives every reporting US and Canadian weather
-station a chance of at least 1 inch of snow on the ground 7 days later, and grades each guess
-when the day arrives. This repo adds **Autofit as a challenger**: it retrains weekly on the
-newest weeks of this winter, both models forecast every night, and a page shows who is
-winning, what Autofit changed, and which cities' Christmas odds flipped.
+used plain TabPFN-4 to give every reporting US and Canadian weather station a chance of at least
+1 inch of snow on the ground 7 days later, and grades each guess once the day's reports are in.
+This repo adds **Autofit as a challenger**: it was retrained on the newest weeks of this winter,
+both models forecast the same stations, and a page shows who is winning, what Autofit changed,
+and where the two disagree about Christmas Eve.
 
 **A separate project from Door 01.** Door 01 asks whether TabPFN-4 forecasts better from
 10M past rows than from 100k. This entry asks a different question: night after night,
@@ -21,10 +21,14 @@ which serves as the champion to beat.
 
 ## Track B at a glance
 
-- **What it does:** a scheduled retrain. Autofit retrains every week on the newest weeks of this
-  winter; every night both models forecast the same stations 7 days ahead, every forecast is graded
-  once its day has an answer, and the [Showdown page](https://webuilddatabases.github.io/autofit-snow-fall/)
-  reports the score, what Autofit changed, and which cities' Christmas odds flipped.
+- **What it does:** a scheduled retrain. Autofit retrains on the newest weeks of this winter; a nightly
+  job has both models forecast the same stations 7 days ahead whenever NOAA has a new full day, every
+  forecast is graded once its day has an answer, and the
+  [Showdown page](https://webuilddatabases.github.io/autofit-snow-fall/) reports the score, what Autofit
+  changed, and where the two disagree about Christmas Eve.
+- **What ran:** three Autofit sessions (Dec 7, 9 and 13) and head-to-head forecasts for 8 days, Dec 11
+  to Dec 24. We skipped the Dec 20 retrain to save credits, and Christmas Day has a plain TabPFN-4
+  forecast only. Forecasting ended Dec 21; the nightly job now only grades, through Dec 29.
 - **Autofit interface:** the Autofit CLI (`autofit start`, `autofit wait`, `autofit predict`), v0.1.2.
 - **Trigger without Claude Code:** the nightly forecast, grading and page data are one Python command
   (`scripts/nightly.py`, see [Run it from cron](#run-it-from-cron)). The page reads the results
@@ -32,6 +36,36 @@ which serves as the champion to beat.
 - **Autofit's session reports:** [Dec 7, session dc28ac](https://webuilddatabases.github.io/autofit-snow-fall/reports/dc28ac.html)
   and [Dec 13, session bd7f26](https://webuilddatabases.github.io/autofit-snow-fall/reports/bd7f26.html)
   (copies in `docs/reports/`; the saved sessions are in `autofit_sessions/` here and on `claude/nightly-data`).
+
+## The score so far: too close to call
+
+Head-to-head forecasts made a week ahead, for the days NOAA has answers for (as of Dec 22). "Right" means
+the forecast was on the correct side of 50%. A lower Brier score is better.
+
+| Day | Stations graded | Autofit session | TabPFN-4 right | Autofit right | TabPFN-4 Brier | Autofit Brier |
+|---|---|---|---|---|---|---|
+| Dec 11 | 3,293 | dc28ac | 96.2% | 96.1% | 0.0278 | 0.0278 |
+| Dec 12 | 2,613 | dc28ac | 95.0% | 94.9% | 0.0344 | 0.0350 |
+| Dec 14 | 1,598 | 321056 | 93.9% | 93.9% | 0.0456 | 0.0456 |
+| Dec 15 | 1,598 | 321056 | 86.7% | 87.0% | 0.1174 | 0.1164 |
+| Dec 16 | 3,535 | bd7f26 | 87.6% | 87.7% | 0.1031 | 0.1051 |
+| Dec 17 | 1,489 | 321056 | 77.9% | 77.8% | 0.2012 | 0.1930 |
+| Dec 18 | 3,178 | bd7f26 | 85.5% | 85.3% | 0.1216 | 0.1244 |
+| **All** | **17,304** | | **89.6%** | **89.6%** | **0.0863** | **0.0865** |
+
+A no-skill guess (the same chance everywhere) is right 69.2% of the time, with a Brier score of 0.2134.
+
+- **They rarely disagree.** The two were on different sides of 50% at only 121 of these 17,304 forecasts,
+  and Autofit was right in 58 of them.
+- **Autofit's validation gains did not carry over.** Its two improved models (dc28ac and bd7f26) did not
+  beat plain TabPFN-4's Brier score on any graded day. Session 321056 is the plain recipe (see below), so its days compare
+  the same recipe with older and newer training rows.
+- **Still to come:** Christmas Eve is the last head-to-head. The two disagree at 108 of 3,511 stations. NOAA's
+  full reports arrive about 3 days late, so we expect the answers around Dec 27.
+
+The [page](https://webuilddatabases.github.io/autofit-snow-fall/) has the current score. The full forecast
+history and every graded row are on the `claude/nightly-data` branch, in
+[`results/`](https://github.com/WeBuildDatabases/autofit-snow-fall/tree/claude/nightly-data/results).
 
 ## What Autofit found, honestly
 
@@ -44,8 +78,7 @@ Each retrain has 12 experiments. Scores are on a held-out validation week of thi
 | bd7f26 (Dec 13) | Dec 3 to Dec 9 | log loss 0.1679, Brier 0.0507 | 0.1622, Brier 0.0497 | 3.4% | snow at the nearest stations this winter and over the last 4 days, blended with the plain baseline |
 
 The gains are small. Door 01's TabPFN-4 is already a strong forecaster, and a validation week
-is one week of weather. The live, out-of-sample answer is the nightly grading on the page; the
-first forecasts get their answers from about Dec 14.
+is one week of weather. The live, out-of-sample answer is the score above.
 
 **Steering, before and after.** We gave Autofit two lessons from Door 01 in `--context`
 (see the run command below): "this winter's own rows matter more than more history rows" and
@@ -61,11 +94,13 @@ session without the context, so there is no clean A/B on the steering itself.
 - Most experiments made things worse: 7 of 11 on Dec 7, all 11 on Dec 9 and 8 of 11 on Dec 13. On Dec 9 Autofit
   kept the plain baseline rather than force a change. The reports show every experiment.
 - A session saved by Autofit 0.1.1 (dc28ac) would not load in 0.1.2, so the Dec 9 night had to retrain
-  mid-week. The nightly script now pins Autofit to a release tag.
+  mid-week. A saved model loads only with the exact Autofit source that made it, so the nightly script now
+  pins Autofit to one commit.
 - `autofit predict` refits each member of the saved ensemble on the TabPFN API, so the challenger
   costs about 3 times the champion each night.
 - NOAA posts the newest day only partly, so a day is forecast only once it has enough stations, and
-  some nights have nothing new to forecast. Nightly coverage is 1,700 to 3,900 stations, not every station.
+  some nights have nothing new to forecast. Coverage is 1,700 to 3,900 stations a day, not every station,
+  and Dec 13 and Dec 19 to 23 have no head-to-head forecast.
 
 ## Run it from cron
 
@@ -83,8 +118,11 @@ A night with nothing new to forecast spends no credits and commits nothing. Test
 fresh copy: setup, download, table build, Autofit install and page data ran in about 80 seconds;
 that day's forecasts already existed, so it used 0 credits.
 
+`scripts/nightly.py --grade-only` grades the forecasts already made and never calls TabPFN or Autofit.
+Our own job has used it since Dec 22.
+
 `scripts/nightly.py --quote` prints the night's TabPFN credit estimate first. Our own nightly run
-is a scheduled session that follows `NIGHTLY.md` and adds the weekly retrain and a short report.
+is a scheduled session that follows `NIGHTLY.md` and adds the retrain and a short report.
 
 ## The training table
 
@@ -134,13 +172,14 @@ repo for `scripts/page_data.py`, default `~/will_it_snow_for_the_holidays_2026-`
 never in files.
 
 The full nightly run (forecast both models, grade past forecasts, weekly retrain, page data) is
-written up step by step in [`NIGHTLY.md`](NIGHTLY.md). Results are in `results/`, saved Autofit
-sessions in `autofit_sessions/`, and the showdown page in `page/`.
+written up step by step in [`NIGHTLY.md`](NIGHTLY.md). The newest results and all three saved Autofit
+sessions are on the `claude/nightly-data` branch, in `results/` and `autofit_sessions/`; `main` holds the
+code, the first session and the first day's forecasts. The showdown page is in `page/`.
 
 **The public page** (`docs/`, served by GitHub Pages) is a standalone copy of `page/index.html`, built by
 `python scripts/build_docs.py`. It loads the nightly run's newest `page/*.json` straight from the
 `claude/nightly-data` branch, so it stays current without any extra step in the nightly job;
-`docs/data/` is a fallback snapshot. Rerun the build only when `page/index.html` changes.
+`docs/data/` holds a fallback snapshot and the Christmas Eve map and table, which are final. Rerun the build only when `page/index.html` changes.
 
 ## License
 
