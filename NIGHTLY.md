@@ -1,12 +1,12 @@
 # Nightly run (runbook for the scheduled session)
 
-> **Dec 21, 2026 only (Dan's choice on Dec 20): champion only.** The Dec 20 night cost 1,329,121
-> credits against a 400,760 `--quote` (about 3.3x), leaving usage at 67.94M. On Dec 21 run the plain
-> TabPFN-4 champion and skip Autofit: no `autofit predict`, no retrain. Run
-> `scripts/nightly.py --skip-build --sessions /tmp/no_sessions` with `results/autofit_latest.txt`
-> emptied for the run (restore it with `git checkout results/autofit_latest.txt` before committing).
-> Multiply the quote by 3.3 when checking the 0.4M / 68.5M limits, and recheck usage right before
-> the run, since other jobs also spend credits that day. From Dec 22 on, no TabPFN calls at all.
+> **Dec 22 to Dec 29, 2026: grading only.** No TabPFN-4 or Autofit calls and no retrain. Skip steps 0
+> and 2, and skip the Autofit install in step 1. In place of step 3 run
+> `~/venv/bin/python scripts/nightly.py --skip-build --grade-only --door01 ~/will_it_snow_for_the_holidays_2026-`
+> (never run `scripts/nightly.py` without `--grade-only`: it would make a new forecast). Then do steps 4 to 6.
+> The job runs through Dec 29 (Dan's choice on Dec 22) so Dec 24 and Dec 25 can be graded; NOAA's
+> full days arrive about 3 days late. Dec 25 has a TabPFN-4 forecast only, so it is graded in
+> `results/graded.csv` but does not enter the two-model scoreboard. Report its score in the summary.
 
 Each night a fresh Claude Code session follows these steps. State lives on the branch
 `claude/nightly-data` (forecast history, Autofit sessions, page data); `main` holds the code.

@@ -22,6 +22,7 @@ ap.add_argument("--door01", default=os.path.expanduser("~/will_it_snow_for_the_h
 ap.add_argument("--sessions", default="autofit_sessions")
 ap.add_argument("--quote", action="store_true")
 ap.add_argument("--skip-build", action="store_true")
+ap.add_argument("--grade-only", action="store_true", help="grade forecasts already made; no TabPFN or Autofit calls")
 ap.add_argument("--ensure-autofit", action="store_true", help="install the pinned Autofit if needed, then stop")
 ap.add_argument("--budget-stop", type=float, default=69e6, help="stop if TabPFN usage is above this")
 a = ap.parse_args()
@@ -69,6 +70,16 @@ def ensure_autofit():
     return shutil.which("autofit")
 
 
+def grade(done):
+    """Grade every forecast whose day now has an answer, then rebuild the page data. No TabPFN calls."""
+    oc = pd.read_csv("data/outcomes.csv"); oc["target_date"] = oc.t.astype(str).str[:10]
+    g = done.merge(oc[["ID", "target_date", "y_snow"]], on=["ID", "target_date"])
+    g = g[g.y_snow.notna()]
+    g.to_csv("results/graded.csv", index=False)
+    print(f"graded rows: {len(g):,} over {g.target_date.nunique()} target dates")
+    subprocess.run([py, "scripts/page_data.py"], check=True, env={**os.environ, "DOOR01": a.door01})
+
+
 def usage():
     import tabpfn_client as tc
     m = re.search(r"used (\d+)", str(tc.get_api_usage()))
@@ -87,6 +98,8 @@ if a.ensure_autofit:
     print("autofit ready:", ensure_autofit(), AUTOFIT_VERSION); sys.exit()
 if not a.skip_build:
     subprocess.run([py, "scripts/build_table.py", "--door01", a.door01], check=True)
+if a.grade_only:
+    grade(pd.read_csv("results/forecasts.csv")); sys.exit()
 tab = pd.read_csv("data/autofit_train.csv"); q = pd.read_csv("data/questions.csv")
 feats = [c for c in tab.columns if c not in ("fold", "y_snow")]
 from tabpfn_client import TabPFNClassifier
@@ -136,9 +149,4 @@ elif not latest:
 used3 = usage()
 if None not in (used0, used3):
     print(f"credits tonight: {used3 - used0:,}; usage now {used3:,}")
-oc = pd.read_csv("data/outcomes.csv"); oc["target_date"] = oc.t.astype(str).str[:10]
-g = done.merge(oc[["ID", "target_date", "y_snow"]], on=["ID", "target_date"])
-g = g[g.y_snow.notna()]
-g.to_csv("results/graded.csv", index=False)
-print(f"graded rows: {len(g):,} over {g.target_date.nunique()} target dates")
-subprocess.run([py, "scripts/page_data.py"], check=True, env={**os.environ, "DOOR01": a.door01})
+grade(done)
