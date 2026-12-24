@@ -78,6 +78,7 @@ def grade(done):
     g.to_csv("results/graded.csv", index=False)
     print(f"graded rows: {len(g):,} over {g.target_date.nunique()} target dates")
     subprocess.run([py, "scripts/page_data.py"], check=True, env={**os.environ, "DOOR01": a.door01})
+    subprocess.run([py, "scripts/grade_christmas.py"], check=False)   # the sealed Dec 24-25 forecasts; never blocks the night
 
 
 def usage():

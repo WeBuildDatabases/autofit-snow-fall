@@ -1,0 +1,188 @@
+[
+ {
+  "session": "dc28ac",
+  "exam": "2026-11-28 to 2026-12-04",
+  "winters": 1,
+  "practice": {
+   "rows": 28542,
+   "log_loss": {
+    "plain": 0.1191,
+    "autofit": 0.1159,
+    "diff": -0.00321,
+    "low": -0.0069,
+    "high": -0.00032
+   },
+   "brier": {
+    "plain": 0.0352,
+    "autofit": 0.0343,
+    "diff": -0.00096,
+    "low": -0.0019,
+    "high": -0.00017
+   }
+  },
+  "verdict": "keep plain",
+  "why": "the lead is real for that week, but the exam covers 1 winter and the rule needs 3",
+  "live": {
+   "days": [
+    "2026-12-11",
+    "2026-12-12"
+   ],
+   "rows": 5906,
+   "log_loss": {
+    "plain": 0.1047,
+    "autofit": 0.1021,
+    "diff": -0.00257,
+    "low": -0.00546,
+    "high": 0.00053
+   },
+   "brier": {
+    "plain": 0.0307,
+    "autofit": 0.031,
+    "diff": 0.00031,
+    "low": -0.00055,
+    "high": 0.00124
+   }
+  }
+ },
+ {
+  "session": "321056",
+  "exam": "2026-12-01 to 2026-12-07",
+  "winters": 1,
+  "practice": {
+   "rows": 25393,
+   "log_loss": {
+    "plain": 0.1528,
+    "autofit": 0.1528,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "brier": {
+    "plain": 0.0466,
+    "autofit": 0.0466,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "verdict": "keep plain",
+  "why": "Autofit found nothing better, so its final model is the plain recipe",
+  "live": {
+   "days": [
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-17"
+   ],
+   "rows": 4685,
+   "log_loss": {
+    "plain": 0.5431,
+    "autofit": 0.4874,
+    "diff": -0.05567,
+    "low": -0.08154,
+    "high": -0.03227
+   },
+   "brier": {
+    "plain": 0.1196,
+    "autofit": 0.1166,
+    "diff": -0.00296,
+    "low": -0.0041,
+    "high": -0.00188
+   }
+  }
+ },
+ {
+  "session": "bd7f26",
+  "exam": "2026-12-03 to 2026-12-09",
+  "winters": 1,
+  "practice": {
+   "rows": 29027,
+   "log_loss": {
+    "plain": 0.1679,
+    "autofit": 0.1622,
+    "diff": -0.00575,
+    "low": -0.01409,
+    "high": 0.00407
+   },
+   "brier": {
+    "plain": 0.0507,
+    "autofit": 0.0497,
+    "diff": -0.00099,
+    "low": -0.0029,
+    "high": 0.00094
+   }
+  },
+  "verdict": "keep plain",
+  "why": "the lead is inside the noise of its own exam",
+  "live": {
+   "days": [
+    "2026-12-16",
+    "2026-12-18"
+   ],
+   "rows": 6713,
+   "log_loss": {
+    "plain": 0.4817,
+    "autofit": 0.5111,
+    "diff": 0.02941,
+    "low": 0.01651,
+    "high": 0.04414
+   },
+   "brier": {
+    "plain": 0.1119,
+    "autofit": 0.1142,
+    "diff": 0.00234,
+    "low": 0.00113,
+    "high": 0.0036
+   }
+  }
+ },
+ {
+  "session": "rehearsed",
+  "exam": "2017-12-11 to 2022-12-18",
+  "winters": 6,
+  "practice": {
+   "rows": 18000,
+   "log_loss": {
+    "plain": 0.3622,
+    "autofit": 0.3461,
+    "diff": -0.01603,
+    "low": -0.02277,
+    "high": -0.00924
+   },
+   "brier": {
+    "plain": 0.1152,
+    "autofit": 0.1117,
+    "diff": -0.00349,
+    "low": -0.00493,
+    "high": -0.00211
+   }
+  },
+  "verdict": "promote",
+  "why": "the lead is outside the noise on an exam of 6 winters",
+  "live": {
+   "days": [
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18"
+   ],
+   "rows": 17304,
+   "log_loss": {
+    "plain": 0.3696,
+    "autofit": 0.2748,
+    "diff": -0.09488,
+    "low": -0.18074,
+    "high": -0.02641
+   },
+   "brier": {
+    "plain": 0.0863,
+    "autofit": 0.0813,
+    "diff": -0.00491,
+    "low": -0.01161,
+    "high": 0.00062
+   }
+  }
+ }
+]

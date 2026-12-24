@@ -1,0 +1,239 @@
+{
+ "recipes": [
+  {
+   "recipe": "001_baseline",
+   "label": "Plain TabPFN, no changes",
+   "nearby": false,
+   "practice": 0.1679,
+   "rehearsal": 0.3622,
+   "live": 0.2734,
+   "live_brier": 0.0807
+  },
+  {
+   "recipe": "004_weight_this_winter",
+   "label": "Older winters count 0.3 as much",
+   "nearby": false,
+   "practice": 0.1799,
+   "rehearsal": 0.3733,
+   "live": 0.2768,
+   "live_brier": 0.0814
+  },
+  {
+   "recipe": "005_snow_features",
+   "label": "Ready-made snow and melt clues",
+   "nearby": false,
+   "practice": 0.173,
+   "rehearsal": 0.3688,
+   "live": 0.275,
+   "live_brier": 0.0809
+  },
+  {
+   "recipe": "006_avg_probabilities",
+   "label": "Average the final chances (more cautious)",
+   "nearby": false,
+   "practice": 0.1782,
+   "rehearsal": 0.362,
+   "live": 0.2714,
+   "live_brier": 0.0804
+  },
+  {
+   "recipe": "007_sharper_temp085",
+   "label": "Slightly more confident",
+   "nearby": false,
+   "practice": 0.1681,
+   "rehearsal": 0.3842,
+   "live": 0.2848,
+   "live_brier": 0.082
+  },
+  {
+   "recipe": "008_no_sign_flip",
+   "label": "More confident, no random sign flips",
+   "nearby": false,
+   "practice": 0.176,
+   "rehearsal": 0.3808,
+   "live": 0.2834,
+   "live_brier": 0.0814
+  },
+  {
+   "recipe": "009_neighbor_clim",
+   "label": "More confident + what nearby stations usually see",
+   "nearby": false,
+   "practice": 0.1687,
+   "rehearsal": 0.3845,
+   "live": 0.2814,
+   "live_brier": 0.0814
+  },
+  {
+   "recipe": "010_neighbor_this_winter",
+   "label": "+ nearby snow so far this winter",
+   "nearby": true,
+   "practice": 0.1636,
+   "rehearsal": 0.4967,
+   "live": 0.4027,
+   "live_brier": 0.0883
+  },
+  {
+   "recipe": "011_neighbor_recent_days",
+   "label": "+ nearby snow in the last 4 days",
+   "nearby": true,
+   "practice": 0.1646,
+   "rehearsal": 0.5583,
+   "live": 0.4376,
+   "live_brier": 0.0907
+  },
+  {
+   "recipe": "012_neighbor_winter_anomaly",
+   "label": "+ is this winter unusual around here",
+   "nearby": true,
+   "practice": 0.1655,
+   "rehearsal": 0.5009,
+   "live": 0.4055,
+   "live_brier": 0.0896
+  }
+ ],
+ "rank_match_with_live": {
+  "practice week": -0.68,
+  "rehearsal": 0.96,
+  "practice week, without the three nearby-snow recipes": -0.18,
+  "rehearsal, without them": 0.89
+ },
+ "live": {
+  "published plain TabPFN-4": {
+   "log_loss": 0.3696,
+   "brier": 0.0863,
+   "right_pct": 89.6
+  },
+  "published Autofit": {
+   "log_loss": 0.3651,
+   "brier": 0.0865,
+   "right_pct": 89.6
+  },
+  "rehearsed contender": {
+   "log_loss": 0.2748,
+   "brier": 0.0813,
+   "right_pct": 89.9
+  },
+  "plain TabPFN-4 on the rehearsal table": {
+   "log_loss": 0.2734,
+   "brier": 0.0807,
+   "right_pct": 89.8
+  },
+  "plain TabPFN-4 on the nightly mix, cut to the same size and date": {
+   "log_loss": 0.3079,
+   "brier": 0.0834,
+   "right_pct": 89.9
+  }
+ },
+ "contender minus published plain": {
+  "rows": 17304,
+  "log_loss": {
+   "plain": 0.3696,
+   "autofit": 0.2748,
+   "diff": -0.09488,
+   "low": -0.18074,
+   "high": -0.02641
+  },
+  "brier": {
+   "plain": 0.0863,
+   "autofit": 0.0813,
+   "diff": -0.00491,
+   "low": -0.01161,
+   "high": 0.00062
+  }
+ },
+ "contender minus plain on the rehearsal table": {
+  "rows": 17304,
+  "log_loss": {
+   "plain": 0.2734,
+   "autofit": 0.2748,
+   "diff": 0.00138,
+   "low": -0.01566,
+   "high": 0.01521
+  },
+  "brier": {
+   "plain": 0.0807,
+   "autofit": 0.0813,
+   "diff": 0.00063,
+   "low": -0.00244,
+   "high": 0.00321
+  }
+ },
+ "rehearsal table minus nightly mix, same size": {
+  "rows": 17304,
+  "log_loss": {
+   "plain": 0.3079,
+   "autofit": 0.2734,
+   "diff": -0.03455,
+   "low": -0.06846,
+   "high": -0.0075
+  },
+  "brier": {
+   "plain": 0.0834,
+   "autofit": 0.0807,
+   "diff": -0.00264,
+   "low": -0.00574,
+   "high": 0.00013
+  }
+ },
+ "nightly mix cut down minus published plain": {
+  "rows": 17304,
+  "log_loss": {
+   "plain": 0.3696,
+   "autofit": 0.3079,
+   "diff": -0.0617,
+   "low": -0.09679,
+   "high": -0.03321
+  },
+  "brier": {
+   "plain": 0.0863,
+   "autofit": 0.0834,
+   "diff": -0.0029,
+   "low": -0.0042,
+   "high": -0.00165
+  }
+ },
+ "by day": {
+  "2026-12-11": {
+   "stations": 3293,
+   "plain": 0.0989,
+   "autofit": 0.0919,
+   "rehearsed": 0.1636
+  },
+  "2026-12-12": {
+   "stations": 2613,
+   "plain": 0.112,
+   "autofit": 0.1151,
+   "rehearsed": 0.1705
+  },
+  "2026-12-14": {
+   "stations": 1598,
+   "plain": 0.1651,
+   "autofit": 0.1651,
+   "rehearsed": 0.2194
+  },
+  "2026-12-15": {
+   "stations": 1598,
+   "plain": 0.5813,
+   "autofit": 0.5548,
+   "rehearsed": 0.3667
+  },
+  "2026-12-16": {
+   "stations": 3535,
+   "plain": 0.4661,
+   "autofit": 0.5104,
+   "rehearsed": 0.3215
+  },
+  "2026-12-17": {
+   "stations": 1489,
+   "plain": 0.9078,
+   "autofit": 0.7611,
+   "rehearsed": 0.4707
+  },
+  "2026-12-18": {
+   "stations": 3178,
+   "plain": 0.4989,
+   "autofit": 0.5118,
+   "rehearsed": 0.3134
+  }
+ }
+}
