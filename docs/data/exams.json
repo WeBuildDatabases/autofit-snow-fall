@@ -1,0 +1,94 @@
+{
+ "rows": [
+  {
+   "recipe": "001_baseline",
+   "label": "Plain TabPFN, no changes",
+   "nearby": false,
+   "practice": 0.1679,
+   "rehearsal": 0.3622,
+   "live": 0.2734,
+   "live_brier": 0.0807
+  },
+  {
+   "recipe": "004_weight_this_winter",
+   "label": "Older winters count 0.3 as much",
+   "nearby": false,
+   "practice": 0.1799,
+   "rehearsal": 0.3733,
+   "live": 0.2768,
+   "live_brier": 0.0814
+  },
+  {
+   "recipe": "005_snow_features",
+   "label": "Ready-made snow and melt clues",
+   "nearby": false,
+   "practice": 0.173,
+   "rehearsal": 0.3688,
+   "live": 0.275,
+   "live_brier": 0.0809
+  },
+  {
+   "recipe": "006_avg_probabilities",
+   "label": "Average the final chances (more cautious)",
+   "nearby": false,
+   "practice": 0.1782,
+   "rehearsal": 0.362,
+   "live": 0.2714,
+   "live_brier": 0.0804
+  },
+  {
+   "recipe": "007_sharper_temp085",
+   "label": "Slightly more confident",
+   "nearby": false,
+   "practice": 0.1681,
+   "rehearsal": 0.3842,
+   "live": 0.2848,
+   "live_brier": 0.082
+  },
+  {
+   "recipe": "008_no_sign_flip",
+   "label": "More confident, no random sign flips",
+   "nearby": false,
+   "practice": 0.176,
+   "rehearsal": 0.3808,
+   "live": 0.2834,
+   "live_brier": 0.0814
+  },
+  {
+   "recipe": "009_neighbor_clim",
+   "label": "More confident + what nearby stations usually see",
+   "nearby": false,
+   "practice": 0.1687,
+   "rehearsal": 0.3845,
+   "live": 0.2814,
+   "live_brier": 0.0814
+  },
+  {
+   "recipe": "010_neighbor_this_winter",
+   "label": "+ nearby snow so far this winter",
+   "nearby": true,
+   "practice": 0.1636,
+   "rehearsal": 0.4967,
+   "live": 0.4027,
+   "live_brier": 0.0883
+  },
+  {
+   "recipe": "011_neighbor_recent_days",
+   "label": "+ nearby snow in the last 4 days",
+   "nearby": true,
+   "practice": 0.1646,
+   "rehearsal": 0.5583,
+   "live": 0.4376,
+   "live_brier": 0.0907
+  },
+  {
+   "recipe": "012_neighbor_winter_anomaly",
+   "label": "+ is this winter unusual around here",
+   "nearby": true,
+   "practice": 0.1655,
+   "rehearsal": 0.5009,
+   "live": 0.4055,
+   "live_brier": 0.0896
+  }
+ ]
+}
