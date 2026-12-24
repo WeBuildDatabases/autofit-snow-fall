@@ -1,7 +1,7 @@
 """Grade the three sealed Christmas Eve forecasts (and the two for Christmas Day) once NOAA has the answers.
 
 Reads rehearsal/christmas_forecasts.csv, sealed Dec 24 before either day was posted, and data/outcomes.csv from the
-nightly build. Writes page/christmas.json, which the page shows. No API calls. Called by nightly.py's grading step.
+nightly build. Writes page/christmas.json, which the page shows. No API calls. Called by page_data.py each night.
 """
 import json, os
 from pathlib import Path

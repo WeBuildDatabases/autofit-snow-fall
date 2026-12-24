@@ -87,3 +87,8 @@ if (R / "autofit_log.json").exists():
     log = {"rows": [{"step": r["step"], "idea": r["idea"], "score": r.get("brier"), "kept": bool(r.get("kept"))} for r in raw["rows"]]}
 json.dump(log, open(P / "autofit_log.json", "w"), indent=1)
 print(json.dumps(rows, indent=1)); print(len(out), "cities for", tgt)
+
+# The forecasts sealed on Dec 24 for Christmas Eve and Christmas Day: page/christmas.json. Never blocks the night.
+import subprocess, sys
+if Path("data/outcomes.csv").exists():
+    subprocess.run([sys.executable, "scripts/grade_christmas.py"], check=False)
