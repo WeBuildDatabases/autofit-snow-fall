@@ -1,0 +1,25 @@
+# Ask the gate from the Actions tab: may each Autofit model replace plain TabPFN-4? Needs no keys and makes no API calls.
+name: gate
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["scripts/decide.py", "scripts/rehearsal_figure.py", "rehearsal/**", ".github/workflows/gate.yml"]
+permissions:
+  contents: read
+jobs:
+  decide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy pandas matplotlib
+      - name: Verdicts
+        run: |
+          python scripts/decide.py | tee verdicts.txt
+          { echo '### May this model go live?'; echo '```'; cat verdicts.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Published numbers still match the data
+        run: |
+          python scripts/rehearsal_figure.py > /dev/null
+          git diff --exit-code -- rehearsal/decisions.json rehearsal/results.json page/exams.json

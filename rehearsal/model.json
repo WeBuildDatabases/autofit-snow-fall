@@ -1,0 +1,22 @@
+{
+ "session": "bd7f26",
+ "weights": {
+  "006_avg_probabilities": 2,
+  "001_baseline": 1
+ },
+ "temperature_scale": 0.7124,
+ "rehearsal_log_loss": {
+  "001_baseline": 0.36215,
+  "004_weight_this_winter": 0.37331,
+  "005_snow_features": 0.36881,
+  "006_avg_probabilities": 0.36201,
+  "007_sharper_temp085": 0.38424,
+  "008_no_sign_flip": 0.38076,
+  "009_neighbor_clim": 0.38452,
+  "010_neighbor_this_winter": 0.49672,
+  "011_neighbor_recent_days": 0.55829,
+  "012_neighbor_winter_anomaly": 0.50091,
+  "blend": 0.36188,
+  "blend_softened": 0.34612
+ }
+}

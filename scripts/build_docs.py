@@ -18,9 +18,9 @@ from pathlib import Path
 SRC, OUT = Path("page/index.html"), Path("docs")
 REPO = "WeBuildDatabases/autofit-snow-fall"
 LIVE = f"https://raw.githubusercontent.com/{REPO}/claude/nightly-data/page/"
-DATA = ("scoreboard", "cities", "autofit_log")
-# The Christmas Eve forecasts are final, so these load from docs/data/ only.
-FIXED = ("cities_eve", "eve_map", "borders")
+DATA = ("scoreboard", "cities", "autofit_log", "christmas")
+# The Christmas Eve forecasts and the two-exam study are final, so these load from docs/data/ only.
+FIXED = ("cities_eve", "eve_map", "borders", "exams")
 FONTS = {"11d55afadca61814d0067d9d34839df8": "fonts/caslon-regular.woff2",
          "1b200cff84c1287d12149bdae9a9ff20": "fonts/caslon-bold.woff2",
          "a2e18308a2a2dd124c0e44908bf7259d": "fonts/caslon-italic.woff2",

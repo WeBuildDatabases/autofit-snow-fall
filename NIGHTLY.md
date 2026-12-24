@@ -1,5 +1,13 @@
 # Nightly run (runbook for the scheduled session)
 
+> **Dec 22 to Dec 29, 2026: grading only.** No TabPFN-4 or Autofit calls and no retrain. Skip steps 0
+> and 2, and skip the Autofit install in step 1. In place of step 3 run
+> `~/venv/bin/python scripts/nightly.py --skip-build --grade-only --door01 ~/will_it_snow_for_the_holidays_2026-`
+> (never run `scripts/nightly.py` without `--grade-only`: it would make a new forecast). Then do steps 4 to 6.
+> The job runs through Dec 29 (Dan's choice on Dec 22) so Dec 24 and Dec 25 can be graded; NOAA's
+> full days arrive about 3 days late. Dec 25 has a TabPFN-4 forecast only, so it is graded in
+> `results/graded.csv` but does not enter the two-model scoreboard. Report its score in the summary.
+
 Each night a fresh Claude Code session follows these steps. State lives on the branch
 `claude/nightly-data` (forecast history, Autofit sessions, page data); `main` holds the code.
 
@@ -18,18 +26,28 @@ cd ~ && for r in autofit-snow-fall will_it_snow_for_the_holidays_2026-; do
 cd ~/autofit-snow-fall && git fetch origin && git checkout -B claude/nightly-data origin/claude/nightly-data \
   && git merge --no-edit origin/main
 python3 -m venv ~/venv && ~/venv/bin/pip install -q -r ~/will_it_snow_for_the_holidays_2026-/requirements.txt
-uv tool install -q --exclude-newer "2 days" "autofit @ git+https://github.com/PriorLabs/autofit#subdirectory=plugins/autofit"
+~/venv/bin/python scripts/nightly.py --ensure-autofit   # installs the pinned Autofit commit
 export TABPFN_TOKEN=$TABPFN_ACCESS_TOKEN ANTHROPIC_API_KEY=$AUTOFIT_ANTHROPIC_KEY
 export AUTOFIT_SESSION_ROOT=/tmp/autofit_live   # new sessions run here; saved copies live in autofit_sessions/
 (cd ~/will_it_snow_for_the_holidays_2026- && ~/venv/bin/python src/download.py --config config.yaml)
 ~/venv/bin/python scripts/build_table.py --door01 ~/will_it_snow_for_the_holidays_2026-
 ```
 `scripts/nightly.py` checks the installed Autofit before any spend and reinstalls the pinned
-release (v0.1.2, from `plugins/autofit`) if it is missing or a different version, so a change in
-Autofit's repo can't break the night. To move to a newer Autofit, change `AUTOFIT_VERSION` there.
+commit (945cab6, v0.1.2 with core hash f0d905541551) if it is missing or a different build, so a
+change in Autofit's repo can't break the night. A saved model loads only with the exact `core` source
+that saved it (see the session's `model_versions.json`): Dec 10's run failed because a fresh install
+of `main` had moved on. To move to a newer Autofit, change `AUTOFIT_COMMIT` and `AUTOFIT_CORE_HASH`
+there and retrain the same night.
 (`ANTHROPIC_API_KEY` itself is hidden from cloud shells, so the key is saved as `AUTOFIT_ANTHROPIC_KEY`.)
 
+## 1b. Christmas grades (Dec 27 to 29)
+The grading step also grades the forecasts sealed on Dec 24 (`rehearsal/christmas_forecasts.csv`, never edit it) and writes
+`page/christmas.json`, which the page's "The exam" tab shows. In the summary, report the three Christmas Eve scores.
+
 ## 2. Weekly Autofit retrain (Sundays, or when there is no usable session)
+From the next retrain on, use `scripts/retrain.py --asof <newest full day>`: it sets the six-winter exam, runs Autofit and
+promotes the model only if `scripts/decide.py` says yes. The steps below are how the three December sessions were made.
+
 Run `~/venv/bin/python scripts/nightly.py --ensure-autofit` (so the new session is made by the pinned
 release that later nights predict with), `autofit doctor`, then the `autofit start` command in README.md (session root above), then
 `autofit wait --timeout 3000` until the fit ends. Afterwards:
