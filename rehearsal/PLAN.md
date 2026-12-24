@@ -42,3 +42,23 @@ Same Autofit build, agent model, metric (log loss) and the same two lessons in `
 Dec 11 to 18 is a backtest. We had already seen those answers when we designed this, although neither the table
 nor the agent has them. The blind test is Dec 24 and Dec 25: the new model's forecasts for both days are
 committed today, before NOAA has posted either day.
+
+## Change of plan, written before any recipe was scored
+
+Autofit's setup ran (plain TabPFN scored 0.3472 on the rehearsal, so expectation 1 holds), but its agent could not start:
+the Anthropic key this job uses is now refused by a network policy where we run it. No agent experiment ran.
+
+So we ask the same question more directly, with recipes Autofit has already written. We take the plain baseline and the nine
+ideas its agent wrote on Dec 13 (session bd7f26), run each recipe's own saved code on the rehearsal table, and compare
+three scores for each: its practice week, the rehearsal, and the live days. Same recipes, two exams, one reality.
+
+- One fit per recipe, on the rehearsal table's 40,300 training rows (nothing from this winter after Dec 4), answers both
+  the rehearsal rows and the live rows.
+- The recipes' code is unchanged. A wrapper makes the "this winter's neighbours" clues look up each row's own winter,
+  since the table now has seven "this winters". Older winters' rows get this winter's lookup, as in the original.
+- The new contender is what Autofit's own code picks from the rehearsal scores: its greedy ensemble, then its built-in
+  `temperature` step. We choose nothing by hand.
+- The two untouched template runs (002, 003) are left out to save API tokens. They are not the agent's ideas.
+
+Expectations 2 and 3 are judged on that contender. We add a fourth: the rehearsal ranks the ten recipes more like the live
+days do than the practice week did (Spearman correlation of log loss).
