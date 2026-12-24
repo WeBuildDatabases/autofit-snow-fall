@@ -18,7 +18,7 @@ live, exam = pd.read_csv("rehearsal/live.csv.gz"), pd.read_csv("rehearsal/exam_r
 score = lambda d, c: {**{k: round(float(v.mean()), 4) for k, v in losses(d.y.values, d[c].values).items()}, "right_pct": round(100 * float(((d[c] >= .5) == d.y).mean()), 1)}
 rows = [{"recipe": n, "label": lab, "nearby": n in NEAR, "practice": round(pr, 4), "rehearsal": score(exam, n)["log_loss"],
          "live": score(live, n)["log_loss"], "live_brier": score(live, n)["brier"]} for n, (lab, pr) in RECIPES.items()]
-t = pd.DataFrame(rows); rank = lambda d, c: round(float(d[c].corr(d.live, method="spearman")), 2)
+t = pd.DataFrame(rows); rank = lambda d, c: round(float(d[c].rank().corr(d.live.rank())), 2)
 vs = lambda a, b: {k: v for k, v in compare(live.assign(plain=live[a], autofit=live[b])).items()}
 res = {"recipes": rows, "rank_match_with_live": {"practice week": rank(t, "practice"), "rehearsal": rank(t, "rehearsal"),
        "practice week, without the three nearby-snow recipes": rank(t[~t.nearby], "practice"), "rehearsal, without them": rank(t[~t.nearby], "rehearsal")},
