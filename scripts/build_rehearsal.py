@@ -12,7 +12,9 @@ the live days that followed were not. Here the validation rows copy the live job
 So each validation winter is seen exactly as this winter is seen live: its early weeks are known, its
 Dec 11-18 is not. Nothing from this winter after Dec 4 is in the table.
 
-Also writes data/rehearsal_live.csv: the same station-days the nightly job forecast (results/forecasts.csv),
+Also writes data/rehearsal_lookup.csv, every Nov 15 to Dec 4 report of the six validation winters and of this one,
+which the "nearby stations this winter" clues are built from (the table itself holds a sample of them),
+and data/rehearsal_live.csv: the same station-days the nightly job forecast (results/forecasts.csv),
 with features only and no answers, so a model fit on this table can be scored on the same rows.
 
 Needs the Door 01 repo with data/features.parquet (`python src/build_features.py --config config.yaml`).
@@ -51,13 +53,20 @@ ws = dfc.winter_start_for(ASOF)
 dfc.daily_table(con, cfg, ws - dt.timedelta(days=40)); dfc.climatology(con, cfg); dfc.eligible(con, cfg, ws, ASOF)
 cur = dfc.features(con, cfg, f"""SELECT ID, dt AS t, snwd AS snwd_t FROM daily SEMI JOIN elig USING (ID)
     WHERE snwd IS NOT NULL AND dt BETWEEN DATE '{ws}' AND DATE '{ASOF}'""")
+cur = cur.sort_values(["ID", "t"], ignore_index=True); cur["winter"] = 2026
+early = con.sql(f"""SELECT ID, t, winter, {f}, y_snow FROM '{cfg["paths"]["features"]}'
+    WHERE split = 'train' AND winter >= 2017 AND month(t) >= 11 AND month(t) * 100 + day(t) <= 1204 ORDER BY winter, ID, t""").df()
+look = pd.concat([early, cur], ignore_index=True)[["winter", "lat", "lon", "doy_sin", "doy_cos", "clim_rate", "y_snow"]]
+look.to_csv(out / "rehearsal_lookup.csv", index=False)
+cur.assign(this_winter=1)[FEATURES + ["this_winter", "y_snow"]].to_csv(out / "this_winter.csv", index=False)   # for rehearsal_control.py
 cur = cur.sample(8000, random_state=0); cur["winter"] = 2026; cur["part"] = "now"
 con.register("asked", asked)
 live = dfc.features(con, cfg, "SELECT ID, target_date::DATE AS t, NULL::DOUBLE AS snwd_t FROM asked")
 live["winter"] = 2026
 tab = pd.concat([hist, cur], ignore_index=True).sort_values(["winter", "t", "ID"], ignore_index=True)
 tab["fold"] = tab.part.eq("val").map({True: 0, False: -1})
-cols = FEATURES + ["winter"]
+tab["this_winter"] = tab.part.isin(["val", "early", "now"]).astype(int); live["this_winter"] = 1
+cols = FEATURES + ["this_winter", "winter"]
 tab[cols + ["fold", "y_snow"]].to_csv(out / "rehearsal_train.csv", index=False)
 tab[["ID", "t", "part", "winter", "fold"]].to_csv(out / "rehearsal_keys.csv", index=False)
 live.sort_values(["t", "ID"])[["ID", "t"] + cols].to_csv(out / "rehearsal_live.csv", index=False)
