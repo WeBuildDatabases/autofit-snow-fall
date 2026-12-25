@@ -40,7 +40,14 @@ of `main` had moved on. To move to a newer Autofit, change `AUTOFIT_COMMIT` and 
 there and retrain the same night.
 (`ANTHROPIC_API_KEY` itself is hidden from cloud shells, so the key is saved as `AUTOFIT_ANTHROPIC_KEY`.)
 
+## 1b. Christmas grades (Dec 27 to 29)
+The grading step also grades the forecasts sealed on Dec 24 (`rehearsal/christmas_forecasts.csv`, never edit it) and writes
+`page/christmas.json`, which the page's "The exam" tab shows. In the summary, report the three Christmas Eve scores.
+
 ## 2. Weekly Autofit retrain (Sundays, or when there is no usable session)
+From the next retrain on, use `scripts/retrain.py --asof <newest full day>`: it sets the six-winter exam, runs Autofit and
+promotes the model only if `scripts/decide.py` says yes. The steps below are how the three December sessions were made.
+
 Run `~/venv/bin/python scripts/nightly.py --ensure-autofit` (so the new session is made by the pinned
 release that later nights predict with), `autofit doctor`, then the `autofit start` command in README.md (session root above), then
 `autofit wait --timeout 3000` until the fit ends. Afterwards:

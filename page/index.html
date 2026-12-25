@@ -111,6 +111,8 @@
 .sn-zoom{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px}.sn-zoom button{font:inherit;color:#18382f;background:#fff;border:1px solid #b9c6bf;border-radius:16px;padding:6px 12px;cursor:pointer}
 .sn-zoom button[aria-pressed=true]{background:#1d604e;border-color:#1d604e;color:#fff}.sn-zoom button:focus-visible{outline:2px solid #a32b29;outline-offset:2px}
 .sn-mapbox{position:relative;border:1px solid #d6ded7;background:#fffefa;overflow:hidden}.sn-mapbox svg{display:block}.sn-h3{font-size:20px;margin:26px 0 6px}
+.sn-exams{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;position:relative;margin:6px 0 10px}.sn-exams h3{margin:0;font:700 19px var(--serif);color:var(--pine)}.sn-exams p{margin:2px 0 6px;font-size:14px;color:var(--mute)}.sn-exams svg text{fill:#536762;font:12px var(--sans)}.sn-exams figure{margin:0;position:relative}
+.sn-lodge .cover p.sn-twist a{color:var(--cran);font-weight:600}
 </style>
 <div class="sn-lodge">
 <header class="mast"><div class="inner"><div class="brand"><svg width="38" height="42" viewBox="0 0 40 44" aria-hidden="true"><path fill="#ffdf9b" d="M20 0l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1Z"/><path fill="#fffaf0" d="M20 17L8 26h5L3 35h14v6h6v-6h14L27 26h5Z"/></svg>Winter Almanac</div><nav class="links" aria-label="Winter Almanac pages"><a href="https://claude.ai/artifact/KiRG2q77FF9NdpK2sQv9kt">White Christmas</a><a href="https://claude.ai/artifact/Qc8RZAChPmDo74kYpn8toz" aria-current="page">Snow Showdown</a><a href="https://claude.ai/artifact/5bRezzUe8UXvt3Sh7WS4Kh">Thinking Budget</a></nav></div></header>
@@ -121,9 +123,11 @@
   <p class="sn-lede" id="lede">
     <span data-draw="lede" class="dash-skeleton">—</span>
   </p>
+  <p class="sn-lede sn-twist">Then we changed the exam Autofit practices on. <a href="#exam" data-tab-link="exam">See what happened.</a></p>
 </div></header>
 <div class="sn-tabs" role="tablist" aria-label="Sections of this page">
   <button type="button" class="sn-tab sn-tab-on" role="tab" id="tab-race" aria-controls="race" aria-selected="true" data-tab="race">Scoreboard</button>
+  <button type="button" class="sn-tab" role="tab" id="tab-exam" aria-controls="exam" aria-selected="false" tabindex="-1" data-tab="exam">The exam</button>
   <button type="button" class="sn-tab" role="tab" id="tab-city" aria-controls="city" aria-selected="false" tabindex="-1" data-tab="city">City forecasts</button>
   <button type="button" class="sn-tab" role="tab" id="tab-how" aria-controls="how" aria-selected="false" tabindex="-1" data-tab="how">How it works</button>
 </div>
@@ -170,6 +174,35 @@
     <ul class="sn-steps" data-draw="log" data-source="autofit_log"></ul>
   </div>
 
+  </section>
+  <section id="exam" role="tabpanel" aria-labelledby="tab-exam" hidden>
+  <h2 class="sn-h" id="two-exams">Autofit wasn't the problem. Our exam was.</h2>
+  <p>Autofit tries ideas and keeps the ones that score best on an exam we set. Ours was one week: the newest graded week of this winter. Those weeks were calm. Then the weather turned, and the recipes with the best grades did the worst.</p>
+  <p>So we wrote a second exam: a dress rehearsal. It asks for Dec 11 to 18 of <b>six past winters</b>, each seen the way we saw this one, with early weeks known and the rest hidden. We gave it to plain TabPFN and nine recipes Autofit had already written, then checked both exams against the 17,304 live forecasts.</p>
+  <div class="sn-mapbar"><span class="sn-mapkey"><i style="background:#a32b29;border-radius:0;transform:rotate(45deg) scale(.85)"></i>uses "nearby snow this winter" clues</span><span class="sn-mapkey"><i style="background:#1d604e"></i>every other recipe</span></div>
+  <div class="sn-exams" data-draw="exams" data-source="exams"></div>
+  <p class="sn-muted">Each mark is one recipe. Up is worse on the live days, right is worse on the exam. A useful exam climbs from bottom left to top right. Rank match runs from -1 (backwards) to +1 (perfect). The error is log loss, which punishes being sure and wrong. Exam 2 and the live days score the same trained models; exam 1 grades are Autofit's own, from Dec 13.</p>
+  <details><summary>See the numbers for all ten recipes</summary>
+    <div class="sn-tbl-wrap"><table class="sn-tbl" data-source="exams" data-row-key="recipe"><thead><tr><th>Recipe</th><th class="num">Exam 1: one week</th><th class="num">Exam 2: six Decembers</th><th class="num">Live days</th></tr></thead><tbody data-draw="examtable"></tbody></table></div>
+  </details>
+
+  <h2 class="sn-h" id="why">What went wrong with one week</h2>
+  <div class="sn-two">
+    <div class="sn-card"><h3>It rewarded overconfidence</h3><p>On calm weeks, a surer forecast scores better, so both models Autofit improved ended up surer. On the live days the opposite was needed. The second exam says so: Autofit's own confidence step softens the chances there.</p></div>
+    <div class="sn-card"><h3>It fell for a fair-weather clue</h3><p>"How often have the nearest stations had snow this winter?" was Autofit's best idea on exam 1. It works while the weather holds. On Dec 17, after it turned, the clue told us almost nothing.</p></div>
+  </div>
+
+  <h2 class="sn-h" id="contender">The rehearsed forecaster</h2>
+  <p>We let Autofit's own code pick a blend from the second exam's grades. It learned from nothing after Dec 4. On the same 17,304 forecasts its error was <b>0.275, against 0.370</b> for the TabPFN-4 forecasts we published: 26% lower. It was right 89.9% of the time, against 89.6%.</p>
+  <ul>
+    <li><b>The credit goes to the lessons, not the tuning.</b> Plain TabPFN-4 taught from the rehearsal table does just as well (0.273). Fewer, older rows gave about two thirds of the gain, and rows shaped like the job gave the rest.</li>
+    <li><b>It costs something in calm weather.</b> It did worse on Dec 11, 12 and 14, and better on the four rougher days after that.</li>
+    <li><b>We built it after seeing those answers.</b> The model never had them, but we did. So the fair test is the one below.</li>
+  </ul>
+
+  <h2 class="sn-h" id="sealed">The blind test: Christmas</h2>
+  <p>We <a href="https://github.com/WeBuildDatabases/autofit-snow-fall/commit/c810a1e">sealed the rehearsed forecaster's chances</a> for Dec 24 and 25 on Dec 24, before NOAA had posted either day. Its Christmas Eve forecast lands on the other side of 50% from plain TabPFN-4 at 83 of 3,511 stations.</p>
+  <div data-draw="christmas" data-source="christmas"></div>
   </section>
   <section id="city" role="tabpanel" aria-labelledby="tab-city" hidden>
   <h2 class="sn-h" id="eve">Christmas Eve: the last head-to-head</h2>
@@ -244,7 +277,7 @@
           <div class="sn-mini sn-champ"><b>Champion: plain TabPFN-4</b><span class="sn-desc">Refit on the lessons every night.</span></div>
           <div class="sn-mini sn-chal"><b>Challenger: Autofit</b><span class="sn-desc">Forecasts with the recipe it saved at its last retrain.</span></div>
         </div>
-        <div class="sn-mini sn-dashed"><b>About once a week, Autofit retrains</b><span class="sn-desc">An AI assistant tests 12 recipes on the latest week and keeps what helps. If nothing helps, it keeps the plain recipe.</span></div>
+        <div class="sn-mini sn-dashed"><b>About once a week, Autofit retrains</b><span class="sn-desc">An AI assistant tests 12 recipes on the latest week and keeps what helps. If nothing helps, it keeps the plain recipe. We have since built a harder exam and a yes-or-no gate for this step: <a href="#exam" data-tab-link="exam">see The exam</a>.</span></div>
       </div>
     </div>
     <div class="sn-arrow sn-arrow-split" aria-hidden="true">↘ ↙</div>
@@ -307,6 +340,37 @@ dash.draw('bars', (el) => {
     .on('pointermove', (ev, r) => { const [mx, my] = d3.pointer(ev, el); tip.style('opacity', 1).style('left', Math.max(0, Math.min(mx + 10, W - 250)) + 'px').style('top', (my - 30) + 'px').text(`${r.label}: ${r.right_pct}% right, average miss ${r.brier}`); })
     .on('pointerleave', () => tip.style('opacity', 0));
   g.append('text').attr('class', r => r.right_pct == null ? '' : 'sn-val').attr('x', W).attr('y', narrow ? by + 13 : rowH / 2 + 7).attr('text-anchor', 'end').text(r => r.right_pct == null ? 'training now' : r.right_pct + '%');
+});
+dash.draw('exams', (el) => {
+  const d = dash.data('exams');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'The chart failed to load.' : '—'; return; }
+  const rows = d.data, y = d3.scaleLinear().domain([.25, .46]);
+  el.replaceChildren(...[['practice', 'Exam 1: one week of this winter', 'Rank match with the live days: -0.68'], ['rehearsal', 'Exam 2: six past Decembers', 'Rank match with the live days: +0.96']].map(([key, head, sub]) => {
+    const fig = document.createElement('figure'), h = document.createElement('h3'), p = document.createElement('p'); h.textContent = head; p.textContent = sub; fig.append(h, p);
+    const W = Math.max(280, el.clientWidth < 640 ? el.clientWidth : (el.clientWidth - 26) / 2), H = 270, m = { l: 40, r: 14, t: 8, b: 40 };
+    const x = d3.scaleLinear().domain(d3.extent(rows, r => r[key])).nice(4).range([m.l + 10, W - m.r - 8]); y.range([H - m.b, m.t]);
+    const svg = d3.create('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', head + '. ' + sub + '. The table below has every value.');
+    y.ticks(4).forEach(v => { svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v)).attr('stroke', '#e1e7e1'); svg.append('text').attr('x', m.l - 6).attr('y', y(v) + 4).attr('text-anchor', 'end').text(v.toFixed(2)); });
+    x.ticks(4).forEach(v => svg.append('text').attr('x', x(v)).attr('y', H - m.b + 18).attr('text-anchor', 'middle').text(v));
+    svg.append('text').attr('x', (W + m.l) / 2).attr('y', H - 4).attr('text-anchor', 'middle').text('error on the exam');
+    svg.append('text').attr('x', m.l + 4).attr('y', m.t + 6).text('error on the live days');
+    const plain = rows.find(r => r.recipe === '001_baseline');
+    svg.append('text').attr('x', x(plain[key])).attr('y', y(plain.live) + 22).attr('text-anchor', key === 'practice' ? 'middle' : 'start').style('fill', '#18382f').text('plain TabPFN-4');
+    svg.selectAll('path.m').data(rows).join('path').attr('d', r => d3.symbol(r.nearby ? d3.symbolDiamond : d3.symbolCircle, 110)()).attr('transform', r => `translate(${x(r[key])},${y(r.live)})`).attr('fill', r => r.nearby ? '#a32b29' : '#1d604e').attr('stroke', '#fffefa').attr('stroke-width', 2);
+    const tip = d3.create('div').attr('class', 'sn-tip').style('opacity', 0).style('white-space', 'normal').style('max-width', '230px');
+    svg.on('pointermove', (e) => { const [a, b] = d3.pointer(e), r = d3.least(rows, q => Math.hypot(x(q[key]) - a, y(q.live) - b)); if (Math.hypot(x(r[key]) - a, y(r.live) - b) > 24) { tip.style('opacity', 0); return; }
+      tip.text(`${r.label}: ${r[key].toFixed(3)} on the exam, ${r.live.toFixed(3)} live`).style('opacity', 1).style('left', Math.max(0, Math.min(a + 10, W - 235)) + 'px').style('top', (b + 62) + 'px'); }).on('pointerleave', () => tip.style('opacity', 0));
+    fig.append(svg.node(), tip.node()); return fig;
+  }));
+});
+dash.draw('examtable', (tb) => { const d = dash.data('exams'); if (d.status !== 'ok') return; tb.replaceChildren(...d.data.map(r => { const tr = document.createElement('tr'); tr.insertCell().textContent = r.label; for (const k of ['practice', 'rehearsal', 'live']) { const c = tr.insertCell(); c.className = 'num'; c.textContent = r[k].toFixed(3); } return tr; })); });
+dash.draw('christmas', (el) => {
+  const d = dash.data('christmas'), p = document.createElement('p'); p.className = 'sn-muted';
+  if (d.status !== 'ok' || !d.data.length) { p.textContent = "No answers yet. NOAA's full reports arrive about three days late, so expect grades around Dec 27 and 28."; el.replaceChildren(p); return; }
+  const names = { plain: 'Plain TabPFN-4', autofit: 'Autofit', rehearsed: 'Rehearsed forecaster' }, t = document.createElement('table'); t.className = 'sn-tbl';
+  const hr = t.createTHead().insertRow(); ['Day', 'Forecaster', 'Right', 'Error (log loss)', 'Stations'].forEach((h, i) => { const th = document.createElement('th'); th.textContent = h; if (i > 1) th.className = 'num'; hr.append(th); });
+  const b = t.createTBody(); d.data.forEach(r => { const tr = b.insertRow(); [r.date.slice(5) === '12-24' ? 'Dec 24' : 'Dec 25', names[r.model], r.right_pct + '%', r.log_loss.toFixed(3), r.stations.toLocaleString('en-US')].forEach((v, i) => { const c = tr.insertCell(); c.textContent = v; if (i > 1) c.className = 'num'; }); });
+  el.replaceChildren(t);
 });
 dash.draw('log', (el) => {
   const d = dash.data('autofit_log');

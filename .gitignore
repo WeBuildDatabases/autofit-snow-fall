@@ -1,4 +1,4 @@
-data/
+/data/
 __pycache__/
 autofit-live-*.html
 autofit_sessions/**/*.parquet
