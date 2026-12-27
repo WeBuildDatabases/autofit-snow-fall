@@ -8,7 +8,7 @@
    "brier": 0.0863,
    "period": "nightly forecasts for Dec 11 to Dec 18, 17,304 station-days",
    "phase": "nightly",
-   "coverage": "The latest run forecast 3,460 stations for Dec 25. A full day is about 3,600; 9 days have been forecast so far.",
+   "coverage": "The latest run forecast 3,460 stations for Dec 25. A full day is about 3,600; 9 days have been forecast so far. NOAA's bulk files, our usual source, stopped updating, so Dec 24 is graded from NOAA's station-by-station files instead: Plain TabPFN-4 was right 88.7% of the time and Autofit was right 87.7% of the time at the 2,996 of 3,511 forecast stations that have reported. That day is not in the scoreboard above.",
    "autofit_now": "Autofit's current model, trained Dec 13, blends 3 of the 12 recipes it tried."
   },
   {
@@ -19,7 +19,7 @@
    "brier": 0.0865,
    "period": "nightly forecasts for Dec 11 to Dec 18, 17,304 station-days",
    "phase": "nightly",
-   "coverage": "The latest run forecast 3,460 stations for Dec 25. A full day is about 3,600; 9 days have been forecast so far.",
+   "coverage": "The latest run forecast 3,460 stations for Dec 25. A full day is about 3,600; 9 days have been forecast so far. NOAA's bulk files, our usual source, stopped updating, so Dec 24 is graded from NOAA's station-by-station files instead: Plain TabPFN-4 was right 88.7% of the time and Autofit was right 87.7% of the time at the 2,996 of 3,511 forecast stations that have reported. That day is not in the scoreboard above.",
    "autofit_now": "Autofit's current model, trained Dec 13, blends 3 of the 12 recipes it tried."
   },
   {
@@ -30,7 +30,7 @@
    "brier": 0.2134,
    "period": "nightly forecasts for Dec 11 to Dec 18, 17,304 station-days",
    "phase": "nightly",
-   "coverage": "The latest run forecast 3,460 stations for Dec 25. A full day is about 3,600; 9 days have been forecast so far.",
+   "coverage": "The latest run forecast 3,460 stations for Dec 25. A full day is about 3,600; 9 days have been forecast so far. NOAA's bulk files, our usual source, stopped updating, so Dec 24 is graded from NOAA's station-by-station files instead: Plain TabPFN-4 was right 88.7% of the time and Autofit was right 87.7% of the time at the 2,996 of 3,511 forecast stations that have reported. That day is not in the scoreboard above.",
    "autofit_now": "Autofit's current model, trained Dec 13, blends 3 of the 12 recipes it tried."
   }
  ]

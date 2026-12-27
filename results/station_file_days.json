@@ -1,0 +1,29 @@
+[
+ {
+  "date": "2026-12-24",
+  "source": "NOAA station-by-station files",
+  "forecast_stations": 3511,
+  "reported": 2996,
+  "missing": 515,
+  "graded": true,
+  "scores": {
+   "autofit": {
+    "right_pct": 87.7,
+    "brier": 0.0892
+   },
+   "tabpfn4": {
+    "right_pct": 88.7,
+    "brier": 0.0837
+   }
+  }
+ },
+ {
+  "date": "2026-12-25",
+  "source": "NOAA station-by-station files",
+  "forecast_stations": 3460,
+  "reported": 1201,
+  "missing": 2259,
+  "graded": false,
+  "scores": {}
+ }
+]

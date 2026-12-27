@@ -1,3 +1,31 @@
 {
- "rows": []
+ "rows": [
+  {
+   "date": "2026-12-24",
+   "model": "plain",
+   "source": "station files",
+   "stations": "2,996 (station files)",
+   "right_pct": 88.7,
+   "brier": 0.0837,
+   "log_loss": 0.2751
+  },
+  {
+   "date": "2026-12-24",
+   "model": "autofit",
+   "source": "station files",
+   "stations": "2,996 (station files)",
+   "right_pct": 87.7,
+   "brier": 0.0892,
+   "log_loss": 0.3037
+  },
+  {
+   "date": "2026-12-24",
+   "model": "rehearsed",
+   "source": "station files",
+   "stations": "2,996 (station files)",
+   "right_pct": 87.7,
+   "brier": 0.0933,
+   "log_loss": 0.3
+  }
+ ]
 }
