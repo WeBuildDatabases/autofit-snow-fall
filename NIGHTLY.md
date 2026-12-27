@@ -44,6 +44,16 @@ there and retrain the same night.
 The grading step also grades the forecasts sealed on Dec 24 (`rehearsal/christmas_forecasts.csv`, never edit it) and writes
 `page/christmas.json`, which the page's "The exam" tab shows. In the summary, report the three Christmas Eve scores.
 
+**When the bulk files are stuck** (they stopped updating on Dec 21, 2026, ET), run
+`~/venv/bin/python scripts/grade_station_files.py` after `build_table.py` and before `scripts/nightly.py --grade-only`.
+It takes about 5 minutes and makes no TabPFN calls. It reads NOAA's station-by-station files for each forecast day the
+bulk files can't answer yet, and grades a day once 80% of its forecast stations have reported. These grades stay apart
+from the bulk-file grades: `results/station_file_answers.csv`, `results/graded_station_files.csv` and
+`results/station_file_days.json`. The page labels them as station-file grades, and `results/graded.csv` and the
+scoreboard's scores never include them. Run it on nights the bulk files have moved on too: it then compares the two
+sources (`bulk_check` in `station_file_days.json`), and the page switches to the bulk-file grades by itself.
+In the summary, give each day's station count, how many forecast stations are missing, and any change.
+
 ## 2. Weekly Autofit retrain (Sundays, or when there is no usable session)
 From the next retrain on, use `scripts/retrain.py --asof <newest full day>`: it sets the six-winter exam, runs Autofit and
 promotes the model only if `scripts/decide.py` says yes. The steps below are how the three December sessions were made.

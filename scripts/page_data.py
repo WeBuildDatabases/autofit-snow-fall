@@ -44,6 +44,14 @@ tgt = fc.target_date.max()
 # Plain-words facts the page shows next to the scoreboard, so its text can't drift from the data.
 n_last = int(fc[fc.target_date == tgt].ID.nunique()); n_days = int(fc.target_date.nunique())
 coverage = f"The latest run forecast {n_last:,} stations for {fmt(tgt)}. A full day is about 3,600; {n_days} days have been forecast so far."
+# Days graded from NOAA's station-by-station files because the bulk files were stuck: say so wherever coverage shows.
+if (R / "station_file_days.json").exists():
+    newest = pd.read_csv("data/outcomes.csv", usecols=["t"]).t.astype(str).str[:10].max()
+    for r in json.load(open(R / "station_file_days.json")):
+        if not r["graded"] or r["date"] <= newest: continue
+        who = " and ".join(f"{LABEL[m]} was right {s['right_pct']}% of the time" for m, s in sorted(r["scores"].items(), reverse=True))
+        coverage += (f" NOAA's bulk files, our usual source, stopped updating, so {fmt(r['date'])} is graded from NOAA's station-by-station files instead: "
+                     f"{who} at the {r['reported']:,} of {r['forecast_stations']:,} forecast stations that have reported. That day is not in the scoreboard above.")
 autofit_now = ""
 if (R / "autofit_log.json").exists():
     raw = json.load(open(R / "autofit_log.json"))
