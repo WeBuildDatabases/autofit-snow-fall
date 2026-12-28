@@ -15,6 +15,20 @@
     "right_pct": 88.7,
     "brier": 0.0837
    }
+  },
+  "bulk_check": {
+   "stations": 3046,
+   "scores": {
+    "autofit": {
+     "right_pct": 87.9,
+     "brier": 0.0874
+    },
+    "tabpfn4": {
+     "right_pct": 88.9,
+     "brier": 0.0824
+    }
+   },
+   "answers_changed": 0
   }
  },
  {
@@ -24,6 +38,16 @@
   "reported": 1201,
   "missing": 2259,
   "graded": false,
-  "scores": {}
+  "scores": {},
+  "bulk_check": {
+   "stations": 2883,
+   "scores": {
+    "tabpfn4": {
+     "right_pct": 88.2,
+     "brier": 0.0848
+    }
+   },
+   "answers_changed": 0
+  }
  }
 ]
