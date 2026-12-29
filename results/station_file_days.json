@@ -17,15 +17,15 @@
    }
   },
   "bulk_check": {
-   "stations": 3046,
+   "stations": 3067,
    "scores": {
     "autofit": {
      "right_pct": 87.9,
-     "brier": 0.0874
+     "brier": 0.0876
     },
     "tabpfn4": {
      "right_pct": 88.9,
-     "brier": 0.0824
+     "brier": 0.0826
     }
    },
    "answers_changed": 0
@@ -40,11 +40,11 @@
   "graded": false,
   "scores": {},
   "bulk_check": {
-   "stations": 2883,
+   "stations": 2962,
    "scores": {
     "tabpfn4": {
-     "right_pct": 88.2,
-     "brier": 0.0848
+     "right_pct": 88.3,
+     "brier": 0.084
     }
    },
    "answers_changed": 0

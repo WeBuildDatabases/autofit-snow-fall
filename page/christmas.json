@@ -4,46 +4,46 @@
    "date": "2026-12-24",
    "model": "plain",
    "source": "bulk",
-   "stations": 3046,
+   "stations": 3067,
    "right_pct": 88.9,
-   "brier": 0.0824,
-   "log_loss": 0.2711
+   "brier": 0.0826,
+   "log_loss": 0.272
   },
   {
    "date": "2026-12-24",
    "model": "autofit",
    "source": "bulk",
-   "stations": 3046,
+   "stations": 3067,
    "right_pct": 87.9,
-   "brier": 0.0874,
-   "log_loss": 0.2965
+   "brier": 0.0876,
+   "log_loss": 0.2979
   },
   {
    "date": "2026-12-24",
    "model": "rehearsed",
    "source": "bulk",
-   "stations": 3046,
-   "right_pct": 87.9,
-   "brier": 0.0921,
-   "log_loss": 0.297
+   "stations": 3067,
+   "right_pct": 87.8,
+   "brier": 0.0924,
+   "log_loss": 0.2979
   },
   {
    "date": "2026-12-25",
    "model": "plain",
    "source": "bulk",
-   "stations": 2883,
-   "right_pct": 88.2,
-   "brier": 0.0848,
-   "log_loss": 0.2745
+   "stations": 2962,
+   "right_pct": 88.3,
+   "brier": 0.084,
+   "log_loss": 0.2699
   },
   {
    "date": "2026-12-25",
    "model": "rehearsed",
    "source": "bulk",
-   "stations": 2883,
-   "right_pct": 87.2,
-   "brier": 0.0918,
-   "log_loss": 0.2925
+   "stations": 2962,
+   "right_pct": 87.3,
+   "brier": 0.0915,
+   "log_loss": 0.2917
   }
  ]
 }
